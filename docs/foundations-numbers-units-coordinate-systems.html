@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en-US" xml:lang="en-US">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 2 Foundations: Numbers, Units &amp; Coordinate Systems | Precalculus for Environmental Science: Foundations for Modeling</title>
+  <meta name="description" content="A textbook companion to prepare students for the University of Washington QSci 190 Environmental Calculus sequence" />
+  <meta name="generator" content="bookdown 0.43 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 2 Foundations: Numbers, Units &amp; Coordinate Systems | Precalculus for Environmental Science: Foundations for Modeling" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="A textbook companion to prepare students for the University of Washington QSci 190 Environmental Calculus sequence" />
+  <meta name="github-repo" content="gajsivandran/Precalculus_Environmental_Science" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 2 Foundations: Numbers, Units &amp; Coordinate Systems | Precalculus for Environmental Science: Foundations for Modeling" />
+  
+  <meta name="twitter:description" content="A textbook companion to prepare students for the University of Washington QSci 190 Environmental Calculus sequence" />
+  
+
+<meta name="author" content="Gaj Sivandran" />
+
+
+<meta name="date" content="2026-11-08" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+<link rel="next" href="lines-circles-linear-modeling.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.10.4/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">QSCI 190</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Why Precalculus?</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#why-this-book"><i class="fa fa-check"></i><b>1.1</b> Why This Book?</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#what-is-precalculus-really"><i class="fa fa-check"></i><b>1.2</b> What Is Precalculus, Really?</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#concept-check-matching-systems-to-math"><i class="fa fa-check"></i>Concept Check: Matching Systems to Math</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#how-this-book-works"><i class="fa fa-check"></i><b>1.3</b> How This Book Works</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#success-in-this-class"><i class="fa fa-check"></i><b>1.4</b> Success in This Class</a></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#looking-ahead"><i class="fa fa-check"></i><b>1.5</b> Looking Ahead</a></li>
+<li class="chapter" data-level="1.6" data-path="index.html"><a href="index.html#about-this-book"><i class="fa fa-check"></i><b>1.6</b> About This Book</a></li>
+<li class="chapter" data-level="1.7" data-path="index.html"><a href="index.html#ai-transparency"><i class="fa fa-check"></i><b>1.7</b> AI Transparency</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html"><i class="fa fa-check"></i><b>2</b> Foundations: Numbers, Units &amp; Coordinate Systems</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#learning-objectives"><i class="fa fa-check"></i><b>2.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="2.2" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#introduction"><i class="fa fa-check"></i><b>2.2</b> Introduction</a></li>
+<li class="chapter" data-level="2.3" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#unit-conversion"><i class="fa fa-check"></i><b>2.3</b> Unit Conversion</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#dimensional-analysis-multiplying-by-1"><i class="fa fa-check"></i><b>2.3.1</b> Dimensional Analysis: Multiplying by 1</a></li>
+<li class="chapter" data-level="2.3.2" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#a-subtlety-concentration-units"><i class="fa fa-check"></i><b>2.3.2</b> A Subtlety: Concentration Units</a></li>
+<li class="chapter" data-level="2.3.3" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#worked-example-an-emissions-rate-conversion"><i class="fa fa-check"></i><b>2.3.3</b> Worked Example: An Emissions Rate Conversion</a></li>
+<li class="chapter" data-level="2.3.4" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#a-famous-example-the-mars-climate-orbiter"><i class="fa fa-check"></i><b>2.3.4</b> A Famous Example: The Mars Climate Orbiter 🚀</a></li>
+<li class="chapter" data-level="" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#concept-check-unit-conversion"><i class="fa fa-check"></i>Concept Check: Unit Conversion</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#coordinate-systems"><i class="fa fa-check"></i><b>2.4</b> Coordinate Systems</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#locating-points-in-a-plane"><i class="fa fa-check"></i><b>2.4.1</b> Locating Points in a Plane</a></li>
+<li class="chapter" data-level="2.4.2" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#environmental-application-a-monitoring-network"><i class="fa fa-check"></i><b>2.4.2</b> Environmental Application: A Monitoring Network</a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#the-distance-formula"><i class="fa fa-check"></i><b>2.5</b> The Distance Formula</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#deriving-the-distance-formula"><i class="fa fa-check"></i><b>2.5.1</b> Deriving the Distance Formula</a></li>
+<li class="chapter" data-level="2.5.2" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#worked-example-distance-between-two-wells"><i class="fa fa-check"></i><b>2.5.2</b> Worked Example: Distance Between Two Wells</a></li>
+<li class="chapter" data-level="" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#concept-check-distance-formula"><i class="fa fa-check"></i>Concept Check: Distance Formula</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#practice-multi-step-conversions"><i class="fa fa-check"></i><b>2.6</b> Practice: Multi-Step Conversions</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#what-are-you-practicing"><i class="fa fa-check"></i><b>2.6.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="2.6.2" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#how-to-approach-these-problems"><i class="fa fa-check"></i><b>2.6.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="2.6.3" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#practice-problems"><i class="fa fa-check"></i><b>2.6.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="2.7" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#skills-drills"><i class="fa fa-check"></i><b>2.7</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#unit-conversion-chains"><i class="fa fa-check"></i><b>2.7.1</b> Unit Conversion Chains</a></li>
+<li class="chapter" data-level="2.7.2" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#plotting-points"><i class="fa fa-check"></i><b>2.7.2</b> Plotting Points</a></li>
+<li class="chapter" data-level="2.7.3" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#distance-calculations"><i class="fa fa-check"></i><b>2.7.3</b> Distance Calculations</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="foundations-numbers-units-coordinate-systems.html"><a href="foundations-numbers-units-coordinate-systems.html#test-1-preview"><i class="fa fa-check"></i>Test 1 Preview</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html"><i class="fa fa-check"></i><b>3</b> Lines, Circles &amp; Linear Modeling</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#learning-objectives-1"><i class="fa fa-check"></i><b>3.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="3.2" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#equations-of-lines"><i class="fa fa-check"></i><b>3.2</b> Equations of Lines</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#slope-intercept-and-point-slope-form"><i class="fa fa-check"></i><b>3.2.1</b> Slope-Intercept and Point-Slope Form</a></li>
+<li class="chapter" data-level="3.2.2" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#worked-example-writing-a-trend-line"><i class="fa fa-check"></i><b>3.2.2</b> Worked Example: Writing a Trend Line</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#circles"><i class="fa fa-check"></i><b>3.3</b> Circles</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#the-equation-of-a-circle"><i class="fa fa-check"></i><b>3.3.1</b> The Equation of a Circle</a></li>
+<li class="chapter" data-level="3.3.2" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#worked-example-a-contamination-buffer-zone"><i class="fa fa-check"></i><b>3.3.2</b> Worked Example: A Contamination Buffer Zone</a></li>
+<li class="chapter" data-level="" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#concept-check-circle-equations"><i class="fa fa-check"></i>Concept Check: Circle Equations</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#linear-modeling-from-data"><i class="fa fa-check"></i><b>3.4</b> Linear Modeling from Data</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#worked-example-interpreting-a-fitted-line"><i class="fa fa-check"></i><b>3.4.1</b> Worked Example: Interpreting a Fitted Line</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#intersections-of-lines"><i class="fa fa-check"></i><b>3.5</b> Intersections of Lines</a>
+<ul>
+<li class="chapter" data-level="3.5.1" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#worked-example-when-do-two-trends-cross"><i class="fa fa-check"></i><b>3.5.1</b> Worked Example: When Do Two Trends Cross?</a></li>
+<li class="chapter" data-level="" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#concept-check-interpreting-slope"><i class="fa fa-check"></i>Concept Check: Interpreting Slope</a></li>
+</ul></li>
+<li class="chapter" data-level="3.6" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#uniform-linear-motion-parametric-equations"><i class="fa fa-check"></i><b>3.6</b> Uniform Linear Motion &amp; Parametric Equations</a>
+<ul>
+<li class="chapter" data-level="3.6.1" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#worked-example-do-two-plumes-meet"><i class="fa fa-check"></i><b>3.6.1</b> Worked Example: Do Two Plumes Meet?</a></li>
+</ul></li>
+<li class="chapter" data-level="3.7" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#practice-fit-a-line-case-study"><i class="fa fa-check"></i><b>3.7</b> Practice: Fit-a-Line Case Study</a>
+<ul>
+<li class="chapter" data-level="3.7.1" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#what-are-you-practicing-1"><i class="fa fa-check"></i><b>3.7.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="3.7.2" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#how-to-approach-these-problems-1"><i class="fa fa-check"></i><b>3.7.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="3.7.3" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#practice-problems-1"><i class="fa fa-check"></i><b>3.7.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="3.8" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#skills-drills-1"><i class="fa fa-check"></i><b>3.8</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="3.8.1" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#writing-line-equations"><i class="fa fa-check"></i><b>3.8.1</b> Writing Line Equations</a></li>
+<li class="chapter" data-level="3.8.2" data-path="lines-circles-linear-modeling.html"><a href="lines-circles-linear-modeling.html#solving-intersections-algebraically"><i class="fa fa-check"></i><b>3.8.2</b> Solving Intersections Algebraically</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html"><i class="fa fa-check"></i><b>4</b> Functions and Graphs</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#learning-objectives-2"><i class="fa fa-check"></i><b>4.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="4.2" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#function-definition-notation"><i class="fa fa-check"></i><b>4.2</b> Function Definition &amp; Notation</a>
+<ul>
+<li class="chapter" data-level="" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#concept-check-function-vs.-non-function"><i class="fa fa-check"></i>Concept Check: Function vs. Non-Function</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#domain-range"><i class="fa fa-check"></i><b>4.3</b> Domain &amp; Range</a>
+<ul>
+<li class="chapter" data-level="4.3.1" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#worked-example-a-seasonal-population-function"><i class="fa fa-check"></i><b>4.3.1</b> Worked Example: A Seasonal Population Function</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#graph-reading-transformations-introduction"><i class="fa fa-check"></i><b>4.4</b> Graph Reading &amp; Transformations (Introduction)</a></li>
+<li class="chapter" data-level="4.5" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#multipart-piecewise-functions"><i class="fa fa-check"></i><b>4.5</b> Multipart (Piecewise) Functions</a>
+<ul>
+<li class="chapter" data-level="4.5.1" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#worked-example-a-tiered-water-rate"><i class="fa fa-check"></i><b>4.5.1</b> Worked Example: A Tiered Water Rate</a></li>
+<li class="chapter" data-level="" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#concept-check-evaluating-piecewise-functions"><i class="fa fa-check"></i>Concept Check: Evaluating Piecewise Functions</a></li>
+</ul></li>
+<li class="chapter" data-level="4.6" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#practice-build-a-piecewise-model"><i class="fa fa-check"></i><b>4.6</b> Practice: Build a Piecewise Model</a>
+<ul>
+<li class="chapter" data-level="4.6.1" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#what-are-you-practicing-2"><i class="fa fa-check"></i><b>4.6.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="4.6.2" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#how-to-approach-these-problems-2"><i class="fa fa-check"></i><b>4.6.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="4.6.3" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#practice-problems-2"><i class="fa fa-check"></i><b>4.6.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="4.7" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#skills-drills-2"><i class="fa fa-check"></i><b>4.7</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="4.7.1" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#evaluating-functions"><i class="fa fa-check"></i><b>4.7.1</b> Evaluating Functions</a></li>
+<li class="chapter" data-level="4.7.2" data-path="functions-and-graphs.html"><a href="functions-and-graphs.html#sketching-from-a-table"><i class="fa fa-check"></i><b>4.7.2</b> Sketching From a Table</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html"><i class="fa fa-check"></i><b>5</b> Quadratic Functions &amp; Optimization</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#learning-objectives-3"><i class="fa fa-check"></i><b>5.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="5.2" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#quadratic-form-the-vertex"><i class="fa fa-check"></i><b>5.2</b> Quadratic Form &amp; the Vertex</a></li>
+<li class="chapter" data-level="5.3" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#completing-the-square"><i class="fa fa-check"></i><b>5.3</b> Completing the Square</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#worked-example-converting-a-yield-model"><i class="fa fa-check"></i><b>5.3.1</b> Worked Example: Converting a Yield Model</a></li>
+<li class="chapter" data-level="" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#concept-check-the-vertex-formula"><i class="fa fa-check"></i>Concept Check: The Vertex Formula</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#graphing-parabolas"><i class="fa fa-check"></i><b>5.4</b> Graphing Parabolas</a></li>
+<li class="chapter" data-level="5.5" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#optimization-problems"><i class="fa fa-check"></i><b>5.5</b> Optimization Problems</a>
+<ul>
+<li class="chapter" data-level="5.5.1" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#worked-example-minimizing-the-cost-of-a-containment-berm"><i class="fa fa-check"></i><b>5.5.1</b> Worked Example: Minimizing the Cost of a Containment Berm</a></li>
+<li class="chapter" data-level="" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#concept-check-interpreting-maxmin-in-context"><i class="fa fa-check"></i>Concept Check: Interpreting Max/Min in Context</a></li>
+</ul></li>
+<li class="chapter" data-level="5.6" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#practice-optimization-case-study"><i class="fa fa-check"></i><b>5.6</b> Practice: Optimization Case Study</a>
+<ul>
+<li class="chapter" data-level="5.6.1" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#what-are-you-practicing-3"><i class="fa fa-check"></i><b>5.6.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="5.6.2" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#how-to-approach-these-problems-3"><i class="fa fa-check"></i><b>5.6.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="5.6.3" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#practice-problems-3"><i class="fa fa-check"></i><b>5.6.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="5.7" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#skills-drills-3"><i class="fa fa-check"></i><b>5.7</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="5.7.1" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#completing-the-square-1"><i class="fa fa-check"></i><b>5.7.1</b> Completing the Square</a></li>
+<li class="chapter" data-level="5.7.2" data-path="quadratic-functions-optimization.html"><a href="quadratic-functions-optimization.html#vertex-finding"><i class="fa fa-check"></i><b>5.7.2</b> Vertex-Finding</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html"><i class="fa fa-check"></i><b>6</b> Function Composition &amp; Inverse Functions</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#learning-objectives-4"><i class="fa fa-check"></i><b>6.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="6.2" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#composition-of-functions"><i class="fa fa-check"></i><b>6.2</b> Composition of Functions</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#worked-example-depth-pressure-and-oxygen-solubility"><i class="fa fa-check"></i><b>6.2.1</b> Worked Example: Depth, Pressure, and Oxygen Solubility</a></li>
+<li class="chapter" data-level="" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#concept-check-evaluating-composite-functions"><i class="fa fa-check"></i>Concept Check: Evaluating Composite Functions</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#inverse-functions"><i class="fa fa-check"></i><b>6.3</b> Inverse Functions</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#finding-an-inverse-algebraically"><i class="fa fa-check"></i><b>6.3.1</b> Finding an Inverse Algebraically</a></li>
+<li class="chapter" data-level="6.3.2" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#worked-example-inverting-a-dosage-model"><i class="fa fa-check"></i><b>6.3.2</b> Worked Example: Inverting a Dosage Model</a></li>
+<li class="chapter" data-level="6.3.3" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#verifying-an-inverse"><i class="fa fa-check"></i><b>6.3.3</b> Verifying an Inverse</a></li>
+<li class="chapter" data-level="" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#concept-check-checking-inverse-pairs"><i class="fa fa-check"></i>Concept Check: Checking Inverse Pairs</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#applications-of-composition-inverses"><i class="fa fa-check"></i><b>6.4</b> Applications of Composition &amp; Inverses</a></li>
+<li class="chapter" data-level="6.5" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#practice-chained-environmental-conversion-model"><i class="fa fa-check"></i><b>6.5</b> Practice: Chained Environmental Conversion Model</a>
+<ul>
+<li class="chapter" data-level="6.5.1" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#what-are-you-practicing-4"><i class="fa fa-check"></i><b>6.5.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="6.5.2" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#how-to-approach-these-problems-4"><i class="fa fa-check"></i><b>6.5.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="6.5.3" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#practice-problems-4"><i class="fa fa-check"></i><b>6.5.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="6.6" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#skills-drills-4"><i class="fa fa-check"></i><b>6.6</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#finding-inverses-algebraically"><i class="fa fa-check"></i><b>6.6.1</b> Finding Inverses Algebraically</a></li>
+<li class="chapter" data-level="6.6.2" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#composition-practice"><i class="fa fa-check"></i><b>6.6.2</b> Composition Practice</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="function-composition-inverse-functions.html"><a href="function-composition-inverse-functions.html#test-2-preview"><i class="fa fa-check"></i>Test 2 Preview</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html"><i class="fa fa-check"></i><b>7</b> Exponential Functions and Logarithms</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#learning-objectives-5"><i class="fa fa-check"></i><b>7.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="7.2" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#exponential-growth-decay"><i class="fa fa-check"></i><b>7.2</b> Exponential Growth &amp; Decay</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#worked-example-population-growth"><i class="fa fa-check"></i><b>7.2.1</b> Worked Example: Population Growth</a></li>
+<li class="chapter" data-level="7.2.2" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#worked-example-radioactive-decay-and-half-life"><i class="fa fa-check"></i><b>7.2.2</b> Worked Example: Radioactive Decay and Half-Life</a></li>
+<li class="chapter" data-level="" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#concept-check-growth-vs.-decay"><i class="fa fa-check"></i>Concept Check: Growth vs. Decay</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#logarithms"><i class="fa fa-check"></i><b>7.3</b> Logarithms</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#worked-example-the-ph-scale"><i class="fa fa-check"></i><b>7.3.1</b> Worked Example: The pH Scale</a></li>
+<li class="chapter" data-level="" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#concept-check-log-properties-graph-transformations"><i class="fa fa-check"></i>Concept Check: Log Properties &amp; Graph Transformations</a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#shifting-dilation-and-reflection"><i class="fa fa-check"></i><b>7.4</b> Shifting, Dilation, and Reflection</a>
+<ul>
+<li class="chapter" data-level="7.4.1" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#worked-example-decay-toward-a-nonzero-baseline"><i class="fa fa-check"></i><b>7.4.1</b> Worked Example: Decay Toward a Nonzero Baseline</a></li>
+</ul></li>
+<li class="chapter" data-level="7.5" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#practice-half-life-decay-rate-case-study"><i class="fa fa-check"></i><b>7.5</b> Practice: Half-Life / Decay-Rate Case Study</a>
+<ul>
+<li class="chapter" data-level="7.5.1" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#what-are-you-practicing-5"><i class="fa fa-check"></i><b>7.5.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="7.5.2" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#how-to-approach-these-problems-5"><i class="fa fa-check"></i><b>7.5.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="7.5.3" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#practice-problems-5"><i class="fa fa-check"></i><b>7.5.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="7.6" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#skills-drills-5"><i class="fa fa-check"></i><b>7.6</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="7.6.1" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#solving-exponential-equations"><i class="fa fa-check"></i><b>7.6.1</b> Solving Exponential Equations</a></li>
+<li class="chapter" data-level="7.6.2" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#log-rules"><i class="fa fa-check"></i><b>7.6.2</b> Log Rules</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="exponential-functions-and-logarithms.html"><a href="exponential-functions-and-logarithms.html#test-3-preview"><i class="fa fa-check"></i>Test 3 Preview</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html"><i class="fa fa-check"></i><b>8</b> Rational Functions &amp; Angular Measure</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#learning-objectives-6"><i class="fa fa-check"></i><b>8.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="8.2" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#rational-functions"><i class="fa fa-check"></i><b>8.2</b> Rational Functions</a>
+<ul>
+<li class="chapter" data-level="8.2.1" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#worked-example-a-dilution-equilibrium-model"><i class="fa fa-check"></i><b>8.2.1</b> Worked Example: A Dilution / Equilibrium Model</a></li>
+<li class="chapter" data-level="" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#concept-check-finding-asymptotes"><i class="fa fa-check"></i>Concept Check: Finding Asymptotes</a></li>
+</ul></li>
+<li class="chapter" data-level="8.3" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#angular-measure"><i class="fa fa-check"></i><b>8.3</b> Angular Measure</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#converting-between-degrees-and-radians"><i class="fa fa-check"></i><b>8.3.1</b> Converting Between Degrees and Radians</a></li>
+<li class="chapter" data-level="8.3.2" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#worked-example-converting-wind-direction"><i class="fa fa-check"></i><b>8.3.2</b> Worked Example: Converting Wind Direction</a></li>
+<li class="chapter" data-level="8.3.3" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#arc-length"><i class="fa fa-check"></i><b>8.3.3</b> Arc Length</a></li>
+<li class="chapter" data-level="8.3.4" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#worked-example-distance-along-a-circular-buffer"><i class="fa fa-check"></i><b>8.3.4</b> Worked Example: Distance Along a Circular Buffer</a></li>
+<li class="chapter" data-level="" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#concept-check-degree-radian-conversion"><i class="fa fa-check"></i>Concept Check: Degree-Radian Conversion</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#practice-dilution-equilibrium-modeling"><i class="fa fa-check"></i><b>8.4</b> Practice: Dilution / Equilibrium Modeling</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#what-are-you-practicing-6"><i class="fa fa-check"></i><b>8.4.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="8.4.2" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#how-to-approach-these-problems-6"><i class="fa fa-check"></i><b>8.4.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="8.4.3" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#practice-problems-6"><i class="fa fa-check"></i><b>8.4.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="8.5" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#skills-drills-6"><i class="fa fa-check"></i><b>8.5</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#simplifying-rational-expressions"><i class="fa fa-check"></i><b>8.5.1</b> Simplifying Rational Expressions</a></li>
+<li class="chapter" data-level="8.5.2" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#radian-conversions"><i class="fa fa-check"></i><b>8.5.2</b> Radian Conversions</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="rational-functions-angular-measure.html"><a href="rational-functions-angular-measure.html#test-3-preview-1"><i class="fa fa-check"></i>Test 3 Preview</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html"><i class="fa fa-check"></i><b>9</b> Circular Motion &amp; Trigonometry</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#learning-objectives-7"><i class="fa fa-check"></i><b>9.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="9.2" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#circular-motion-basics"><i class="fa fa-check"></i><b>9.2</b> Circular Motion Basics</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#worked-example-a-turbine-blade-tip-speed"><i class="fa fa-check"></i><b>9.2.1</b> Worked Example: A Turbine Blade Tip Speed</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#right-triangle-trigonometry"><i class="fa fa-check"></i><b>9.3</b> Right-Triangle Trigonometry</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#worked-example-estimating-canopy-height"><i class="fa fa-check"></i><b>9.3.1</b> Worked Example: Estimating Canopy Height</a></li>
+<li class="chapter" data-level="" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#concept-check-right-triangle-trig-setup"><i class="fa fa-check"></i>Concept Check: Right-Triangle Trig Setup</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#the-unit-circle"><i class="fa fa-check"></i><b>9.4</b> The Unit Circle</a></li>
+<li class="chapter" data-level="9.5" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#core-trig-identities-introduction"><i class="fa fa-check"></i><b>9.5</b> Core Trig Identities (Introduction)</a>
+<ul>
+<li class="chapter" data-level="" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#concept-check-unit-circle-values"><i class="fa fa-check"></i>Concept Check: Unit Circle Values</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#practice-modeling-a-rotationalcyclical-process"><i class="fa fa-check"></i><b>9.6</b> Practice: Modeling a Rotational/Cyclical Process</a>
+<ul>
+<li class="chapter" data-level="9.6.1" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#what-are-you-practicing-7"><i class="fa fa-check"></i><b>9.6.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="9.6.2" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#how-to-approach-these-problems-7"><i class="fa fa-check"></i><b>9.6.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="9.6.3" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#practice-problems-7"><i class="fa fa-check"></i><b>9.6.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="9.7" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#skills-drills-7"><i class="fa fa-check"></i><b>9.7</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="9.7.1" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#evaluating-trig-functions-at-standard-angles"><i class="fa fa-check"></i><b>9.7.1</b> Evaluating Trig Functions at Standard Angles</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="circular-motion-trigonometry.html"><a href="circular-motion-trigonometry.html#test-4-preview"><i class="fa fa-check"></i>Test 4 Preview</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html"><i class="fa fa-check"></i><b>10</b> Trigonometric Functions</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#learning-objectives-8"><i class="fa fa-check"></i><b>10.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="10.2" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#graphs-of-trig-functions"><i class="fa fa-check"></i><b>10.2</b> Graphs of Trig Functions</a></li>
+<li class="chapter" data-level="10.3" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#sinusoidal-functions"><i class="fa fa-check"></i><b>10.3</b> Sinusoidal Functions</a>
+<ul>
+<li class="chapter" data-level="10.3.1" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#worked-example-modeling-daylight-hours"><i class="fa fa-check"></i><b>10.3.1</b> Worked Example: Modeling Daylight Hours</a></li>
+<li class="chapter" data-level="" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#concept-check-identifying-amplitudeperiodshift"><i class="fa fa-check"></i>Concept Check: Identifying Amplitude/Period/Shift</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#inverse-trigonometric-functions"><i class="fa fa-check"></i><b>10.4</b> Inverse Trigonometric Functions</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#worked-example-solving-for-time-of-year"><i class="fa fa-check"></i><b>10.4.1</b> Worked Example: Solving for Time-of-Year</a></li>
+</ul></li>
+<li class="chapter" data-level="10.5" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#practice-fit-a-sinusoidal-model-to-seasonal-data"><i class="fa fa-check"></i><b>10.5</b> Practice: Fit a Sinusoidal Model to Seasonal Data</a>
+<ul>
+<li class="chapter" data-level="10.5.1" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#what-are-you-practicing-8"><i class="fa fa-check"></i><b>10.5.1</b> What Are You Practicing?</a></li>
+<li class="chapter" data-level="10.5.2" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#how-to-approach-these-problems-8"><i class="fa fa-check"></i><b>10.5.2</b> How to Approach These Problems</a></li>
+<li class="chapter" data-level="10.5.3" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#practice-problems-8"><i class="fa fa-check"></i><b>10.5.3</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="10.6" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#skills-drills-8"><i class="fa fa-check"></i><b>10.6</b> Skills Drills</a>
+<ul>
+<li class="chapter" data-level="10.6.1" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#graphing-transformed-sinusoids"><i class="fa fa-check"></i><b>10.6.1</b> Graphing Transformed Sinusoids</a></li>
+<li class="chapter" data-level="10.6.2" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#evaluating-inverse-trig-functions"><i class="fa fa-check"></i><b>10.6.2</b> Evaluating Inverse Trig Functions</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="trigonometric-functions.html"><a href="trigonometric-functions.html#test-4-preview-1"><i class="fa fa-check"></i>Test 4 Preview</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html"><i class="fa fa-check"></i><b>11</b> Sinusoidal Equations &amp; Modeling</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#learning-objectives-9"><i class="fa fa-check"></i><b>11.1</b> Learning Objectives</a></li>
+<li class="chapter" data-level="11.2" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#solving-sinusoidal-equations"><i class="fa fa-check"></i><b>11.2</b> Solving Sinusoidal Equations</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#worked-example-two-solutions-one-cycle"><i class="fa fa-check"></i><b>11.2.1</b> Worked Example: Two Solutions, One Cycle</a></li>
+<li class="chapter" data-level="" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#concept-check-solving-for-a-specific-time"><i class="fa fa-check"></i>Concept Check: Solving for a Specific Time</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#the-full-modeling-workflow"><i class="fa fa-check"></i><b>11.3</b> The Full Modeling Workflow</a>
+<ul>
+<li class="chapter" data-level="11.3.1" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#worked-example-from-data-to-prediction"><i class="fa fa-check"></i><b>11.3.1</b> Worked Example: From Data to Prediction</a></li>
+</ul></li>
+<li class="chapter" data-level="11.4" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#capstone-case-study"><i class="fa fa-check"></i><b>11.4</b> Capstone Case Study</a></li>
+<li class="chapter" data-level="11.5" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#practice-capstone-modeling-project"><i class="fa fa-check"></i><b>11.5</b> Practice: Capstone Modeling Project</a>
+<ul>
+<li class="chapter" data-level="11.5.1" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#what-youre-practicing"><i class="fa fa-check"></i><b>11.5.1</b> What You’re Practicing</a></li>
+<li class="chapter" data-level="11.5.2" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#practice-problems-9"><i class="fa fa-check"></i><b>11.5.2</b> Practice Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="11.6" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#skills-drills-mixed-review"><i class="fa fa-check"></i><b>11.6</b> Skills Drills: Mixed Review</a></li>
+<li class="chapter" data-level="" data-path="sinusoidal-equations-modeling.html"><a href="sinusoidal-equations-modeling.html#test-4-preview-2"><i class="fa fa-check"></i>Test 4 Preview</a></li>
+</ul></li>
+<li class="part"><span><b>I Workbook Chapters</b></span></li>
+<li class="chapter" data-level="12" data-path="how-to-use-this-workbook.html"><a href="how-to-use-this-workbook.html"><i class="fa fa-check"></i><b>12</b> How to Use This Workbook</a></li>
+<li class="chapter" data-level="13" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html"><i class="fa fa-check"></i><b>13</b> Foundations: Numbers, Units &amp; Coordinate Systems — Workbook</a>
+<ul>
+<li class="chapter" data-level="13.1" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#learning-objectives-quick-self-check"><i class="fa fa-check"></i><b>13.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="13.2" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#unit-conversion-1"><i class="fa fa-check"></i><b>13.2</b> Unit Conversion</a>
+<ul>
+<li class="chapter" data-level="13.2.1" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#instructor-demo-a-pesticide-application-rate"><i class="fa fa-check"></i><b>13.2.1</b> Instructor Demo: A Pesticide Application Rate</a></li>
+<li class="chapter" data-level="13.2.2" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#your-turn-unit-conversion-practice"><i class="fa fa-check"></i><b>13.2.2</b> Your Turn: Unit Conversion Practice</a></li>
+</ul></li>
+<li class="chapter" data-level="13.3" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#coordinate-systems-the-distance-formula"><i class="fa fa-check"></i><b>13.3</b> Coordinate Systems &amp; The Distance Formula</a>
+<ul>
+<li class="chapter" data-level="13.3.1" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#instructor-demo-locating-a-new-sampling-site"><i class="fa fa-check"></i><b>13.3.1</b> Instructor Demo: Locating a New Sampling Site</a></li>
+<li class="chapter" data-level="13.3.2" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#your-turn-coordinates-distance"><i class="fa fa-check"></i><b>13.3.2</b> Your Turn: Coordinates &amp; Distance</a></li>
+</ul></li>
+<li class="chapter" data-level="13.4" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#challenge"><i class="fa fa-check"></i><b>13.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="13.4.1" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#harder-versions"><i class="fa fa-check"></i><b>13.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="13.4.2" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#environmental-biological-applications"><i class="fa fa-check"></i><b>13.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="foundations-numbers-units-coordinate-systems-workbook.html"><a href="foundations-numbers-units-coordinate-systems-workbook.html#answer-key"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html"><i class="fa fa-check"></i><b>14</b> Lines, Circles &amp; Linear Modeling — Workbook</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#learning-objectives-quick-self-check-1"><i class="fa fa-check"></i><b>14.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="14.2" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#lines-slope"><i class="fa fa-check"></i><b>14.2</b> Lines &amp; Slope</a>
+<ul>
+<li class="chapter" data-level="14.2.1" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#instructor-demo-a-streamflow-trend"><i class="fa fa-check"></i><b>14.2.1</b> Instructor Demo: A Streamflow Trend</a></li>
+<li class="chapter" data-level="14.2.2" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#your-turn-writing-interpreting-lines"><i class="fa fa-check"></i><b>14.2.2</b> Your Turn: Writing &amp; Interpreting Lines</a></li>
+</ul></li>
+<li class="chapter" data-level="14.3" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#circles-buffer-zones"><i class="fa fa-check"></i><b>14.3</b> Circles &amp; Buffer Zones</a>
+<ul>
+<li class="chapter" data-level="14.3.1" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#instructor-demo-a-new-spill-buffer"><i class="fa fa-check"></i><b>14.3.1</b> Instructor Demo: A New Spill Buffer</a></li>
+<li class="chapter" data-level="14.3.2" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#your-turn-circle-equations-buffer-checks"><i class="fa fa-check"></i><b>14.3.2</b> Your Turn: Circle Equations &amp; Buffer Checks</a></li>
+</ul></li>
+<li class="chapter" data-level="14.4" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#modeling-intersections-parametric-motion"><i class="fa fa-check"></i><b>14.4</b> Modeling, Intersections &amp; Parametric Motion</a>
+<ul>
+<li class="chapter" data-level="14.4.1" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#instructor-demo-when-do-two-trends-cross"><i class="fa fa-check"></i><b>14.4.1</b> Instructor Demo: When Do Two Trends Cross?</a></li>
+<li class="chapter" data-level="14.4.2" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#your-turn-modeling-intersections-motion"><i class="fa fa-check"></i><b>14.4.2</b> Your Turn: Modeling, Intersections &amp; Motion</a></li>
+</ul></li>
+<li class="chapter" data-level="14.5" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#challenge-1"><i class="fa fa-check"></i><b>14.5</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="14.5.1" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#harder-versions-1"><i class="fa fa-check"></i><b>14.5.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="14.5.2" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#environmental-biological-applications-1"><i class="fa fa-check"></i><b>14.5.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="lines-circles-linear-modeling-workbook.html"><a href="lines-circles-linear-modeling-workbook.html#answer-key-1"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="15" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html"><i class="fa fa-check"></i><b>15</b> Functions and Graphs — Workbook</a>
+<ul>
+<li class="chapter" data-level="15.1" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#learning-objectives-quick-self-check-2"><i class="fa fa-check"></i><b>15.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="15.2" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#functions-domain-range"><i class="fa fa-check"></i><b>15.2</b> Functions, Domain &amp; Range</a>
+<ul>
+<li class="chapter" data-level="15.2.1" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#instructor-demo-a-restricted-season-model"><i class="fa fa-check"></i><b>15.2.1</b> Instructor Demo: A Restricted-Season Model</a></li>
+<li class="chapter" data-level="15.2.2" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#your-turn-functions-domain-range"><i class="fa fa-check"></i><b>15.2.2</b> Your Turn: Functions, Domain &amp; Range</a></li>
+</ul></li>
+<li class="chapter" data-level="15.3" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#piecewise-functions"><i class="fa fa-check"></i><b>15.3</b> Piecewise Functions</a>
+<ul>
+<li class="chapter" data-level="15.3.1" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#instructor-demo-a-stormwater-fee-structure"><i class="fa fa-check"></i><b>15.3.1</b> Instructor Demo: A Stormwater Fee Structure</a></li>
+<li class="chapter" data-level="15.3.2" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#your-turn-building-evaluating-piecewise-functions"><i class="fa fa-check"></i><b>15.3.2</b> Your Turn: Building &amp; Evaluating Piecewise Functions</a></li>
+</ul></li>
+<li class="chapter" data-level="15.4" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#challenge-2"><i class="fa fa-check"></i><b>15.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="15.4.1" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#harder-versions-2"><i class="fa fa-check"></i><b>15.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="15.4.2" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#environmental-biological-applications-2"><i class="fa fa-check"></i><b>15.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="functions-and-graphs-workbook.html"><a href="functions-and-graphs-workbook.html#answer-key-2"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html"><i class="fa fa-check"></i><b>16</b> Quadratic Functions &amp; Optimization — Workbook</a>
+<ul>
+<li class="chapter" data-level="16.1" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#learning-objectives-quick-self-check-3"><i class="fa fa-check"></i><b>16.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="16.2" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#vertex-form-completing-the-square"><i class="fa fa-check"></i><b>16.2</b> Vertex Form &amp; Completing the Square</a>
+<ul>
+<li class="chapter" data-level="16.2.1" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#instructor-demo-a-different-yield-model"><i class="fa fa-check"></i><b>16.2.1</b> Instructor Demo: A Different Yield Model</a></li>
+<li class="chapter" data-level="16.2.2" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#your-turn-vertex-form-completing-the-square"><i class="fa fa-check"></i><b>16.2.2</b> Your Turn: Vertex Form &amp; Completing the Square</a></li>
+</ul></li>
+<li class="chapter" data-level="16.3" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#optimization-problems-1"><i class="fa fa-check"></i><b>16.3</b> Optimization Problems</a>
+<ul>
+<li class="chapter" data-level="16.3.1" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#instructor-demo-a-fixed-budget-buffer-strip"><i class="fa fa-check"></i><b>16.3.1</b> Instructor Demo: A Fixed-Budget Buffer Strip</a></li>
+<li class="chapter" data-level="16.3.2" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#your-turn-optimization-problems"><i class="fa fa-check"></i><b>16.3.2</b> Your Turn: Optimization Problems</a></li>
+</ul></li>
+<li class="chapter" data-level="16.4" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#challenge-3"><i class="fa fa-check"></i><b>16.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="16.4.1" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#harder-versions-3"><i class="fa fa-check"></i><b>16.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="16.4.2" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#environmental-biological-applications-3"><i class="fa fa-check"></i><b>16.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="quadratic-functions-optimization-workbook.html"><a href="quadratic-functions-optimization-workbook.html#answer-key-3"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="17" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html"><i class="fa fa-check"></i><b>17</b> Function Composition &amp; Inverse Functions — Workbook</a>
+<ul>
+<li class="chapter" data-level="17.1" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#learning-objectives-quick-self-check-4"><i class="fa fa-check"></i><b>17.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="17.2" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#composing-functions"><i class="fa fa-check"></i><b>17.2</b> Composing Functions</a>
+<ul>
+<li class="chapter" data-level="17.2.1" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#instructor-demo-a-two-step-conversion-chain"><i class="fa fa-check"></i><b>17.2.1</b> Instructor Demo: A Two-Step Conversion Chain</a></li>
+<li class="chapter" data-level="17.2.2" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#your-turn-composing-functions"><i class="fa fa-check"></i><b>17.2.2</b> Your Turn: Composing Functions</a></li>
+</ul></li>
+<li class="chapter" data-level="17.3" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#inverses"><i class="fa fa-check"></i><b>17.3</b> Inverses</a>
+<ul>
+<li class="chapter" data-level="17.3.1" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#instructor-demo-inverting-a-calibration-curve"><i class="fa fa-check"></i><b>17.3.1</b> Instructor Demo: Inverting a Calibration Curve</a></li>
+<li class="chapter" data-level="17.3.2" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#your-turn-finding-verifying-inverses"><i class="fa fa-check"></i><b>17.3.2</b> Your Turn: Finding &amp; Verifying Inverses</a></li>
+</ul></li>
+<li class="chapter" data-level="17.4" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#challenge-4"><i class="fa fa-check"></i><b>17.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="17.4.1" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#harder-versions-4"><i class="fa fa-check"></i><b>17.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="17.4.2" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#environmental-biological-applications-4"><i class="fa fa-check"></i><b>17.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="function-composition-inverse-functions-workbook.html"><a href="function-composition-inverse-functions-workbook.html#answer-key-4"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="18" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html"><i class="fa fa-check"></i><b>18</b> Exponential Functions and Logarithms — Workbook</a>
+<ul>
+<li class="chapter" data-level="18.1" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#learning-objectives-quick-self-check-5"><i class="fa fa-check"></i><b>18.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="18.2" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#exponential-growth-decay-1"><i class="fa fa-check"></i><b>18.2</b> Exponential Growth &amp; Decay</a>
+<ul>
+<li class="chapter" data-level="18.2.1" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#instructor-demo-a-different-half-life-problem"><i class="fa fa-check"></i><b>18.2.1</b> Instructor Demo: A Different Half-Life Problem</a></li>
+<li class="chapter" data-level="18.2.2" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#your-turn-growth-decay-models"><i class="fa fa-check"></i><b>18.2.2</b> Your Turn: Growth &amp; Decay Models</a></li>
+</ul></li>
+<li class="chapter" data-level="18.3" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#logarithms-1"><i class="fa fa-check"></i><b>18.3</b> Logarithms</a>
+<ul>
+<li class="chapter" data-level="18.3.1" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#instructor-demo-comparing-two-ph-samples"><i class="fa fa-check"></i><b>18.3.1</b> Instructor Demo: Comparing Two pH Samples</a></li>
+<li class="chapter" data-level="18.3.2" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#your-turn-logarithm-properties-ph"><i class="fa fa-check"></i><b>18.3.2</b> Your Turn: Logarithm Properties &amp; pH</a></li>
+</ul></li>
+<li class="chapter" data-level="18.4" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#challenge-5"><i class="fa fa-check"></i><b>18.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="18.4.1" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#harder-versions-5"><i class="fa fa-check"></i><b>18.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="18.4.2" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#environmental-biological-applications-5"><i class="fa fa-check"></i><b>18.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="exponential-functions-and-logarithms-workbook.html"><a href="exponential-functions-and-logarithms-workbook.html#answer-key-5"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="19" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html"><i class="fa fa-check"></i><b>19</b> Rational Functions &amp; Angular Measure — Workbook</a>
+<ul>
+<li class="chapter" data-level="19.1" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#learning-objectives-quick-self-check-6"><i class="fa fa-check"></i><b>19.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="19.2" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#rational-functions-equilibrium"><i class="fa fa-check"></i><b>19.2</b> Rational Functions &amp; Equilibrium</a>
+<ul>
+<li class="chapter" data-level="19.2.1" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#instructor-demo-a-different-dilution-model"><i class="fa fa-check"></i><b>19.2.1</b> Instructor Demo: A Different Dilution Model</a></li>
+<li class="chapter" data-level="19.2.2" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#your-turn-rational-functions-equilibrium"><i class="fa fa-check"></i><b>19.2.2</b> Your Turn: Rational Functions &amp; Equilibrium</a></li>
+</ul></li>
+<li class="chapter" data-level="19.3" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#angular-measure-arc-length"><i class="fa fa-check"></i><b>19.3</b> Angular Measure &amp; Arc Length</a>
+<ul>
+<li class="chapter" data-level="19.3.1" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#instructor-demo-a-new-wedge-calculation"><i class="fa fa-check"></i><b>19.3.1</b> Instructor Demo: A New Wedge Calculation</a></li>
+<li class="chapter" data-level="19.3.2" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#your-turn-angular-measure-arc-length"><i class="fa fa-check"></i><b>19.3.2</b> Your Turn: Angular Measure &amp; Arc Length</a></li>
+</ul></li>
+<li class="chapter" data-level="19.4" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#challenge-6"><i class="fa fa-check"></i><b>19.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="19.4.1" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#harder-versions-6"><i class="fa fa-check"></i><b>19.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="19.4.2" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#environmental-biological-applications-6"><i class="fa fa-check"></i><b>19.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="rational-functions-angular-measure-workbook.html"><a href="rational-functions-angular-measure-workbook.html#answer-key-6"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="20" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html"><i class="fa fa-check"></i><b>20</b> Circular Motion &amp; Trigonometry — Workbook</a>
+<ul>
+<li class="chapter" data-level="20.1" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#learning-objectives-quick-self-check-7"><i class="fa fa-check"></i><b>20.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="20.2" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#circular-motion"><i class="fa fa-check"></i><b>20.2</b> Circular Motion</a>
+<ul>
+<li class="chapter" data-level="20.2.1" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#instructor-demo-a-different-turbine"><i class="fa fa-check"></i><b>20.2.1</b> Instructor Demo: A Different Turbine</a></li>
+<li class="chapter" data-level="20.2.2" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#your-turn-circular-motion"><i class="fa fa-check"></i><b>20.2.2</b> Your Turn: Circular Motion</a></li>
+</ul></li>
+<li class="chapter" data-level="20.3" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#right-triangle-trig-the-unit-circle"><i class="fa fa-check"></i><b>20.3</b> Right-Triangle Trig &amp; the Unit Circle</a>
+<ul>
+<li class="chapter" data-level="20.3.1" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#instructor-demo-a-canopy-gap-measurement"><i class="fa fa-check"></i><b>20.3.1</b> Instructor Demo: A Canopy Gap Measurement</a></li>
+<li class="chapter" data-level="20.3.2" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#your-turn-right-triangle-trig-the-unit-circle"><i class="fa fa-check"></i><b>20.3.2</b> Your Turn: Right-Triangle Trig &amp; the Unit Circle</a></li>
+</ul></li>
+<li class="chapter" data-level="20.4" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#challenge-7"><i class="fa fa-check"></i><b>20.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="20.4.1" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#harder-versions-7"><i class="fa fa-check"></i><b>20.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="20.4.2" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#environmental-biological-applications-7"><i class="fa fa-check"></i><b>20.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="circular-motion-trigonometry-workbook.html"><a href="circular-motion-trigonometry-workbook.html#answer-key-7"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="21" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html"><i class="fa fa-check"></i><b>21</b> Trigonometric Functions — Workbook</a>
+<ul>
+<li class="chapter" data-level="21.1" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#learning-objectives-quick-self-check-8"><i class="fa fa-check"></i><b>21.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="21.2" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#reading-sinusoidal-functions"><i class="fa fa-check"></i><b>21.2</b> Reading Sinusoidal Functions</a>
+<ul>
+<li class="chapter" data-level="21.2.1" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#instructor-demo-a-tidal-model"><i class="fa fa-check"></i><b>21.2.1</b> Instructor Demo: A Tidal Model</a></li>
+<li class="chapter" data-level="21.2.2" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#your-turn-reading-sinusoidal-functions"><i class="fa fa-check"></i><b>21.2.2</b> Your Turn: Reading Sinusoidal Functions</a></li>
+</ul></li>
+<li class="chapter" data-level="21.3" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#inverse-trig-solving-for-time"><i class="fa fa-check"></i><b>21.3</b> Inverse Trig &amp; Solving for Time</a>
+<ul>
+<li class="chapter" data-level="21.3.1" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#instructor-demo-solving-a-different-daylight-question"><i class="fa fa-check"></i><b>21.3.1</b> Instructor Demo: Solving a Different Daylight Question</a></li>
+<li class="chapter" data-level="21.3.2" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#your-turn-inverse-trig-solving-for-time"><i class="fa fa-check"></i><b>21.3.2</b> Your Turn: Inverse Trig &amp; Solving for Time</a></li>
+</ul></li>
+<li class="chapter" data-level="21.4" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#challenge-8"><i class="fa fa-check"></i><b>21.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="21.4.1" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#harder-versions-8"><i class="fa fa-check"></i><b>21.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="21.4.2" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#environmental-biological-applications-8"><i class="fa fa-check"></i><b>21.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="trigonometric-functions-workbook.html"><a href="trigonometric-functions-workbook.html#answer-key-8"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="chapter" data-level="22" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html"><i class="fa fa-check"></i><b>22</b> Sinusoidal Equations &amp; Modeling — Workbook</a>
+<ul>
+<li class="chapter" data-level="22.1" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#learning-objectives-quick-self-check-9"><i class="fa fa-check"></i><b>22.1</b> Learning Objectives (Quick Self-Check)</a></li>
+<li class="chapter" data-level="22.2" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#solving-sinusoidal-equations-1"><i class="fa fa-check"></i><b>22.2</b> Solving Sinusoidal Equations</a>
+<ul>
+<li class="chapter" data-level="22.2.1" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#instructor-demo-two-solutions-in-one-cycle"><i class="fa fa-check"></i><b>22.2.1</b> Instructor Demo: Two Solutions in One Cycle</a></li>
+<li class="chapter" data-level="22.2.2" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#your-turn-solving-sinusoidal-equations"><i class="fa fa-check"></i><b>22.2.2</b> Your Turn: Solving Sinusoidal Equations</a></li>
+</ul></li>
+<li class="chapter" data-level="22.3" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#full-modeling-workflow-capstone-project"><i class="fa fa-check"></i><b>22.3</b> Full Modeling Workflow — Capstone Project</a></li>
+<li class="chapter" data-level="22.4" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#challenge-9"><i class="fa fa-check"></i><b>22.4</b> Challenge</a>
+<ul>
+<li class="chapter" data-level="22.4.1" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#harder-versions-9"><i class="fa fa-check"></i><b>22.4.1</b> Harder Versions</a></li>
+<li class="chapter" data-level="22.4.2" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#environmental-biological-applications-9"><i class="fa fa-check"></i><b>22.4.2</b> Environmental &amp; Biological Applications</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#answer-key-9"><i class="fa fa-check"></i>Answer Key</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/gajsivandran/Precalculus_Environmental_Science" target="_blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Precalculus for Environmental Science: Foundations for Modeling</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="foundations-numbers-units-coordinate-systems" class="section level1 hasAnchor" number="2">
+<h1><span class="header-section-number">Chapter 2</span> Foundations: Numbers, Units &amp; Coordinate Systems<a href="foundations-numbers-units-coordinate-systems.html#foundations-numbers-units-coordinate-systems" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="learning-objectives" class="section level2 hasAnchor" number="2.1">
+<h2><span class="header-section-number">2.1</span> Learning Objectives<a href="foundations-numbers-units-coordinate-systems.html#learning-objectives" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ul>
+<li>Convert between units using dimensional analysis, including compound and derived units.</li>
+<li>Plot and interpret points in a coordinate system.</li>
+<li>Compute the distance between two points and interpret it in context.</li>
+<li>Build simple models using coordinates and units drawn from environmental monitoring data.</li>
+</ul>
+<hr />
+</div>
+<div id="introduction" class="section level2 hasAnchor" number="2.2">
+<h2><span class="header-section-number">2.2</span> Introduction<a href="foundations-numbers-units-coordinate-systems.html#introduction" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Imagine you’ve just joined a team monitoring water quality in a small watershed. You’re handed a spreadsheet: a list of sampling locations, each with a set of coordinates, a nitrate concentration, and a date. Before you can plot a single trend line or fit a single model, you need to answer some very high level questions:</p>
+<ul>
+<li>Are these concentrations in the same units as the regulatory limit you’re comparing them to?</li>
+<li>How far apart are these two sampling stations, actually?</li>
+<li>If I place these stations on a map, where do they sit relative to each other?</li>
+</ul>
+<p>None of these questions require calculus. They require the tools in this chapter: <strong>units</strong>, <strong>coordinates</strong>, and <strong>distance</strong>. They are the underlying structure of sampling campaign that informs a model — get them wrong, and everything built on top of them is wrong too.</p>
+<div class="promptbox">
+<p><strong>Before We Start</strong></p>
+<p>Think of a time a mismatched unit caused confusion — in a recipe when a teaspoon of salt was needed and you used a tablespoon, a road sign, a medication dose, a shipping label. What went wrong, and how was it caught (or not)?</p>
+<div class="writein">
+
+</div>
+</div>
+<hr />
+</div>
+<div id="unit-conversion" class="section level2 hasAnchor" number="2.3">
+<h2><span class="header-section-number">2.3</span> Unit Conversion<a href="foundations-numbers-units-coordinate-systems.html#unit-conversion" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="dimensional-analysis-multiplying-by-1" class="section level3 hasAnchor" number="2.3.1">
+<h3><span class="header-section-number">2.3.1</span> Dimensional Analysis: Multiplying by 1<a href="foundations-numbers-units-coordinate-systems.html#dimensional-analysis-multiplying-by-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The safest way to convert between units is <strong>dimensional analysis</strong>: multiply by a fraction that equals 1, where the numerator and denominator are the same quantity expressed in different units. Because you’re multiplying by 1, the <em>value</em> of the quantity never changes — only its units do.</p>
+<p>For example, since <span class="math inline">\(1000 \text{ m} = 1 \text{ km}\)</span>, the fraction</p>
+<p><span class="math display">\[\frac{1 \text{ km}}{1000 \text{ m}} = 1\]</span></p>
+<p>You can multiply any measurement by this fraction (or its flip) without changing what it represents — only how it’s expressed.</p>
+<div class="figure"><span style="display:block;" id="fig:foundations-same-length-two-units"></span>
+<img src="precalculus-environmental-science_files/figure-html/foundations-same-length-two-units-1.png" alt="A single horizontal bar representing a 2500 meter stream reach, drawn against two scales. The bottom axis is labeled in meters, from 0 to 3000 meters. The top axis, aligned with the same bar, is labeled in kilometers, from 0 to 3 kilometers. The right end of the bar is marked and labeled 2500 m equals 2.5 km, showing that one physical length corresponds to both numbers." width="672" />
+<p class="caption">
+Figure 2.1: The same stream reach measured in two units. The length of the bar never changes; only the numbers on the scale do. Multiplying by 1 km / 1000 m swaps the bottom scale for the top one.
+</p>
+</div>
+<div class="promptbox">
+<p><strong>Worked Example: Converting a Flow Rate</strong></p>
+<p>A stream gauge reports a flow rate of <span class="math inline">\(2.4 \text{ m}^3/\text{s}\)</span>. What is this in liters per minute?</p>
+<p><strong>Step 1 — List your conversion facts.</strong></p>
+<ul>
+<li><span class="math inline">\(1 \text{ m}^3 = 1000 \text{ L}\)</span></li>
+<li><span class="math inline">\(1 \text{ min} = 60 \text{ s}\)</span></li>
+</ul>
+<p><strong>Step 2 — Chain the conversion factors so unwanted units cancel.</strong></p>
+<p><span class="math display">\[
+2.4\ \frac{\text{m}^3}{\text{s}} \times \frac{1000\ \text{L}}{1\ \text{m}^3} \times \frac{60\ \text{s}}{1\ \text{min}} = 2.4 \times 1000 \times 60 \ \frac{\text{L}}{\text{min}} = 144{,}000 \ \frac{\text{L}}{\text{min}}
+\]</span></p>
+<p><strong>Step 3 — Check reasonableness.</strong> Its always worth asking yourself if you think the final numeric answer will be bigger or smaller than what you started with, if i am going from 1 min to seconds, I expect there the be more seconds than 1. A flow of a few cubic meters per second is a real, moderately-sized stream, so a six-figure liters-per-minute value is plausible — it’s just a much smaller time unit and much smaller volume unit multiplied together. This directionality can help you catch an accidental misuse of a converstion factor.</p>
+<div class="writein">
+
+</div>
+</div>
+<div class="figure"><span style="display:block;" id="fig:foundations-flow-rate-units"></span>
+<img src="precalculus-environmental-science_files/figure-html/foundations-flow-rate-units-1.png" alt="Horizontal bar chart showing the same stream flow, 2.4 cubic meters per second, expressed in four unit combinations, on a logarithmic horizontal axis. Cubic meters per second gives 2.4. Cubic meters per minute gives 144. Liters per second gives 2,400. Liters per minute gives 144,000, the longest bar. Each bar is labeled with its value, showing that smaller volume units and longer time intervals produce larger numbers for the same flow." width="672" />
+<p class="caption">
+Figure 2.2: One flow rate, four ways to write it. Switching to a smaller volume unit (liters instead of cubic meters) or a longer time interval (per minute instead of per second) makes the number larger. The horizontal axis uses a log scale so all four fit.
+</p>
+</div>
+</div>
+<div id="a-subtlety-concentration-units" class="section level3 hasAnchor" number="2.3.2">
+<h3><span class="header-section-number">2.3.2</span> A Subtlety: Concentration Units<a href="foundations-numbers-units-coordinate-systems.html#a-subtlety-concentration-units" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Environmental data often reports concentration in <strong>mg/L</strong> (milligrams per liter) or in <strong>ppm</strong> (parts per million). For dilute aqueous solutions — which describes most natural water — 1 liter of water has a mass of very close to 1000 grams (1 kg), so:</p>
+<p><span class="math display">\[
+1\ \frac{\text{mg}}{\text{L}} \approx 1\ \text{ppm} \quad \text{(dilute water only)}
+\]</span></p>
+<p>This is a convenient approximation, not a universal law — it relies on the density of the <em>solution</em> being close to that of pure water, which breaks down for very concentrated solutions, for other fluids like air or soil, or when working by mass fraction in a non-aqueous medium. Always double check which convention a dataset or regulation is using before assuming the shortcut applies.</p>
+<div class="figure"><span style="display:block;" id="fig:foundations-mgL-vs-ppm-density"></span>
+<img src="precalculus-environmental-science_files/figure-html/foundations-mgL-vs-ppm-density-1.png" alt="Line graph with solution density in kilograms per liter on the horizontal axis, from 1.00 to 1.22, and the equivalent concentration in parts per million on the vertical axis. A dashed horizontal line at 1000 ppm is labeled shortcut assumes 1 mg per L equals 1 ppm. A solid curve starts at about 1000 ppm at a density of 1.00 and falls steadily as density increases. Three points are marked on the curve: fresh water at density about 1.00 and about 1000 ppm, seawater at density about 1.025 and about 976 ppm, and saturated salt brine at density about 1.20 and about 833 ppm." width="672" />
+<p class="caption">
+Figure 2.3: What a reading of 1000 mg/L means in ppm as the solution gets denser. Because ppm is mass of solute per mass of solution, ppm = (mg/L) / density in kg/L. Near fresh water the shortcut holds; for a saturated brine it is off by roughly 17%.
+</p>
+</div>
+</div>
+<div id="worked-example-an-emissions-rate-conversion" class="section level3 hasAnchor" number="2.3.3">
+<h3><span class="header-section-number">2.3.3</span> Worked Example: An Emissions Rate Conversion<a href="foundations-numbers-units-coordinate-systems.html#worked-example-an-emissions-rate-conversion" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A facility reports emitting <strong>18 metric tons of CO₂ per year</strong>. Regulators want this expressed in <strong>kilograms per day</strong>.</p>
+<p><strong>Step 1 — List the givens and the target.</strong></p>
+<ul>
+<li>Given: <span class="math inline">\(18\)</span> metric tons / year</li>
+<li>Target: kg / day</li>
+</ul>
+<p><strong>Step 2 — List conversion facts.</strong></p>
+<ul>
+<li><span class="math inline">\(1\)</span> metric ton <span class="math inline">\(= 1000\)</span> kg</li>
+<li><span class="math inline">\(1\)</span> year <span class="math inline">\(\approx 365\)</span> days</li>
+</ul>
+<p><strong>Step 3 — Chain the factors.</strong></p>
+<p><span class="math display">\[
+18\ \frac{\text{tons}}{\text{yr}} \times \frac{1000\ \text{kg}}{1\ \text{ton}} \times \frac{1\ \text{yr}}{365\ \text{days}} \approx 49.3\ \frac{\text{kg}}{\text{day}}
+\]</span></p>
+<p><strong>Step 4 — Interpret.</strong> This facility emits roughly 49 kg of CO₂ every day — a way of expressing the same yearly total that’s easier to compare against a daily operational limit.</p>
+<div class="figure"><span style="display:block;" id="fig:foundations-emissions-per-day"></span>
+<img src="precalculus-environmental-science_files/figure-html/foundations-emissions-per-day-1.png" alt="Line graph of cumulative CO2 emitted, in kilograms, against day of the year from 0 to 365. A straight line rises from 0 kilograms on day 0 to 18,000 kilograms on day 365, and the end point is labeled 18,000 kg equals 18 metric tons after one year. Near the start of the line, a small right triangle spans 30 days horizontally and about 1,479 kilograms vertically, labeled 1,479 kg over 30 days, which is about 49.3 kg per day." width="672" />
+<p class="caption">
+Figure 2.4: The facility’s cumulative CO2 emissions over one year. The yearly total (18 metric tons = 18,000 kg) and the daily rate (about 49.3 kg/day) describe the same line: the daily rate is how steeply it climbs.
+</p>
+</div>
+</div>
+<div id="a-famous-example-the-mars-climate-orbiter" class="section level3 hasAnchor" number="2.3.4">
+<h3><span class="header-section-number">2.3.4</span> A Famous Example: The Mars Climate Orbiter 🚀<a href="#a-famous-example-the-mars-climate-orbiter" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Mismatched units aren’t just a classroom nuisance — they’ve caused real, expensive failures. In 1999, NASA’s Mars Climate Orbiter burned up on entry into the Mars atmosphere. The investigation found that one engineering team had provided their thrust data in <strong>pound-seconds</strong> (an imperial unit), while the navigation software on the other end of the pipeline expected the value in <strong>newton-seconds</strong> (the metric unit). The software used the number as given, without converting it, and the resulted in a ~$240 million fireball (adjusted for today’s dollars).</p>
+<p>No individual calculation was “wrong” — every team did their own math correctly. The failure was a <strong>unit mismatch at the handoff</strong> between two systems: a number changed hands without its units being checked. It’s the same failure mode as forgetting to convert mg/L to ppm before comparing a reading to a regulatory limit — just with a much higher price tag. The lesson is simple: always track units through every step, and always double-check them at every handoff, not just within your own calculation.</p>
+<div class="figure"><span style="display:block;" id="fig:foundations-mars-orbiter-mismatch"></span>
+<img src="precalculus-environmental-science_files/figure-html/foundations-mars-orbiter-mismatch-1.png" alt="Horizontal bar chart comparing two readings of the same thruster report, the number 1.0, with impulse in newton-seconds on the horizontal axis. The top bar, labeled what the software assumed, 1.0 read as newton-seconds, extends to 1.0. The bottom bar, labeled what the thrusters actually delivered, 1.0 pound-force seconds, extends to about 4.45. The longer bar is labeled 4.45 newton-seconds, showing the impulse was underestimated by a factor of about 4.45." width="672" />
+<p class="caption">
+Figure 2.5: The same number, read in the wrong unit. A thruster report of 1.0 in pound-force seconds is an impulse of about 4.45 N·s. Read as 1.0 N·s, every firing looked about 4.45 times smaller than it really was.
+</p>
+</div>
+</div>
+<div id="concept-check-unit-conversion" class="section level3 unnumbered hasAnchor">
+<h3>Concept Check: Unit Conversion<a href="foundations-numbers-units-coordinate-systems.html#concept-check-unit-conversion" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>1. A monitoring station reports a pollutant level of 3 mg/L in a dilute water sample. Approximately how many ppm is this?</strong></p>
+<details>
+<summary>
+<strong>Click to reveal answer</strong>
+</summary>
+<p>About <strong>3 ppm</strong> — for dilute aqueous solutions, mg/L and ppm are approximately interchangeable.</p>
+</details>
+<p><strong>2. You need to convert 5 acres to square meters, and you know 1 acre ≈ 4047 m². Which fraction would you multiply by?</strong></p>
+<details>
+<summary>
+<strong>Click to reveal answer</strong>
+</summary>
+<p><span class="math display">\[5\ \text{acres} \times \frac{4047\ \text{m}^2}{1\ \text{acre}}\]</span></p>
+<p>The acre units are in the denominator of the conversion factor so they cancel with the acres you’re converting from, leaving m².</p>
+</details>
+<p><strong>3. Why doesn’t the mg/L ≈ ppm shortcut work for a very salty brine solution?</strong></p>
+<details>
+<summary>
+<strong>Click to reveal answer</strong>
+</summary>
+<p>The shortcut relies on 1 liter of solution having a mass close to 1000 g (the density of pure water). A concentrated brine is noticeably denser than pure water, so the same mass of solute represents a different ppm value than it would in dilute water.</p>
+</details>
+<hr />
+</div>
+</div>
+<div id="coordinate-systems" class="section level2 hasAnchor" number="2.4">
+<h2><span class="header-section-number">2.4</span> Coordinate Systems<a href="foundations-numbers-units-coordinate-systems.html#coordinate-systems" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="locating-points-in-a-plane" class="section level3 hasAnchor" number="2.4.1">
+<h3><span class="header-section-number">2.4.1</span> Locating Points in a Plane<a href="foundations-numbers-units-coordinate-systems.html#locating-points-in-a-plane" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A <strong>coordinate system</strong> lets us assign a precise location to a point using numbers. In the <strong>Cartesian plane</strong>, every point is described by an ordered pair <span class="math inline">\((x, y)\)</span>: how far to move horizontally (<span class="math inline">\(x\)</span>) and vertically (<span class="math inline">\(y\)</span>) from a fixed reference point called the <strong>origin</strong>, <span class="math inline">\((0,0)\)</span>.</p>
+<p>For environmental work, the origin and axes are often chosen to make the numbers convenient — for instance, “meters east” and “meters north” of a reference stake at a field site, rather than raw latitude and longitude (we’ll work with true geographic coordinates once we cover angular measure in Chapter 7).</p>
+<div class="figure"><span style="display:block;" id="fig:foundations-cartesian-quadrants"></span>
+<img src="precalculus-environmental-science_files/figure-html/foundations-cartesian-quadrants-1.png" alt="A Cartesian coordinate plane with the origin labeled (0, 0) reference stake. The horizontal axis is labeled meters east, positive x, to the right and west, negative x, to the left. The vertical axis is labeled north, positive y, at the top and south, negative y, at the bottom. The four quadrants are labeled: Quadrant I at upper right with signs plus, plus; Quadrant II at upper left with minus, plus; Quadrant III at lower left with minus, minus; Quadrant IV at lower right with plus, minus. An example point at (3, 2) is marked, with dashed lines showing a move of 3 units east along the x-axis and then 2 units north." width="672" />
+<p class="caption">
+Figure 2.6: The Cartesian plane on a local field grid. The reference stake is the origin; east and north are positive, west and south are negative. The signs of x and y tell you which quadrant a point is in.
+</p>
+</div>
+<div class="promptbox">
+<p><strong>Setting Up a Local Grid</strong></p>
+<p>A field team sets up a reference stake at a wetland restoration site and calls it <span class="math inline">\((0, 0)\)</span>. They record each new sampling point as meters east (x) and meters north (y) of that stake.</p>
+<p>Station A is 40 m east and 30 m north of the stake. Station B is 10 m west and 60 m north. What are the coordinates of each, using the convention that west and south are negative?</p>
+<div class="writein">
+
+</div>
+</div>
+</div>
+<div id="environmental-application-a-monitoring-network" class="section level3 hasAnchor" number="2.4.2">
+<h3><span class="header-section-number">2.4.2</span> Environmental Application: A Monitoring Network<a href="foundations-numbers-units-coordinate-systems.html#environmental-application-a-monitoring-network" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The table and plot below show five sampling stations placed around a small watershed, using a local meters-east / meters-north coordinate grid centered on the stream gauge.</p>
+<table>
+<caption><span id="tab:monitoring-stations-table">Table 2.1: </span>Sampling station locations relative to the stream gauge.</caption>
+<thead>
+<tr class="header">
+<th align="left">Station</th>
+<th align="right">East (m)</th>
+<th align="right">North (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Gauge (origin)</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Upstream Well</td>
+<td align="right">-120</td>
+<td align="right">80</td>
+</tr>
+<tr class="odd">
+<td align="left">Downstream Well</td>
+<td align="right">180</td>
+<td align="right">-40</td>
+</tr>
+<tr class="even">
+<td align="left">Wetland Inlet</td>
+<td align="right">60</td>
+<td align="right">150</td>
+</tr>
+<tr class="odd">
+<td align="left">Wetland Outlet</td>
+<td align="right">95</td>
+<td align="right">210</td>
+</tr>
+</tbody>
+</table>
+<div class="figure"><span style="display:block;" id="fig:monitoring-stations-plot"></span>
+<img src="precalculus-environmental-science_files/figure-html/monitoring-stations-plot-1.png" alt="Scatter plot showing five labeled points on a coordinate grid with axes meters east and meters north. The gauge sits at the origin, with an upstream well to the northwest, a downstream well to the southeast, and a wetland inlet and outlet to the northeast." width="672" />
+<p class="caption">
+Figure 2.7: Sampling stations plotted on a local coordinate grid centered on the stream gauge.
+</p>
+</div>
+<p>Notice that a negative x-coordinate means “west of the gauge,” and a negative y-coordinate means “south of the gauge”. This is just like the four quadrants of a standard Cartesian plane.</p>
+<hr />
+</div>
+</div>
+<div id="the-distance-formula" class="section level2 hasAnchor" number="2.5">
+<h2><span class="header-section-number">2.5</span> The Distance Formula<a href="foundations-numbers-units-coordinate-systems.html#the-distance-formula" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="deriving-the-distance-formula" class="section level3 hasAnchor" number="2.5.1">
+<h3><span class="header-section-number">2.5.1</span> Deriving the Distance Formula<a href="foundations-numbers-units-coordinate-systems.html#deriving-the-distance-formula" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>How far apart are two stations, say the Upstream Well at <span class="math inline">\((-120, 80)\)</span> and the Downstream Well at <span class="math inline">\((180, -40)\)</span>? The horizontal separation and vertical separation form two legs of a right triangle, and the straight-line distance between the points is the hypotenuse. By the Pythagorean theorem:</p>
+<p><span class="math display">\[
+d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+\]</span></p>
+<p>This is the <strong>distance formula</strong> — it’s simply the Pythagorean theorem written in coordinate form.</p>
+<div class="figure"><span style="display:block;" id="fig:foundations-distance-right-triangle"></span>
+<img src="precalculus-environmental-science_files/figure-html/foundations-distance-right-triangle-1.png" alt="Map in meters east and north of the stream gauge, with equal scaling on both axes. The Upstream Well is marked at (negative 120, 80) and the Downstream Well at (180, negative 40). A right triangle connects them. The horizontal leg runs east from the Upstream Well to a right-angle corner at (180, 80) and is labeled x2 minus x1 equals 300 m. The vertical leg runs south from that corner to the Downstream Well and is labeled y2 minus y1 equals negative 120 m, a 120 m drop. The slanted hypotenuse joining the two wells directly is labeled d. A small square marks the right angle at the corner." width="672" />
+<p class="caption">
+Figure 2.8: The distance formula as a right triangle. The east-west separation and north-south separation between the two wells are the legs; the straight-line distance d is the hypotenuse.
+</p>
+</div>
+</div>
+<div id="worked-example-distance-between-two-wells" class="section level3 hasAnchor" number="2.5.2">
+<h3><span class="header-section-number">2.5.2</span> Worked Example: Distance Between Two Wells<a href="foundations-numbers-units-coordinate-systems.html#worked-example-distance-between-two-wells" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Using the Upstream Well <span class="math inline">\((-120, 80)\)</span> and Downstream Well <span class="math inline">\((180, -40)\)</span>:</p>
+<p><strong>Step 1 — Identify the coordinates.</strong></p>
+<p><span class="math inline">\((x_1, y_1) = (-120, 80)\)</span>, <span class="math inline">\((x_2, y_2) = (180, -40)\)</span></p>
+<p><strong>Step 2 — Substitute into the formula.</strong></p>
+<p><span class="math display">\[
+d = \sqrt{(180 - (-120))^2 + (-40 - 80)^2} = \sqrt{(300)^2 + (-120)^2}
+\]</span></p>
+<p><strong>Step 3 — Simplify.</strong></p>
+<p><span class="math display">\[
+d = \sqrt{90000 + 14400} = \sqrt{104400} \approx 323.1 \text{ m}
+\]</span></p>
+<p><strong>Step 4 — Interpret.</strong> The two wells are roughly 323 meters apart in a straight line — useful information if, for example, you’re deciding whether contamination could realistically spread from one well to the other through groundwater flow in a given time.</p>
+</div>
+<div id="concept-check-distance-formula" class="section level3 unnumbered hasAnchor">
+<h3>Concept Check: Distance Formula<a href="foundations-numbers-units-coordinate-systems.html#concept-check-distance-formula" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>1. Two air quality sensors sit at <span class="math inline">\((0, 0)\)</span> and <span class="math inline">\((6, 8)\)</span>, in kilometers. How far apart are they?</strong></p>
+<details>
+<summary>
+<strong>Click to reveal answer</strong>
+</summary>
+<p><span class="math display">\[d = \sqrt{(6-0)^2 + (8-0)^2} = \sqrt{36+64} = \sqrt{100} = 10 \text{ km}\]</span></p>
+</details>
+<p><strong>2. If two points have the same y-coordinate, what does the distance formula simplify to?</strong></p>
+<details>
+<summary>
+<strong>Click to reveal answer</strong>
+</summary>
+<p>The <span class="math inline">\((y_2-y_1)^2\)</span> term becomes 0, so <span class="math inline">\(d = \sqrt{(x_2-x_1)^2} = |x_2 - x_1|\)</span> — just the horizontal separation. This matches intuition: if two points sit on the same horizontal line, the distance between them is simply how far apart they are left-to-right.</p>
+</details>
+<p><strong>3. Why does the distance formula use squared differences rather than just <span class="math inline">\((x_2-x_1) + (y_2-y_1)\)</span>?</strong></p>
+<details>
+<summary>
+<strong>Click to reveal answer</strong>
+</summary>
+<p>Because the formula comes from the Pythagorean theorem, which relates the squared side lengths of a right triangle. Squaring also ensures a negative difference doesn’t cancel out a positive one — distance should always come out non-negative.</p>
+</details>
+<hr />
+</div>
+</div>
+<div id="practice-multi-step-conversions" class="section level2 hasAnchor" number="2.6">
+<h2><span class="header-section-number">2.6</span> Practice: Multi-Step Conversions<a href="foundations-numbers-units-coordinate-systems.html#practice-multi-step-conversions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="what-are-you-practicing" class="section level3 hasAnchor" number="2.6.1">
+<h3><span class="header-section-number">2.6.1</span> What Are You Practicing?<a href="foundations-numbers-units-coordinate-systems.html#what-are-you-practicing" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>These problems combine unit conversion with basic interpretation, using data from the watershed monitoring network introduced above. Some problems require you to convert units <em>before</em> you can compare or combine numbers; others ask you to combine a unit conversion with a coordinate or distance calculation.</p>
+</div>
+<div id="how-to-approach-these-problems" class="section level3 hasAnchor" number="2.6.2">
+<h3><span class="header-section-number">2.6.2</span> How to Approach These Problems<a href="foundations-numbers-units-coordinate-systems.html#how-to-approach-these-problems" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ol style="list-style-type: decimal">
+<li>Identify what units you’re given and what units you need.</li>
+<li>Write out the conversion factor(s) you need as fractions equal to 1.</li>
+<li>Chain the factors so unwanted units cancel.</li>
+<li>Once units are consistent, do the underlying arithmetic or geometry (a distance calculation, a comparison, etc.).</li>
+<li>Check whether your final answer is a reasonable size for the real-world quantity it represents.</li>
+</ol>
+</div>
+<div id="practice-problems" class="section level3 hasAnchor" number="2.6.3">
+<h3><span class="header-section-number">2.6.3</span> Practice Problems<a href="foundations-numbers-units-coordinate-systems.html#practice-problems" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>1.</strong> The wetland inlet station reports a nitrate concentration of 0.008 g/L. Express this in mg/L, then decide whether it exceeds a 5 ppm regulatory threshold (for this dilute sample, treat mg/L ≈ ppm).</p>
+<details>
+<summary>
+<strong>Click to reveal solution</strong>
+</summary>
+<p><span class="math inline">\(0.008\ \text{g/L} \times \dfrac{1000\ \text{mg}}{1\ \text{g}} = 8\ \text{mg/L} \approx 8\ \text{ppm}\)</span>, which <strong>exceeds</strong> the 5 ppm threshold.</p>
+</details>
+<p><strong>2.</strong> A well pump moves water at 15 gallons per minute. Given <span class="math inline">\(1\)</span> gallon <span class="math inline">\(\approx 3.785\)</span> L, express this rate in liters per hour.</p>
+<details>
+<summary>
+<strong>Click to reveal solution</strong>
+</summary>
+<p><span class="math display">\[
+15\ \frac{\text{gal}}{\text{min}} \times \frac{3.785\ \text{L}}{1\ \text{gal}} \times \frac{60\ \text{min}}{1\ \text{hr}} \approx 3406.5\ \frac{\text{L}}{\text{hr}}
+\]</span></p>
+</details>
+<p><strong>3.</strong> Using the monitoring station table above, find the straight-line distance between the Wetland Inlet <span class="math inline">\((60, 150)\)</span> and Wetland Outlet <span class="math inline">\((95, 210)\)</span>, in meters.</p>
+<details>
+<summary>
+<strong>Click to reveal solution</strong>
+</summary>
+<p><span class="math display">\[
+d = \sqrt{(95-60)^2 + (210-150)^2} = \sqrt{35^2 + 60^2} = \sqrt{1225 + 3600} = \sqrt{4825} \approx 69.5 \text{ m}
+\]</span></p>
+</details>
+<p><strong>4.</strong> A sensor logs temperature in degrees Fahrenheit, but your model needs Celsius. Using <span class="math inline">\(C = \dfrac{5}{9}(F - 32)\)</span>, convert a reading of 68°F to Celsius, then explain in one sentence why this conversion is <em>not</em> a simple multiply-by-a-fraction dimensional analysis problem like the others in this section.</p>
+<details>
+<summary>
+<strong>Click to reveal solution</strong>
+</summary>
+<p><span class="math inline">\(C = \frac{5}{9}(68-32) = \frac{5}{9}(36) = 20\)</span>°C. Unlike the other conversions, this one requires <em>subtracting</em> 32 first — the Fahrenheit and Celsius scales don’t share a common zero point, so the conversion is an affine function (multiply <em>and</em> shift), not a pure scaling.</p>
+</details>
+<p><strong>5.</strong> A watershed’s annual sediment load is reported as 2,400,000 kg/year. Express this as metric tons per day (1 metric ton = 1000 kg; use 365 days/year).</p>
+<details>
+<summary>
+<strong>Click to reveal solution</strong>
+</summary>
+<p><span class="math display">\[
+2{,}400{,}000\ \frac{\text{kg}}{\text{yr}} \times \frac{1\ \text{ton}}{1000\ \text{kg}} \times \frac{1\ \text{yr}}{365\ \text{days}} \approx 6.58\ \frac{\text{tons}}{\text{day}}
+\]</span></p>
+</details>
+<p><strong>6.</strong> The Upstream Well sits at <span class="math inline">\((-120, 80)\)</span>. A new proposed well site is 50 m directly east and 50 m directly south of it. What are the coordinates of the new site, and how far is it from the stream gauge at the origin?</p>
+<details>
+<summary>
+<strong>Click to reveal solution</strong>
+</summary>
+<p>New site: <span class="math inline">\((-120+50,\ 80-50) = (-70, 30)\)</span>.</p>
+<p>Distance from origin: <span class="math inline">\(d = \sqrt{(-70)^2 + 30^2} = \sqrt{4900+900} = \sqrt{5800} \approx 76.2\)</span> m.</p>
+</details>
+<hr />
+</div>
+</div>
+<div id="skills-drills" class="section level2 hasAnchor" number="2.7">
+<h2><span class="header-section-number">2.7</span> Skills Drills<a href="foundations-numbers-units-coordinate-systems.html#skills-drills" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>These drills strip away the environmental context so you can build raw fluency with the mechanics. Show your work, then check your answer.</p>
+<div id="unit-conversion-chains" class="section level3 hasAnchor" number="2.7.1">
+<h3><span class="header-section-number">2.7.1</span> Unit Conversion Chains<a href="foundations-numbers-units-coordinate-systems.html#unit-conversion-chains" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Convert each quantity to the target unit.</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(3.2\)</span> km to m</li>
+<li><span class="math inline">\(750\)</span> mL to L</li>
+<li><span class="math inline">\(4.5\)</span> hours to seconds</li>
+<li><span class="math inline">\(2\)</span> metric tons to kg</li>
+<li><span class="math inline">\(60\)</span> mph to m/s (use <span class="math inline">\(1\)</span> mile <span class="math inline">\(\approx 1609\)</span> m)</li>
+<li><span class="math inline">\(120\)</span> mg/L to g/L</li>
+</ol>
+<details>
+<summary>
+<strong>Click to reveal answers</strong>
+</summary>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(3200\)</span> m</li>
+<li><span class="math inline">\(0.75\)</span> L</li>
+<li><span class="math inline">\(16{,}200\)</span> s</li>
+<li><span class="math inline">\(2000\)</span> kg</li>
+<li><span class="math inline">\(\approx 26.8\)</span> m/s</li>
+<li><span class="math inline">\(0.12\)</span> g/L</li>
+</ol>
+</details>
+</div>
+<div id="plotting-points" class="section level3 hasAnchor" number="2.7.2">
+<h3><span class="header-section-number">2.7.2</span> Plotting Points<a href="foundations-numbers-units-coordinate-systems.html#plotting-points" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Plot each point on a coordinate plane and state which quadrant (or axis) it falls on.</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\((4, 5)\)</span></li>
+<li><span class="math inline">\((-3, 2)\)</span></li>
+<li><span class="math inline">\((-6, -1)\)</span></li>
+<li><span class="math inline">\((7, -2)\)</span></li>
+<li><span class="math inline">\((0, -4)\)</span></li>
+<li><span class="math inline">\((-5, 0)\)</span></li>
+</ol>
+<details>
+<summary>
+<strong>Click to reveal answers</strong>
+</summary>
+<ol style="list-style-type: decimal">
+<li>Quadrant I</li>
+<li>Quadrant II</li>
+<li>Quadrant III</li>
+<li>Quadrant IV</li>
+<li>On the y-axis</li>
+<li>On the x-axis</li>
+</ol>
+</details>
+</div>
+<div id="distance-calculations" class="section level3 hasAnchor" number="2.7.3">
+<h3><span class="header-section-number">2.7.3</span> Distance Calculations<a href="foundations-numbers-units-coordinate-systems.html#distance-calculations" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Find the distance between each pair of points.</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\((0,0)\)</span> and <span class="math inline">\((3,4)\)</span></li>
+<li><span class="math inline">\((1,1)\)</span> and <span class="math inline">\((4,5)\)</span></li>
+<li><span class="math inline">\((-2,3)\)</span> and <span class="math inline">\((2,-3)\)</span></li>
+<li><span class="math inline">\((5,0)\)</span> and <span class="math inline">\((0,12)\)</span></li>
+<li><span class="math inline">\((-1,-1)\)</span> and <span class="math inline">\((-4,-5)\)</span></li>
+</ol>
+<details>
+<summary>
+<strong>Click to reveal answers</strong>
+</summary>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(5\)</span></li>
+<li><span class="math inline">\(5\)</span></li>
+<li><span class="math inline">\(\sqrt{16+36} = \sqrt{52} \approx 7.21\)</span></li>
+<li><span class="math inline">\(13\)</span></li>
+<li><span class="math inline">\(5\)</span></li>
+</ol>
+</details>
+<hr />
+</div>
+</div>
+<div id="test-1-preview" class="section level2 unnumbered hasAnchor">
+<h2>Test 1 Preview<a href="foundations-numbers-units-coordinate-systems.html#test-1-preview" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>This chapter is the first of three chapters covered on Test 1. See the Test 1 Review chapter in the back matter once Chapters 2 and 3 are complete.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="lines-circles-linear-modeling.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["precalculus-environmental-science.pdf", "precalculus-environmental-science.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

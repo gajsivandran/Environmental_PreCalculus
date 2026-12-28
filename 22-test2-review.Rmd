@@ -1,0 +1,10 @@
+# Test 2 Review Material {-}
+
+Below are resources to help you practice and prepare for Test 2.
+
+Test 2 will cover the material covered in Chapters 4–5 of this textbook:
+
+- quadratic functions and optimization
+- function composition and inverse functions
+
+*(Practice problems to be drafted.)*
