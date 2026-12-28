@@ -12,13 +12,13 @@ By the end of this chapter, you will be able to:
 
 ## Solving Sinusoidal Equations
 
-Solving a sinusoidal equation for a specific input follows the same pattern as the inverse-trig worked example in Chapter 9: isolate the sine (or cosine) term, apply the inverse function, then finish the algebra. The one new wrinkle worth naming explicitly here: because sine and cosine repeat every cycle, a sinusoidal equation almost always has **more than one valid solution** within a given time span, even though the inverse function only ever returns one of them directly.
+Solving a sinusoidal equation for a specific input follows the same pattern as the inverse-trig worked example in Chapter 9: isolate the sine (or cosine) term, apply the inverse function, then finish the algebra. There's one new wrinkle. Sine and cosine repeat every cycle, so there's usually **more than one solution** in the time span you care about. The inverse function only gives you one of them. You have to go and find the rest.
 
 ### Worked Example: Two Solutions, One Cycle
 
 Using the harbor tide model from Chapter 9, \(y(t) = 1.5\sin\left(\dfrac{\pi}{6}t\right)+2.5\), find **all** times \(t\) between 0 and 12 hours when the tide is at 3.5 m.
 
-**Step 1 — Isolate and apply the inverse, as before.**
+**Step 1: Isolate and apply the inverse, as before.**
 
 $$
 \sin\left(\frac{\pi}{6}t\right) = \frac{1}{1.5} \approx 0.667 \quad\Rightarrow\quad \frac{\pi}{6}t = \sin^{-1}(0.667) \approx 0.730
@@ -28,9 +28,9 @@ $$
 t \approx 0.730 \times \frac{6}{\pi} \approx 1.39 \text{ hours}
 $$
 
-This matches the single solution found in Chapter 9 — but it isn't the only time in the 12-hour window when the tide hits 3.5 m.
+This is the solution we found in Chapter 9. It isn't the only time in the 12-hour window when the tide hits 3.5 m.
 
-**Step 2 — Find the second solution using symmetry.** Sine is symmetric about its peak: if \(\theta_0\) is one solution to \(\sin(\theta) = k\), then \(\pi - \theta_0\) is the other solution within one cycle. So:
+**Step 2: Find the second solution using symmetry.** Sine is symmetric about its peak: if \(\theta_0\) is one solution to \(\sin(\theta) = k\), then \(\pi - \theta_0\) is the other solution within one cycle. So:
 
 $$
 \frac{\pi}{6}t = \pi - 0.730 \approx 2.412 \quad\Rightarrow\quad t \approx 2.412\times\frac{6}{\pi}\approx 4.61 \text{ hours}
@@ -73,7 +73,7 @@ ggplot(data.frame(th = th, y = sin(th)), aes(th, y)) +
   theme(panel.grid.minor = element_blank())
 ```
 
-**Step 3 — Interpret.** The tide reaches 3.5 m **twice** in this 12-hour cycle: once around \(t\approx1.39\) hours (rising toward high tide) and again around \(t\approx4.61\) hours (falling back down from high tide). Reporting only the first answer from the inverse sine would have missed half the picture.
+**Step 3: Interpret.** The tide reaches 3.5 m **twice** in this 12-hour cycle: once around \(t\approx1.39\) hours (rising toward high tide) and again around \(t\approx4.61\) hours (falling back down from high tide). If you'd stopped at the inverse sine you would have missed the second one.
 
 ::: promptbox
 
@@ -84,14 +84,67 @@ Sketch (or picture) the tide curve from the example above. Mark the horizontal l
 <div class="writein"></div>
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Go up to the peak, and then come back down.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Twice, and it matches.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The curve starts at 2.5, goes up past 3.5 to its peak of 4 at \(t = 3\), and comes back down past 3.5. That's one crossing on each side of the peak.
+
+After \(t = 6\) it's below 2.5, and it doesn't get back up to 3.5 before \(t = 12\).
+
+So there are two, at about 1.39 and 4.61 hours. They're both 1.61 hours away from the peak.
+
+```{r sm-two, fig.cap="The tide passes 3.5 m twice.", fig.alt="Tide curve over 12 hours with a dashed line at 3.5 meters. It crosses at 1.39 and 4.61 hours.", echo=FALSE, fig.height=4}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+curve(1.5*sin(pi/6*x) + 2.5, 0, 12, n = 800, lwd = 3, col = "#1a4b8c", ylim = c(0.5, 4.6), xlab = "Hours", ylab = "Tide height (m)")
+abline(h = 3.5, lty = 2, lwd = 2, col = "#9a2820"); points(c(1.39, 4.61), rep(3.5, 2), pch = 19, cex = 1.3, col = "#9a2820"); lb(c(1.39, 4.61), 3.5, c("1.39", "4.61"), rep(c(6, 5), length.out = 2))
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Concept Check: Solving for a Specific Time {-}
 
 **1. For \(y(t) = 4\sin(t)\), one solution to \(y(t)=2\) is \(t = \sin^{-1}(0.5) = \pi/6\). What is the second solution within \(0\) to \(2\pi\)?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Using the symmetry rule: \(t = \pi - \pi/6 = 5\pi/6\).
+The second one is \(\pi\) minus the first one.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\dfrac{5\pi}{6}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(t = \pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}\)
+
+**Check:** \(4\sin\left(\dfrac{5\pi}{6}\right) = 4(0.5) = 2\). Good.
+
+</details>
+
+</details>
 
 </details>
 
@@ -99,13 +152,13 @@ Using the symmetry rule: \(t = \pi - \pi/6 = 5\pi/6\).
 
 ## The Full Modeling Workflow
 
-Every chapter in this book has built a piece of the same workflow: take a real quantity, decide what family of function best matches how it behaves, fit that function's parameters to data, and use the resulting equation to predict, interpret, or solve. This section walks through that workflow start to finish, on a single dataset.
+We've been building up to this all the way through the book. You take a real quantity, decide which family of functions matches it, fit the parameters to the data, and then use the equation to predict something. Here's the whole thing from start to finish on one dataset.
 
 ### Worked Example: From Data to Prediction
 
 Suppose a research buoy records water temperature at the surface of a lake every month for a year, and the values trace out a clear seasonal cycle: a summer peak around 22°C and a winter low around 6°C, with the peak occurring near the start of August (month 8, if January is month 1).
 
-**Step 1 — Choose the function family.** A repeating annual cycle is a strong signal for a **sinusoidal function** (Chapter 9), not linear, exponential, or rational — this is the "shape of change" recognition skill from the very first chapter of this book, now applied to real data.
+**Step 1: Choose the function family.** A repeating annual cycle is a strong signal for a **sinusoidal function** (Chapter 9), not linear, exponential, or rational. This is the "shapes of change" question from the start of the book.
 
 ```{r sinmodel-function-families, fig.cap="The function families from this book, each drawn by its characteristic shape of change. Choosing a model starts with matching the data's shape to one of these: steady change, a single turning point, proportional growth or decay, levelling toward an asymptote, or a repeating cycle.", fig.width=9.5, fig.height=5, fig.alt="Six small panels arranged in two rows of three, each showing one curve with no axis numbers. Linear: a straight rising line, labeled constant rate of change. Quadratic: a downward-opening parabola with a single peak, labeled one turning point. Exponential growth: a curve that starts flat and bends sharply upward, labeled multiplies by the same factor. Exponential decay to a baseline: a curve that drops quickly then levels off above zero, labeled decays toward a baseline. Rational: a curve that rises quickly then levels off below a dashed horizontal asymptote, labeled approaches an asymptote. Sinusoidal: a smooth repeating wave, labeled repeating cycle.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -143,15 +196,15 @@ ggplot(df, aes(x, y)) +
         strip.text = element_text(face = "bold", size = 10.5, lineheight = 0.95))
 ```
 
-**Step 2 — Extract amplitude and vertical shift from the peak and trough.**
+**Step 2: Extract amplitude and vertical shift from the peak and trough.**
 
 $$
 D = \frac{22+6}{2} = 14, \qquad A = \frac{22-6}{2} = 8
 $$
 
-**Step 3 — Set the period.** One full annual cycle: period \(=12\) months, so \(B = \dfrac{2\pi}{12} = \dfrac{\pi}{6}\).
+**Step 3: Set the period.** One full annual cycle: period \(=12\) months, so \(B = \dfrac{2\pi}{12} = \dfrac{\pi}{6}\).
 
-**Step 4 — Set the phase shift using the peak location.** Sine reaches its maximum a quarter-cycle (3 months) after it crosses the midline going up. Since the peak is at month 8, the midline-crossing (going up) is at month 5, so \(C = 5\).
+**Step 4: Set the phase shift using the peak location.** Sine reaches its maximum a quarter-cycle (3 months) after it crosses the midline going up. Since the peak is at month 8, the midline-crossing (going up) is at month 5, so \(C = 5\).
 
 ```{r sinmodel-reading-parameters, fig.cap="Reading the lake model's parameters from its features. The peak (22°C) and trough (6°C) set the midline D = 14 and amplitude A = 8. One cycle is 12 months. Sine crosses its midline going up a quarter-cycle (3 months) before its peak, so a peak at month 8 puts the cycle's start at month 5: C = 5.", fig.alt="Graph of lake surface temperature in degrees Celsius against month from 1 to 12. A smooth wave peaks at 22 degrees at month 8 and reaches a low of 6 degrees at month 2. Dotted horizontal lines mark 22 and 6, and a dashed midline at 14 is labeled D equals (22 plus 6) over 2 equals 14. A vertical double arrow from the midline to the peak is labeled A equals 8. The peak at month 8 is marked. A point on the midline at month 5, where the curve crosses going up, is marked and labeled C equals 5. Above the curve, a horizontal arrow runs back from month 8 to month 5 and is labeled a quarter cycle, 3 months before the peak.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -190,13 +243,13 @@ ggplot(data.frame(t = t, T = T_fn(t)), aes(t, T)) +
   theme(panel.grid.minor = element_blank())
 ```
 
-**Step 5 — Assemble the model.**
+**Step 5: Assemble the model.**
 
 $$
 T(t) = 8\sin\left(\frac{\pi}{6}(t-5)\right) + 14
 $$
 
-**Step 6 — Use it to predict.** What temperature does the model predict for month 11 (November)?
+**Step 6: Use it to predict.** What temperature does the model predict for month 11 (November)?
 
 $$
 T(11) = 8\sin\left(\frac{\pi}{6}(11-5)\right)+14 = 8\sin(\pi)+14 = 8(0)+14 = 14°C
@@ -228,7 +281,7 @@ ggplot(df, aes(x = t, y = T)) +
 
 **Putting It All Together**
 
-A watershed manager wants to predict the seasonal peak concentration of a nutrient that spikes each spring due to snowmelt runoff, then decays over the summer as flows subside. Using tools from across this book, sketch — in words — how you would approach this:
+A watershed manager wants to predict the seasonal peak concentration of a nutrient that spikes each spring due to snowmelt runoff, then decays over the summer as flows subside. Using tools from this book, describe in words how you would approach this:
 
 - What shape of function would you use for the *spring spike and rise*? (Chapter 4 or 9?)
 - What shape of function would you use for the *summer decay*? (Chapter 6?)
@@ -236,6 +289,38 @@ A watershed manager wants to predict the seasonal peak concentration of a nutrie
 
 <div class="writein tall"></div>
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You don't have to use one function for the whole year. What did we do in Chapter 3 when one formula wasn't enough?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+There's more than one good answer. One of them is a piecewise function: a rise up to the peak, and then exponential decay.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The spring rise:** if it happens every year at about the same time, the rising part of a sine wave works well. If you only care about one spring, a parabola that opens downward gives you a single peak.
+
+**The summer decay:** exponential decay toward a baseline. The nutrient falls quickly at first and then levels off.
+
+**Put them together:** you've got one rule before the peak and another one after it. That's a piecewise function from Chapter 3. Make sure the two pieces agree at the peak.
+
+**What you'd need to know:** when the peak happens and how high it is, the baseline level, and at least one more reading during the summer so you can find the decay rate.
+
+```{r sm-pulse, fig.cap="One way to do it: a sine wave up to the peak, and exponential decay after it. The numbers are made up.", fig.alt="Curve rising smoothly to a peak in month 4, then decaying quickly toward a dashed baseline.", echo=FALSE, fig.height=4}
+x1 <- seq(1, 4, length.out = 200); x2 <- seq(4, 12, length.out = 400); plot(NA, xlim = c(1, 12), ylim = c(0, 11), xlab = "Month", ylab = "Nutrient concentration"); lines(x1, 6 + 4*sin(pi/3*(x1 - 2.5)), lwd = 3, col = "#1a4b8c"); lines(x2, 2 + 8*0.55^(x2 - 4), lwd = 3, col = "#9a2820"); abline(h = 2, lty = 2); legend("topright", c("Spring rise", "Summer decay"), col = c("#1a4b8c", "#9a2820"), lwd = 3)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -247,27 +332,74 @@ Choosing the right function family from the whole course based on a system's des
 
 ### Practice Problems
 
-**1.** A river's turbidity (cloudiness) rises sharply after each rainstorm and then decays back toward a clear baseline over the following days, in a pattern that repeats after every storm but doesn't cycle on a fixed calendar schedule. Which function family from this book best matches a single post-storm decay — exponential, sinusoidal, or quadratic? Explain your reasoning in one sentence.
+**1.** A river's turbidity (cloudiness) rises sharply after each rainstorm and then decays back toward a clear baseline over the following days, in a pattern that repeats after every storm but doesn't cycle on a fixed calendar schedule. Which function family from this book best matches a single post-storm decay: exponential, sinusoidal, or quadratic? Explain your reasoning in one sentence.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-**Exponential.** A single storm's turbidity spike decaying back toward a baseline is a decay-toward-equilibrium pattern (like the lake temperature after a cold snap in Chapter 6) — it isn't a repeating annual cycle (which would call for sinusoidal), and it isn't described by a single symmetric peak the way a quadratic optimization problem is.
+Just look at one storm. The water starts out murky and clears toward a baseline.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Exponential
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+One storm gives you a spike that fades back toward a baseline. That's exponential decay, like the lake temperature after the cold snap in Chapter 6.
+
+It isn't sinusoidal, because storms don't turn up on a schedule. It isn't quadratic either. A parabola would keep going down, straight through the baseline, and turbidity can't go below zero.
+
+</details>
+
+</details>
 
 </details>
 
 **2.** A coastal air temperature cycles annually with a high of 26°C in July (month 7) and a low of 10°C in January (month 1). Build a sinusoidal model \(T(t)\) for this cycle, and predict the temperature in April (month 4).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-\(D = \dfrac{26+10}{2}=18\), \(A=\dfrac{26-10}{2}=8\), period 12 months so \(B=\dfrac{\pi}{6}\). Peak at month 7 means midline-crossing (rising) at month 4, so \(C=4\):
+Midline and amplitude first. Then go back a quarter of a period from the peak.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(T(t) = 8\sin\left(\dfrac{\pi}{6}(t-4)\right)+18\), and 18°C in April
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Midline:** \(D = \dfrac{26+10}{2}=18\)
+
+**Amplitude:** \(A=\dfrac{26-10}{2}=8\)
+
+**Period:** 12 months, so \(B=\dfrac{2\pi}{12} = \dfrac{\pi}{6}\)
+
+**Phase shift:** the peak is in month 7. The curve crosses the midline going up 3 months before that, in month 4. So \(C=4\).
 
 $$
 T(t) = 8\sin\left(\frac{\pi}{6}(t-4)\right)+18
 $$
 
-At \(t=4\): \(T(4) = 8\sin(0)+18 = 18°C\) — which makes sense, since month 4 was defined as the midline-crossing point itself.
+**April:** \(T(4) = 8\sin(0)+18 = 18°C\). April is where the curve crosses the midline, so of course it's 18.
+
+```{r sm-coast, fig.cap="The coastal temperature model", fig.alt="Sine wave over a year from 10 degrees in January to 26 in July. April is at 18, on the dashed midline.", echo=FALSE, fig.height=4}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+curve(8*sin(pi/6*(x-4)) + 18, 1, 13, n = 800, lwd = 3, col = "#1a4b8c", ylim = c(8, 28), xlab = "Month", ylab = "Temperature (°C)")
+abline(h = 18, lty = 2); points(c(1, 4, 7), c(10, 18, 26), pch = 19, cex = 1.3, col = "#9a2820"); lb(c(1, 4, 7), c(10, 18, 26), c("Jan", "Apr", "Jul"), c(3, 7, 3))
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -287,18 +419,40 @@ A short mixed set, spanning tools from across the whole course.
 8. Evaluate \(\sin(\pi/3)\) using the unit circle. *(Chapter 8)*
 9. Find the period of \(f(t) = 5\sin\left(\dfrac{\pi}{4}t\right)\). *(Chapter 9)*
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One question from each chapter. If you get stuck, the chapter number tells you where to look.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(2500\) kg
-2. \(2x+3=-x+9 \Rightarrow x=2, y=7\): \((2,7)\)
-3. \(f(-3)=9\), \(f(3)=6\)
-4. \(x=3\), \(f(3) = -(3)^2+6(3) = -9+18 = 9\): vertex \((3,9)\)
-5. \(f(2)=3\), \(g(3)=9\)
+2. \((2,7)\)
+3. \(9\) and \(6\)
+4. \((3,9)\)
+5. \(9\)
 6. \(x=3\)
 7. \(\dfrac{2\pi}{3}\)
 8. \(\dfrac{\sqrt3}{2}\)
+9. \(8\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(2.5 \times 1000 = 2500\) kg
+2. \(2x+3=-x+9\), so \(3x = 6\) and \(x=2\). Then \(y = 2(2) + 3 =7\).
+3. \(-3\) is below zero, so \(f(-3)=(-3)^2 = 9\). 3 is above zero, so \(f(3)=2(3) = 6\).
+4. \(x=-\dfrac{6}{2(-1)} = 3\), and \(f(3) = -9+18 = 9\).
+5. \(f(2)=3\), then \(g(3)=9\).
+6. \(4^3 = 64\), so \(x = 3\).
+7. \(120 \times \dfrac{\pi}{180} = \dfrac{2\pi}{3}\)
+8. \(\pi/3\) is 60°, and the table gives \(\dfrac{\sqrt3}{2}\).
 9. \(\dfrac{2\pi}{\pi/4}=8\)
+
+</details>
+
+</details>
 
 </details>
 
@@ -306,4 +460,4 @@ A short mixed set, spanning tools from across the whole course.
 
 ## Test 4 Preview {-}
 
-This chapter concludes the material covered on Test 4 (Chapters 8–10) — the last test of the course. There is no cumulative final exam.
+This chapter concludes the material covered on Test 4 (Chapters 8–10), the last test of the course. There is no cumulative final exam.

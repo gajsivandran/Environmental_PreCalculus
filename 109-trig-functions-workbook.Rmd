@@ -25,20 +25,194 @@ A harbor's tide height is modeled by \(y(t) = 2\sin\left(\dfrac{\pi}{6}(t-3)\rig
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Line it up with \(A\sin(B(t-C)) + D\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Amplitude 2, period 12 hours, phase shift 3 hours, vertical shift 4. High tide is 6 m and low tide is 2 m, if we're measuring in meters.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **Amplitude:** \(A = 2\)
+- **Period:** \(B = \dfrac{\pi}{6}\), so it's \(\dfrac{2\pi}{\pi/6} = 12\) hours
+- **Phase shift:** \(C = 3\). The tide is at its midline and rising at 3 hours.
+- **Vertical shift:** \(D = 4\)
+
+**High tide:** \(4 + 2 = 6\). **Low tide:** \(4 - 2 = 2\).
+
+**When's high tide?** A quarter of a period after the rising midline: \(3 + 3 = 6\) hours.
+
+```{r wb9-tide, fig.cap="High tide at 6 hours, low tide at 12", fig.alt="Sine wave between 2 and 6 around a dashed midline at 4, over 24 hours. Peaks at 6 and 18 hours.", echo=FALSE, fig.height=4}
+curve(2*sin(pi/6*(x-3)) + 4, 0, 24, n = 800, lwd = 3, col = "#1a4b8c", ylim = c(1, 7), xlab = "Hours", ylab = "Tide height")
+abline(h = 4, lty = 2); points(c(6, 12, 18, 24), c(6, 2, 6, 2), pch = 19, cex = 1.3, col = "#9a2820")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Reading Sinusoidal Functions
 
 ::: promptbox
 **1.** For \(f(t) = 5\sin(t) + 20\), identify the amplitude and vertical shift.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's in front of the sine? What's added on the end?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Amplitude 5, vertical shift 20
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Amplitude \(5\), vertical shift \(20\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** For \(f(t) = 3\sin\left(\dfrac{\pi}{4}t\right)\), find the period.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Period is \(\dfrac{2\pi}{B}\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+8
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(B = \dfrac{\pi}{4}\), so the period is \(\dfrac{2\pi}{\pi/4}=2\pi \times \dfrac{4}{\pi} = 8\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** For \(f(t) = 6\sin\left(\dfrac{2\pi}{12}(t-2)\right)+15\), identify all four parameters (amplitude, period, phase shift, vertical shift).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Line it up with \(A\sin(B(t-C)) + D\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Amplitude 6, period 12, phase shift 2, vertical shift 15
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **Amplitude:** \(A = 6\)
+- **Period:** \(B = \dfrac{2\pi}{12}\), so the period is \(\dfrac{2\pi}{2\pi/12} = 12\)
+- **Phase shift:** \(C = 2\), because it's \((t - 2)\)
+- **Vertical shift:** \(D = 15\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A seasonal temperature model has amplitude 12°C and vertical shift 8°C. Find the predicted maximum and minimum temperatures.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Start at the midline and go up, then down.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+20°C and −4°C
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Max: \(8+12=20°C\); Min: \(8-12=-4°C\)
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** A daylight model has period 365 days. Find \(B\) in the general form \(A\sin(B(t-C))+D\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The period is \(\dfrac{2\pi}{B}\). Turn that around.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(B = \dfrac{2\pi}{365}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(365 = \dfrac{2\pi}{B}\), so \(B=\dfrac{2\pi}{365} \approx 0.0172\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** Sketch (or describe) the difference between \(f(t)=2\sin(t)\) and \(g(t)=2\sin(t)+5\). What single transformation separates them?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does adding 5 do to every height?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(g\) is \(f\) shifted up by 5.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Both waves have the same amplitude, 2, and the same period, \(2\pi\). \(f\) wobbles around 0 and \(g\) wobbles around 5. It's a vertical shift up by 5.
+
+```{r wb9-shift, fig.cap="The same wave, 5 higher", fig.alt="Two identical sine waves. One is centered on zero and the other on 5.", echo=FALSE, fig.height=4}
+curve(2*sin(x), 0, 12.57, n = 800, lwd = 3, col = "#1a4b8c", ylim = c(-3, 8), xlab = "t", ylab = "y")
+curve(2*sin(x) + 5, 0, 12.57, n = 800, lwd = 3, col = "#9a2820", add = TRUE); text(6.3, 0.6, "f(t)", col = "#1a4b8c", pos = 4, offset = 2); text(6.3, 5.6, "g(t)", col = "#9a2820", pos = 4, offset = 2)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -56,20 +230,211 @@ Using \(H(t) = 3.5\sin\left(\dfrac{2\pi}{365}(t-80)\right)+12.2\) from the conte
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+10 is below the midline of 12.2. What sign will the sine have?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About day 40 or 41, in the second week of February
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Get the sine by itself:**
+
+$$10 - 12.2 = 3.5\sin\left(\frac{2\pi}{365}(t-80)\right) \quad\Rightarrow\quad \sin\left(\frac{2\pi}{365}(t-80)\right) = \frac{-2.2}{3.5} \approx -0.629$$
+
+**Inverse sine:**
+
+$$\frac{2\pi}{365}(t-80) = \sin^{-1}(-0.629) \approx -0.680$$
+
+**Solve for \(t\):**
+
+$$t - 80 \approx -0.680 \times \frac{365}{2\pi} \approx -39.5 \quad\Rightarrow\quad t \approx 40.5$$
+
+That's around February 9 or 10. The days are getting longer then. There's a second one at the other end of the year, around day 302 (late October), when they're getting shorter.
+
+```{r wb9-day, fig.cap="Two days with 10 hours of daylight", fig.alt="Sine wave over a year between 8.7 and 15.7 hours. A dashed line at 10 hours crosses it at day 40.5 and day 302.", echo=FALSE, fig.height=4}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+curve(3.5*sin(2*pi/365*(x-80)) + 12.2, 1, 365, n = 800, lwd = 3, col = "#1a4b8c", ylim = c(8, 16.5), xlab = "Day of the year", ylab = "Daylight (hours)")
+abline(h = 10, lty = 2, lwd = 2, col = "#9a2820"); points(c(40.5, 302), rep(10, 2), pch = 19, cex = 1.3, col = "#9a2820"); lb(c(40.5, 302), 10, c("Day 40.5", "Day 302"), rep(c(6, 5), length.out = 2))
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Inverse Trig & Solving for Time
 
 ::: promptbox
 **1.** Evaluate \(\sin^{-1}(0)\), \(\cos^{-1}(1)\), and \(\sin^{-1}(-1)\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which angle has a sine of 0? Inverse sine only gives you angles between \(-\pi/2\) and \(\pi/2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(0\), \(0\) and \(-\dfrac{\pi}{2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\sin^{-1}(0)=0\); \(\cos^{-1}(1)=0\); \(\sin^{-1}(-1)=-\pi/2\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** For \(y(t) = 4\sin(t)+10\), find a value of \(t\) (between 0 and \(\pi/2\)) where \(y(t)=12\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Get the sine by itself first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(t = \dfrac{\pi}{6}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Take away 10 and divide by 4:
+
+$$4\sin(t) = 2 \quad\Rightarrow\quad \sin(t)=0.5 \quad\Rightarrow\quad t=\frac{\pi}{6}$$
+
+**Check:** \(4\sin(\pi/6)+10=4(0.5)+10=12\). Good.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A tidal model is \(y(t)=1.5\sin\left(\dfrac{\pi}{6}t\right)+2.5\). Find a time \(t\) between 0 and 6 when \(y(t)=3.0\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Get the sine by itself. Calculator in radians.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 0.65 hours
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$0.5=1.5\sin\left(\frac{\pi}{6}t\right) \quad\Rightarrow\quad \sin\left(\frac{\pi}{6}t\right)=\frac13$$
+
+$$\frac{\pi}{6}t=\sin^{-1}\left(\tfrac13\right)\approx0.3398 \quad\Rightarrow\quad t\approx 0.3398 \times \frac{6}{\pi} \approx 0.649$$
+
+That's about 39 minutes after midnight. (There's another one on the way back down, at about 5.35 hours. That's inside our window too.)
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A temperature model is \(T(t) = 10\sin\left(\dfrac{2\pi}{12}(t-3)\right)+15\), \(t\) in months. Find a month when \(T(t)=20\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\dfrac{2\pi}{12}\) is the same as \(\dfrac{\pi}{6}\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Month 4
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$5=10\sin\left(\frac{\pi}{6}(t-3)\right) \quad\Rightarrow\quad \sin\left(\frac{\pi}{6}(t-3)\right)=0.5$$
+
+$$\frac{\pi}{6}(t-3)=\frac{\pi}{6} \quad\Rightarrow\quad t-3=1 \quad\Rightarrow\quad t=4$$
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** Using the model from Question 4, is there more than one month in the year when \(T(t)=20\)? Explain how you know without fully solving for the second one.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If you go up past 20 on the way to the top, what happens on the way back?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The temperature peaks at 25 in month 6. It passes 20 on the way up, so it has to pass 20 again on the way down.
+
+The curve is symmetric around its peak. Month 4 is two months before the peak, so the other one is two months after it, in month 8.
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** A pond oxygen level is modeled by \(O(t) = 2\sin\left(\dfrac{\pi}{12}t\right)+7\), \(t\) in hours. Find a time when \(O(t)=8\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Get the sine by itself first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(t = 2\) hours
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$1=2\sin\left(\frac{\pi}{12}t\right) \quad\Rightarrow\quad \sin\left(\frac{\pi}{12}t\right)=0.5$$
+
+$$\frac{\pi}{12}t=\frac{\pi}{6} \quad\Rightarrow\quad t=2 \text{ hours}$$
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -84,7 +449,74 @@ Using \(H(t) = 3.5\sin\left(\dfrac{2\pi}{365}(t-80)\right)+12.2\) from the conte
 ::: promptbox
 **1.** A sinusoidal model has an unknown phase shift. You know its maximum value (9) occurs at \(t=5\), its vertical shift is 4, and its period is 10. Reconstruct the full equation \(A\sin(B(t-C))+D\). *(Hint: use the max value and vertical shift to find \(A\); use the period to find \(B\); use the fact that sine reaches its max a quarter-period after crossing the midline going up, to find \(C\).)*
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Follow the steps in the question. A quarter of the period is 2.5.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(5\sin\left(\dfrac{\pi}{5}(t-2.5)\right)+4\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**\(A\):** the maximum is 9 and the midline is 4, so \(A=9-4=5\).
+
+**\(B\):** \(\dfrac{2\pi}{10}=\dfrac{\pi}{5}\)
+
+**\(C\):** the curve crosses the midline going up a quarter of a period before the peak. That's \(5-2.5=2.5\).
+
+$$f(t)=5\sin\left(\frac{\pi}{5}(t-2.5)\right)+4$$
+
+**Check:** at \(t = 5\) you get \(5\sin\left(\dfrac{\pi}{2}\right) + 4 = 9\). Good.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** For the tidal model \(y(t)=1.5\sin\left(\dfrac{\pi}{6}t\right)+2.5\), find **all** solutions to \(y(t)=3.0\) within the first 24 hours (two full cycles), not just the first one.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You found one at about 0.65 hours. The first peak is at 3 hours. After that, everything repeats every 12 hours.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 0.65, 5.35, 12.65 and 17.35 hours
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**First one:** \(t \approx 0.65\), from the Your Turn problem.
+
+**Second one:** the peak is at \(t = 3\) and the curve is symmetric around it. 0.65 is 2.35 hours before the peak, so the other one is 2.35 hours after it, at \(t \approx 5.35\).
+
+**The next cycle:** add 12 to both of them, and you get \(12.65\) and \(17.35\).
+
+```{r wb9-four, fig.cap="Four times in 24 hours", fig.alt="Tide curve over 24 hours with a dashed line at 3 meters. It crosses at 0.65, 5.35, 12.65 and 17.35 hours.", echo=FALSE, fig.height=4}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+curve(1.5*sin(pi/6*x) + 2.5, 0, 24, n = 800, lwd = 3, col = "#1a4b8c", ylim = c(0.5, 4.5), xlab = "Hours", ylab = "Tide height (m)")
+abline(h = 3, lty = 2, lwd = 2, col = "#9a2820"); points(c(0.65, 5.35, 12.65, 17.35), rep(3, 4), pch = 19, cex = 1.3, col = "#9a2820"); lb(c(0.65, 5.35, 12.65, 17.35), 3, c("0.65", "5.35", "12.65", "17.35"), rep(c(6, 5), length.out = 4))
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -95,45 +527,62 @@ Using \(H(t) = 3.5\sin\left(\dfrac{2\pi}{365}(t-80)\right)+12.2\) from the conte
 ::: promptbox
 **1.** A researcher tracking elk migration notes that herd elevation (in a mountain range) varies seasonally, modeled by \(E(t) = 400\sin\left(\dfrac{2\pi}{12}(t-4)\right)+2000\), where \(t\) is month and \(E\) is elevation in meters. Find the amplitude, period, and predicted maximum and minimum elevations, and interpret the phase shift in terms of when the herd is at its average elevation and moving upward.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Match it to the general form.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Amplitude 400 m, period 12 months, between 1600 m and 2400 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **Amplitude:** \(400\) m
+- **Period:** \(12\) months
+- **Highest:** \(2000 + 400 = 2400\) m
+- **Lowest:** \(2000 - 400 = 1600\) m
+
+**Phase shift:** \(C = 4\). In month 4 (April) the herd is at its average elevation of 2000 m, and it's on its way up the mountain. It's highest three months later, in July.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A shellfish harvesting closure is triggered whenever modeled toxin level exceeds a threshold. If toxin level is modeled by \(y(t) = 8\sin\left(\dfrac{2\pi}{12}(t-6)\right)+10\) (arbitrary units, \(t\) in months) and the closure threshold is a toxin level of 15, find a month when the toxin level first reaches the threshold.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set it equal to 15 and get the sine by itself.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About month 7.3
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$5=8\sin\left(\frac{\pi}{6}(t-6)\right) \quad\Rightarrow\quad \sin\left(\frac{\pi}{6}(t-6)\right)=0.625$$
+
+$$\frac{\pi}{6}(t-6)=\sin^{-1}(0.625)\approx0.675 \quad\Rightarrow\quad t-6\approx1.29 \quad\Rightarrow\quad t\approx7.29$$
+
+So the toxin reaches the threshold partway through month 7.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
 :::
 
----
-
-## Answer Key {-}
-
-<details>
-<summary><strong>Click to reveal Your Turn and Challenge answers</strong></summary>
-
-**Reading Sinusoidal Functions — Your Turn**
-
-1. Amplitude \(5\), vertical shift \(20\)
-2. Period \(=\dfrac{2\pi}{\pi/4}=8\)
-3. Amplitude \(6\), period \(=\dfrac{2\pi}{2\pi/12}=12\), phase shift \(2\), vertical shift \(15\)
-4. Max: \(8+12=20°C\); Min: \(8-12=-4°C\)
-5. \(B=\dfrac{2\pi}{365}\)
-6. The graphs have the same shape and amplitude; \(g(t)\) is simply \(f(t)\) shifted vertically upward by 5.
-
-**Inverse Trig & Solving for Time — Your Turn**
-
-1. \(\sin^{-1}(0)=0\); \(\cos^{-1}(1)=0\); \(\sin^{-1}(-1)=-\pi/2\)
-2. \(12-10=4(1) \Rightarrow \sin(t)=0.5 \Rightarrow t=\pi/6\)... check: \(4\sin(\pi/6)+10=4(0.5)+10=12\) ✓, so \(t=\pi/6\)
-3. \(3.0-2.5=1.5\sin\left(\dfrac{\pi}{6}t\right) \Rightarrow \sin\left(\dfrac{\pi}{6}t\right)=\dfrac13 \Rightarrow \dfrac{\pi}{6}t=\sin^{-1}(0.333)\approx0.3398 \Rightarrow t\approx0.649\) hr
-4. \(20-15=10\sin\left(\dfrac{\pi}{6}(t-3)\right) \Rightarrow \sin(\cdot)=0.5 \Rightarrow \dfrac{\pi}{6}(t-3)=\pi/6 \Rightarrow t-3=1 \Rightarrow t=4\)
-5. **Yes** — sine is symmetric about its peak, so there is a second month where the curve crosses the same value on its way back down, mirrored around the month where the maximum occurs.
-6. \(8-7=2\sin\left(\dfrac{\pi}{12}t\right) \Rightarrow \sin(\cdot)=0.5 \Rightarrow \dfrac{\pi}{12}t=\pi/6 \Rightarrow t=2\) hr
-
-**Challenge — Harder Versions**
-
-1. \(A=9-4=5\). \(B=\dfrac{2\pi}{10}=\dfrac{\pi}{5}\). Max at \(t=5\) means midline-crossing (rising) at \(t=5-\dfrac{10}{4}=2.5\), so \(C=2.5\). Equation: \(f(t)=5\sin\left(\dfrac{\pi}{5}(t-2.5)\right)+4\).
-2. From the worked demo/practice: one solution near \(t\approx0.649\) hr. Using the period (\(2\pi/(\pi/6)=12\) hr) and sine's symmetry: second solution in cycle 1 at \(t=6-0.649=5.351\) hr. Repeating the pattern every 12 hours gives two more in the second cycle: \(t\approx12.649\) hr and \(t\approx17.351\) hr. All four: approximately \(0.65, 5.35, 12.65, 17.35\) hours.
-
-**Challenge — Environmental & Biological Applications**
-
-1. Amplitude \(400\) m, period \(12\) months, max elevation \(2400\) m, min elevation \(1600\) m. The phase shift of 4 means the herd is at its average elevation (2000 m) and moving upward starting around month 4.
-2. \(15-10=8\sin\left(\dfrac{2\pi}{12}(t-6)\right) \Rightarrow \sin(\cdot)=0.625 \Rightarrow \dfrac{\pi}{6}(t-6)=\sin^{-1}(0.625)\approx0.6751 \Rightarrow t-6\approx1.29 \Rightarrow t\approx7.29\), so around month 7 the toxin level first reaches the closure threshold.
-
-</details>

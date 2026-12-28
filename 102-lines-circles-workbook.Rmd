@@ -27,20 +27,182 @@ A stream gauge reads 12 m³/s in year 0 and 18 m³/s in year 6.
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You've got two points: \((0, 12)\) and \((6, 18)\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = x + 12\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Slope:** \(m = \dfrac{18-12}{6-0} = 1\) m³/s per year
+
+**Point-slope form,** using \((0, 12)\): \(y - 12 = 1(x - 0)\)
+
+**Simplify:** \(y = x + 12\)
+
+**What does it mean?** The slope says the flow is going up by 1 m³/s every year. The intercept says it was 12 m³/s when we started counting. We drew this line through only two measurements, so don't trust it too far into the future.
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Writing & Interpreting Lines
 
 ::: promptbox
 **1.** A well's water level was 22 m below the surface in year 0 and 16 m below the surface in year 8. Write the line describing depth as a function of year, and interpret the slope.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two points: \((0, 22)\) and \((8, 16)\). Is the water going up or down?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = -0.75x + 22\). The water is rising by 0.75 m per year.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Slope \(= \dfrac{16-22}{8-0} = -0.75\), and in year 0 the depth is 22, so \(y = -0.75x+22\).
+
+Be careful with this one. The slope is negative, but \(y\) is how far *down* the water is. The depth is shrinking, so the water level is rising by 0.75 m per year.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A utility's per-unit electricity cost is $0.12/kWh with a flat $15 monthly fee. Write a cost function \(C(x)\) for \(x\) kWh used.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you pay if you leave everything switched off?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(C(x) = 0.12x + 15\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+You pay $15 even if you use nothing, so that's the intercept. Every kWh adds $0.12, so that's the slope.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** Given the line \(y = -2x + 40\) modeling a pollutant's concentration (mg/L) over time (years), what does the negative slope tell you about the pollutant, and when does the model predict a concentration of zero?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+When does \(y\) equal 0?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's dropping by 2 mg/L every year, and reaches zero in year 20.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The concentration is decreasing by 2 mg/L per year. Zero when \(0 = -2x+40 \Rightarrow x=20\) years.
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** Find the equation of the line through \((2, 9)\) and \((6, 1)\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Slope first
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = -2x + 13\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Slope \(=\dfrac{1-9}{6-2}=-2\); \(y-9=-2(x-2) \Rightarrow y=-2x+13\)
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** A glacier's terminus retreats from an elevation marker at a rate of 15 m/year, starting at 0 m in year 0. Write the line describing retreat distance vs. year, and predict the retreat after 12 years.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Where does it start? How much does it change each year?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = 15x\), and 180 m after 12 years
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(y = 15x\); at \(x=12\): \(y=180\) m
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** Two competing linear cost estimates for a restoration project are \(C_1(x) = 500x + 2000\) and \(C_2(x) = 650x + 500\), where \(x\) is acres restored. Which has the higher starting cost? Which has the higher per-acre cost?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Starting cost is what you pay when \(x = 0\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(C_1\) starts higher. \(C_2\) costs more per acre.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(C_1\) has the higher starting cost (\$2000 vs \$500); \(C_2\) has the higher per-acre cost (\$650 vs \$500)
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -58,20 +220,208 @@ A chemical spill occurs at \((50, -30)\) on a local grid. Regulators set a 200 m
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Center and radius give you the equation. For the check, pick a station and find how far it is from the spill.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((x-50)^2 + (y+30)^2 = 40{,}000\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The equation:** the center is \((50, -30)\) and the radius is 200.
+
+$$(x - 50)^2 + (y + 30)^2 = 200^2 = 40{,}000$$
+
+**Checking a station:** say there's one at \((170, 100)\). How far is it from the spill?
+
+$$d = \sqrt{(170-50)^2 + (100-(-30))^2} = \sqrt{120^2 + 130^2} = \sqrt{31{,}300} \approx 176.9 \text{ m}$$
+
+That's less than 200, so the station is inside the buffer.
+
+```{r wb2-spill, fig.cap="The buffer and the station", fig.alt="Circle of radius 200 centered at 50, negative 30. The station at 170, 100 is inside.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(-200, 300), ylim = c(-250, 190), xlab = "Meters east", ylab = "Meters north", asp = 1)
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+tt <- seq(0, 2 * pi, length.out = 300); lines(50 + 200 * cos(tt), -30 + 200 * sin(tt), lwd = 3, col = "#1a4b8c")
+points(50, -30, pch = 19, cex = 1.3, col = "#9a2820"); lb(50, -30, "Spill", 1)
+points(170, 100, pch = 19, cex = 1.3, col = "#1a5e3a"); lb(170, 100, "Station", 3)
+segments(50, -30, 170, 100, lwd = 3, col = "#1a5e3a", lty = 2)
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Circle Equations & Buffer Checks
 
 ::: promptbox
 **1.** Write the equation of a circle centered at \((10, -5)\) with radius 60.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Remember to square the radius.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((x-10)^2+(y+5)^2=3600\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The center is \((10, -5)\), so you get \((x - 10)\) and \((y - (-5)) = (y+5)\). The radius squared is \(60^2 = 3600\).
+
+$$(x-10)^2+(y+5)^2=3600$$
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A monitoring buffer has equation \((x-20)^2+(y+10)^2 = 2500\). What are its center and radius?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Flip the signs. The number on the right is \(r^2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Center \((20,-10)\), radius 50
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Center \((20,-10)\), radius \(50\)
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A 100 m buffer is centered at \((0,0)\). Is the point \((70, 80)\) inside, outside, or on the boundary?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How far is it from \((0,0)\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Outside
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\sqrt{70^2+80^2}=\sqrt{4900+6400}=\sqrt{11300}\approx106.3\), **outside** the 100 m buffer
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A restricted zone has center \((100, 100)\) and radius 150. Is a station at \((200, 50)\) inside the zone?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Go 100 across and 50 down.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Inside
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\sqrt{100^2+50^2}=\sqrt{10000+2500}=\sqrt{12500}\approx111.8 < 150\), **inside** the zone
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** Write the equation of a circle with center \((-15, 25)\) that passes through the point \((-15, 40)\). *(Hint: first find the radius using the distance between the center and the given point.)*
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Those two points have the same x.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((x+15)^2+(y-25)^2=225\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The center and the point are directly above each other, so the radius is just \(40 - 25 = 15\). Then \(r^2 = 225\):
+
+$$(x+15)^2+(y-25)^2=225$$
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** Two spill buffers are centered at \((0,0)\) with radius 80, and at \((120, 0)\) with radius 60. Do the two buffer zones overlap? *(Hint: compare the distance between centers to the sum of the radii.)*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If you put the two radii end to end, would they reach?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes, they overlap.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Distance between centers \(=120\); sum of radii \(=80+60=140\). Since \(120<140\), the circles **overlap**.
+
+```{r wb2-over, fig.cap="The two buffers", fig.alt="Two circles. One of radius 80 centered at zero and one of radius 60 centered at 120. They overlap a little.", echo=FALSE, fig.height=4.5}
+plot(NA, xlim = c(-90, 190), ylim = c(-90, 90), xlab = "Meters east", ylab = "Meters north", asp = 1)
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+tt <- seq(0, 2 * pi, length.out = 300); lines(0 + 80 * cos(tt), 0 + 80 * sin(tt), lwd = 3, col = "#1a4b8c")
+tt <- seq(0, 2 * pi, length.out = 300); lines(120 + 60 * cos(tt), 0 + 60 * sin(tt), lwd = 3, col = "#9a2820")
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -89,20 +439,205 @@ Two contaminant sources have trend lines \(y = 1.2x + 4\) and \(y = 0.6x + 10\),
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+At the crossing point, both sources have the same \(y\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+After 10 years, at \(y = 16\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$1.2x + 4 = 0.6x + 10 \quad\Rightarrow\quad 0.6x = 6 \quad\Rightarrow\quad x = 10$$
+
+Then \(y = 1.2(10) + 4 = 16\).
+
+For the first 10 years the second source is higher. After that the first one is, because it started lower but it's rising twice as fast.
+
+```{r wb2-cross, fig.cap="The two trends", fig.alt="Two rising lines crossing at 10 years and a level of 16. The one that starts lower is steeper.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(0, 20), ylim = c(0, 30), xlab = "Years", ylab = "Level")
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+curve(1.2*x+4, 0, 20, n = 800, lwd = 3, col = "#1a4b8c", lty = 1, add = TRUE)
+curve(0.6*x+10, 0, 20, n = 800, lwd = 3, col = "#9a2820", lty = 1, add = TRUE)
+points(10, 16, pch = 19, cex = 1.3, col = "#1a5e3a"); lb(10, 16, "(10, 16)", 7)
+legend("topleft", c("y = 1.2x + 4", "y = 0.6x + 10"), col = c("#1a4b8c", "#9a2820"), lwd = 3, bg = "white")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Modeling, Intersections & Motion
 
 ::: promptbox
 **1.** Find the intersection of \(y = 3x+2\) and \(y = -x+18\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set them equal.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((4, 14)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(3x+2 = -x+18\), so \(4x = 16\) and \(x = 4\). Then \(y = 3(4) + 2 = 14\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** Two population models are \(y=25x+300\) (Model A) and \(y=40x+150\) (Model B), \(x\) in years. When do they predict equal populations?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set them equal.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+In year 10
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(25x+300=40x+150 \Rightarrow 15x=150 \Rightarrow x=10\) years
+
+At year 10 both of them give \(25(10) + 300 = 550\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A buoy starts at \((0, 50)\) and drifts at \((v_x, v_y) = (8, -3)\) m/hr. Write its parametric equations and find its position after 5 hours.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Start plus velocity times time
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((40, 35)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$x(t) = 0 + 8t = 8t, \qquad y(t) = 50 - 3t$$
+
+At \(t = 5\): \(x = 40\) and \(y = 50 - 15 = 35\). The buoy is at \((40, 35)\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A contaminant plume starts at \((-200, 0)\) moving at \((12, 4)\) m/yr. Write its parametric equations, and find its position after 10 years.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Start plus velocity times time
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((-80, 40)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$x(t) = -200 + 12t, \qquad y(t) = 0 + 4t = 4t$$
+
+At \(t = 10\): \(x = -200 + 120 = -80\) and \(y = 40\). The plume is at \((-80, 40)\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** Two drifting buoys: Buoy A starts at \((0,0)\) moving at \((10, 6)\) m/hr; Buoy B starts at \((100, 0)\) moving at \((-5, 6)\) m/hr. At what time \(t\) do their x-coordinates match? Do their y-coordinates also match at that time?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find when the x's match. Then check the y's at that same time.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+At about 6.67 hours, and yes, the y's match too.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The x's:** \(10t = 100 - 5t\), so \(15t = 100\) and \(t \approx 6.67\) hours.
+
+**The y's:** \(y_A = 6(6.67) = 40\) and \(y_B = 6(6.67) = 40\). They match.
+
+Both buoys start at \(y = 0\) and move north at the same speed, so their y's always match. These two do collide.
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** A river gauge reads 5 ppm at year 0 and 8 ppm at year 4 for one pollutant, while a second pollutant reads 12 ppm at year 0 and decreases by 0.5 ppm/year. In what year (if any) are the two pollutant levels equal?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find the slope of the first one from its two points.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+After 5.6 years
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The first pollutant goes up 3 ppm in 4 years, so its slope is \(\frac{8-5}{4} = 0.75\) and its line is \(y = 0.75x + 5\). The second one is \(y = -0.5x + 12\).
+
+$$0.75x + 5 = -0.5x + 12 \quad\Rightarrow\quad 1.25x = 7 \quad\Rightarrow\quad x = 5.6$$
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -117,7 +652,60 @@ Two contaminant sources have trend lines \(y = 1.2x + 4\) and \(y = 0.6x + 10\),
 ::: promptbox
 **1.** A circular buffer zone of radius \(r\) is centered at the origin. A straight monitoring transect follows the line \(y = x\). At what point(s) does the transect cross the buffer boundary, in terms of \(r\)? *(Hint: substitute \(y=x\) into the circle equation and solve for \(x\).)*
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Swap \(y\) for \(x\) in \(x^2 + y^2 = r^2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\left(\dfrac{r}{\sqrt2},\dfrac{r}{\sqrt2}\right)\) and \(\left(-\dfrac{r}{\sqrt2},-\dfrac{r}{\sqrt2}\right)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Substituting \(y=x\): \(x^2+x^2=r^2 \Rightarrow 2x^2=r^2 \Rightarrow x=\pm\dfrac{r}{\sqrt2}\). Crossing points: \(\left(\dfrac{r}{\sqrt2},\dfrac{r}{\sqrt2}\right)\) and \(\left(-\dfrac{r}{\sqrt2},-\dfrac{r}{\sqrt2}\right)\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** Three sensors report linear trends: \(y=2x+5\), \(y=-x+20\), and \(y=0.5x+10\). Find all three pairwise intersection points, and determine whether all three lines pass through a single common point.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Take them two at a time.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((5, 15)\), \((3.33, 11.67)\) and \((6.67, 13.33)\). There's no single common point.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Line 1 & 2: \(2x+5=-x+20 \Rightarrow x=5,y=15\). Line 1 & 3: \(2x+5=0.5x+10 \Rightarrow x=3.33,y=11.67\). Line 2 & 3: \(-x+20=0.5x+10\Rightarrow x=6.67,y=13.33\). The three intersection points are all different, so the three lines do **not** share a single common point.
+
+```{r wb2-three, fig.cap="Three lines, three different crossing points", fig.alt="Three lines that cross in pairs at 5, 15, at 3.33, 11.67 and at 6.67, 13.33, making a small triangle.", echo=FALSE, fig.height=4.5}
+plot(NA, xlim = c(0, 10), ylim = c(5, 20), xlab = "x", ylab = "y")
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+curve(2*x+5, 0, 10, n = 800, lwd = 3, col = "#1a4b8c", lty = 1, add = TRUE)
+curve(-x+20, 0, 10, n = 800, lwd = 3, col = "#9a2820", lty = 1, add = TRUE)
+curve(0.5*x+10, 0, 10, n = 800, lwd = 3, col = "#1a5e3a", lty = 1, add = TRUE)
+points(c(5, 10/3, 20/3), c(15, 35/3, 40/3), pch = 19, cex = 1.4)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -128,54 +716,65 @@ Two contaminant sources have trend lines \(y = 1.2x + 4\) and \(y = 0.6x + 10\),
 ::: promptbox
 **1.** Two predator territories are modeled as circular buffers: Territory A, radius 4 km centered at \((0,0)\); Territory B, radius 3 km centered at \((6, 0)\). Do the territories overlap? If so, by how much do the boundaries overlap along the line connecting the two centers? *(Hint: compare the distance between centers to the sum and difference of the radii.)*
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The centers are 6 km apart. How far does each territory reach along that line?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes, by 1 km
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Territory A reaches from its center out to \(x = 4\). Territory B is centered at \(x = 6\) with radius 3, so it reaches back to \(x = 3\).
+
+Between \(x = 3\) and \(x = 4\) you're in both of them. That's a 1 km overlap. You can also get it from the radii: \(4 + 3 = 7\) km of reach across a 6 km gap leaves 1 km left over.
+
+```{r wb2-terr, fig.cap="Territory A and Territory B", fig.alt="Two circles. A has radius 4 centered at zero and B has radius 3 centered at 6. They overlap between 3 and 4.", echo=FALSE, fig.height=4.5}
+plot(NA, xlim = c(-5, 10), ylim = c(-4.5, 4.5), xlab = "Kilometers east", ylab = "Kilometers north", asp = 1)
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+tt <- seq(0, 2 * pi, length.out = 300); lines(0 + 4 * cos(tt), 0 + 4 * sin(tt), lwd = 3, col = "#1a4b8c")
+tt <- seq(0, 2 * pi, length.out = 300); lines(6 + 3 * cos(tt), 0 + 3 * sin(tt), lwd = 3, col = "#9a2820")
+segments(3, 0, 4, 0, lwd = 6, col = "#1a5e3a"); text(4, 3.4, "1 km")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A fish population in a hatchery-supplemented stream is modeled by \(P(t) = 40t + 500\) (with supplementation) and, if supplementation stopped, would instead follow \(P(t) = -15t + 500\), where \(t\) is years. In what year would the two scenarios predict the same population (other than \(t=0\), where they start equal)? What does your answer tell you about whether the two lines actually diverge over time?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set them equal and see what you get.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Never. They only match at \(t = 0\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$40t + 500 = -15t + 500 \quad\Rightarrow\quad 55t = 0 \quad\Rightarrow\quad t = 0$$
+
+The only time they match is the start. After that one line goes up and the other goes down, and the gap grows by 55 fish every year. Stopping the supplementation sends the population in the other direction.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
 :::
 
----
-
-## Answer Key {-}
-
-<details>
-<summary><strong>Click to reveal Your Turn and Challenge answers</strong></summary>
-
-**Lines & Slope — Your Turn**
-
-1. Slope \(= \dfrac{16-22}{8-0} = -0.75\); \(y = -0.75x+22\). The well's water level is rising (depth below surface decreasing) by 0.75 m/year.
-2. \(C(x) = 0.12x + 15\)
-3. The concentration is decreasing by 2 mg/L per year. Zero when \(0 = -2x+40 \Rightarrow x=20\) years.
-4. Slope \(=\dfrac{1-9}{6-2}=-2\); \(y-9=-2(x-2) \Rightarrow y=-2x+13\)
-5. \(y = 15x\); at \(x=12\): \(y=180\) m
-6. \(C_1\) has the higher starting cost (\$2000 vs \$500); \(C_2\) has the higher per-acre cost (\$650 vs \$500)
-
-**Circles & Buffer Zones — Your Turn**
-
-1. \((x-10)^2+(y+5)^2=3600\)
-2. Center \((20,-10)\), radius \(50\)
-3. \(\sqrt{70^2+80^2}=\sqrt{4900+6400}=\sqrt{11300}\approx106.3\), **outside** the 100 m buffer
-4. \(\sqrt{100^2+50^2}=\sqrt{10000+2500}=\sqrt{12500}\approx111.8 < 150\), **inside** the zone
-5. Radius \(=\sqrt{0^2+15^2}=15\); equation: \((x+15)^2+(y-25)^2=225\)
-6. Distance between centers \(=120\); sum of radii \(=80+60=140\). Since \(120<140\), the circles **overlap**.
-
-**Modeling, Intersections & Motion — Your Turn**
-
-1. \(3x+2=-x+18 \Rightarrow x=4, y=14\): \((4,14)\)
-2. \(25x+300=40x+150 \Rightarrow 15x=150 \Rightarrow x=10\) years
-3. \(x(t)=8t\), \(y(t)=50-3t\); at \(t=5\): \((40, 35)\)
-4. \(x(t)=-200+12t\), \(y(t)=4t\); at \(t=10\): \((-80, 40)\)
-5. \(10t = 100-5t \Rightarrow 15t=100 \Rightarrow t=6.67\) hr. y-coordinates: \(y_A=6(6.67)=40\), \(y_B=6(6.67)=40\) — **yes**, they match (both move at the same \(v_y=6\), so if x matches, y automatically matches too).
-6. \(5+2x = 12-0.5x \Rightarrow 2.5x=7 \Rightarrow x=2.8\) years
-
-**Challenge — Harder Versions**
-
-1. Substituting \(y=x\): \(x^2+x^2=r^2 \Rightarrow 2x^2=r^2 \Rightarrow x=\pm\dfrac{r}{\sqrt2}\). Crossing points: \(\left(\dfrac{r}{\sqrt2},\dfrac{r}{\sqrt2}\right)\) and \(\left(-\dfrac{r}{\sqrt2},-\dfrac{r}{\sqrt2}\right)\).
-2. Line 1 & 2: \(2x+5=-x+20 \Rightarrow x=5,y=15\). Line 1 & 3: \(2x+5=0.5x+10 \Rightarrow x=3.33,y=11.67\). Line 2 & 3: \(-x+20=0.5x+10\Rightarrow x=6.67,y=13.33\). The three intersection points are all different, so the three lines do **not** share a single common point.
-
-**Challenge — Environmental & Biological Applications**
-
-1. Distance between centers \(=6\). Sum of radii \(=7\), difference \(=1\). Since \(1<6<7\), the circles overlap partially (neither separate nor one fully inside the other).
-2. \(40t+500 = -15t+500 \Rightarrow 55t=0 \Rightarrow t=0\). The only equal point is \(t=0\) itself — for any \(t>0\) the two scenarios diverge immediately (one increasing, one decreasing), so supplementation clearly changes the long-run trajectory rather than just delaying an inevitable crossing.
-
-</details>

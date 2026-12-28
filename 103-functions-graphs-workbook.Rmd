@@ -26,20 +26,184 @@ A fish ladder count is modeled by \(N(t) = 40t\), where \(t\) is weeks since the
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The run lasts 10 weeks. What's the count at the start, and at the end?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Domain \(0 \le t \le 10\), range \(0 \le N \le 400\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Domain:** the run starts at \(t = 0\) and lasts 10 weeks, so \(0 \le t \le 10\).
+
+**Range:** \(N(0) = 0\) and \(N(10) = 40(10) = 400\). The count goes up steadily in between, so \(0 \le N \le 400\).
+
+**Outside the domain:** the formula will give you a number for week 30, but it's 1200 fish that aren't there. The run is over.
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Functions, Domain & Range
 
 ::: promptbox
 **1.** A table lists 6 dates and a single ozone reading for each. Is ozone a function of date? Why or why not?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Pick a date. How many readings do you get?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Each date has exactly one ozone reading, so one input gives you one output.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A graph shows a lake's depth plotted against distance across the lake, where the lakebed dips down and back up, so a single depth value corresponds to two different distances. Is depth a function of distance? Is distance a function of depth?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do them one at a time. Pick a distance: how many depths? Pick a depth: how many distances?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Depth is a function of distance. Distance isn't a function of depth.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Depth from distance:** stop your boat anywhere on the lake and there's one depth below you. That's a function.
+
+**Distance from depth:** if I tell you the lake is 5 m deep where I am, you don't know where I am. It's 5 m deep once on the way down and again on the way back up. One input gives you two outputs, so that's not a function.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A wind turbine only operates when wind speed is between 3 m/s and 25 m/s; its power output is modeled by \(P(v) = 15v\) (in kW) within that range. State the domain and find the range.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The domain is given to you. For the range, try both ends.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Domain \(3 \le v \le 25\), range \(45 \le P \le 375\) kW
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Domain:** the turbine only runs between 3 and 25 m/s, so \(3 \le v \le 25\).
+
+**Range:** power goes up steadily with wind speed, so the smallest and largest values are at the ends. \(P(3) = 15(3) = 45\) and \(P(25) = 15(25) = 375\). So \(45 \le P \le 375\) kW.
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A model for daily insect activity is only valid for temperatures between 10°C and 35°C. If \(A(T) = 2T - 15\), what is the range of this model over its valid domain?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's a straight line going up. Where are its lowest and highest points?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(5 \le A \le 55\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The model goes up as it gets warmer, so check the two ends. \(A(10) = 2(10) - 15 = 5\) and \(A(35) = 2(35) - 15 = 55\). The range is \(5\le A\le55\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** Evaluate \(f(x) = 2x^2 - 5x + 1\) at \(x=0\), \(x=3\), and \(x=-2\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Square before you multiply. Brackets around the \(-2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1, 4 and 19
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- \(f(0) = 2(0)^2 - 5(0) + 1 = 1\)
+- \(f(3) = 2(9) - 15 + 1 = 4\)
+- \(f(-2) = 2(4) + 10 + 1 = 19\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** A reservoir's storage is a function of time during a controlled release, given by \(S(t) = 5000 - 200t\), valid only while \(S(t) \ge 0\). Find the domain, and interpret what happens at the upper edge of that domain.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+When does the water run out?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(0 \le t \le 25\). At \(t = 25\) the reservoir is empty.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Domain: \(5000-200t\ge0 \Rightarrow t\le25\), so \(0\le t\le25\). At \(t=25\), storage reaches exactly 0. The reservoir is fully drawn down.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -57,20 +221,216 @@ A city charges a flat $10 stormwater fee for the first 500 sq ft of impervious s
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How much do you owe at exactly 500 sq ft? Start the second piece from there.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+$10 up to 500 sq ft, then \(10 + 0.02(x - 500)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$
+F(x) = \begin{cases} 10 & 0 \le x \le 500 \\ 10 + 0.02(x-500) & x > 500 \end{cases}
+$$
+
+**Do the pieces agree at 500?** The first one gives 10. The second gives \(10 + 0.02(0) = 10\). Yes, so there's no jump.
+
+**Try a property:** say a house has 2000 sq ft of roof and driveway. That's in the second piece:
+
+$$F(2000) = 10 + 0.02(1500) = 10 + 30 = 40$$
+
+The fee is $40.
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Building & Evaluating Piecewise Functions
 
 ::: promptbox
 **1.** A utility charges $1.50 per unit for the first 20 units of water, then $2.75 per unit beyond that. Write the piecewise cost function \(C(x)\), and find \(C(30)\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do the first 20 units cost? Start the second piece from there.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(C(30) = 57.50\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The first 20 units cost \(1.50 \times 20 = 30\), so the second piece starts at 30.
+
+$$C(x)=\begin{cases}1.50x & 0\le x\le20\\30+2.75(x-20) & x>20\end{cases}$$
+
+$$C(30)=30+2.75(10)=57.50$$
+
+So 30 units cost $57.50.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** Using the function from Question 1, find \(C(15)\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which piece is 15 in?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(C(15) = 22.50\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+15 is less than 20, so use the first piece: \(C(15)=1.50(15)=22.50\), or $22.50.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A carbon offset program pays nothing for the first 5 tons of verified reduction, then $25/ton for the next 45 tons (5 to 50), then $40/ton beyond 50 tons. Write this as a three-piece function \(P(x)\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How much have you been paid by the time you get to 50 tons?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The pieces start at 0, 5 and 50 tons, and the third one starts from \$1125.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **Up to 5 tons:** you get nothing.
+- **5 to 50 tons:** $25 for each ton past 5. That's \(25(x-5)\).
+- **Past 50 tons:** at 50 tons you've earned \(25(45) = 1125\). Then you get $40 for each ton past 50.
+
+$$P(x)=\begin{cases}0 & 0\le x\le5\\25(x-5) & 5<x\le50\\1125+40(x-50) & x>50\end{cases}$$
+
+```{r wb3-offset, fig.cap="Three slopes: nothing, then $25 per ton, then $40 per ton.", fig.alt="Line that is flat at zero to 5 tons, climbs to 1125 dollars at 50 tons, then climbs faster to 1925 dollars at 70 tons.", echo=FALSE, fig.height=4}
+plot(c(0, 5, 50, 80), c(0, 0, 1125, 2325), type = "l", lwd = 3, col = "#1a4b8c", xlab = "Verified reduction (tons)", ylab = "Payment ($)"); points(c(5, 50, 70), c(0, 1125, 1925), pch = 19, cex = 1.3, col = "#9a2820"); text(70, 1925, "P(70) = $1925", pos = 2, offset = 0.8)
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** Using your function from Question 3, find \(P(70)\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Third piece
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+$1925
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(P(70)=1125+40(70-50)=1125+800=1925\), so $1925.
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** A park charges $5 entry for visitors under 12, and $12 entry for visitors 12 and older. Write this as a piecewise function of age \(a\), and state whether it is continuous at the boundary (compare the value just below 12 to the value at 12).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does an 11-year-old pay? What about a 12-year-old?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's not continuous. It jumps from \$5 to \$12.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$E(a)=\begin{cases}5 & a<12\\12 & a\ge12\end{cases}$$
+
+The day before you turn 12 you pay $5. The next day you pay $12. The price jumps, so it's not continuous. With the water rate in the chapter, the two pieces met at the boundary. Here they don't.
+
+```{r wb3-entry, fig.cap="The entry fee jumps at age 12.", fig.alt="Two flat lines. One at 5 dollars up to age 12 ending in an open circle, one at 12 dollars from age 12 starting with a filled circle.", echo=FALSE, fig.height=4}
+plot(NA, xlim = c(0, 24), ylim = c(0, 14), xlab = "Age", ylab = "Entry fee ($)"); segments(c(0, 12), c(5, 12), c(12, 24), c(5, 12), lwd = 3, col = "#1a4b8c"); points(12, 5, pch = 21, bg = "white", cex = 1.6, lwd = 2, col = "#1a4b8c"); points(12, 12, pch = 19, cex = 1.6, col = "#1a4b8c")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** A drug's blood concentration is modeled as rising linearly for the first hour after a dose, then decaying linearly for the next 5 hours: \(C(t) = 20t\) for \(0\le t\le1\), and \(C(t) = -4(t-1)+20\) for \(1<t\le6\). Find \(C(0.5)\) and \(C(4)\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Work out which piece each time belongs to first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(C(0.5) = 10\) and \(C(4) = 8\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(t = 0.5\) is in the first hour, so use the first piece: \(C(0.5) = 20(0.5) = 10\).
+
+\(t = 4\) is after the first hour, so use the second piece: \(C(4) = -4(4-1)+20 = -12 + 20 = 8\).
+
+```{r wb3-drug, fig.cap="Up for an hour, then down for five", fig.alt="Line rising from zero to 20 at one hour then falling to zero at 6 hours. Points marked at 0.5, 10 and at 4, 8.", echo=FALSE, fig.height=4}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(c(0, 1, 6), c(0, 20, 0), type = "l", lwd = 3, col = "#1a4b8c", xlab = "Hours", ylab = "Concentration"); points(c(0.5, 4), c(10, 8), pch = 19, cex = 1.3, col = "#9a2820"); lb(c(0.5, 4), c(10, 8), c("(0.5, 10)", "(4, 8)"), c(7, 5))
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -85,7 +445,80 @@ A city charges a flat $10 stormwater fee for the first 500 sq ft of impervious s
 ::: promptbox
 **1.** A three-tier emissions fee structure has an unknown second-tier rate \(r\). The first 100 tons are free, the next 400 tons (100–500) cost \(r\) dollars/ton, and anything beyond 500 tons costs \(2r\) dollars/ton. If a company emitting 700 tons pays a total of $24,000, find \(r\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many of the 700 tons are in each tier?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(r = 30\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Split up the 700 tons:
+
+- The first 100 are free.
+- The next 400 cost \(r\) each, which is \(400r\).
+- The last 200 cost \(2r\) each, which is \(200(2r) = 400r\).
+
+Add those up and set it equal to the bill:
+
+$$400r + 400r = 800r = 24{,}000 \quad\Rightarrow\quad r = 30$$
+
+So it's $30 per ton in the second tier and $60 per ton in the third.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A piecewise function is defined as \(f(x) = x^2\) for \(x<2\) and \(f(x) = mx+b\) for \(x \ge 2\). If the function must be continuous at \(x=2\) and \(f(4) = 10\), find \(m\) and \(b\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The two pieces have to meet. What does \(x^2\) give you at 2?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(m = 3\), \(b = -2\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+At \(x = 2\) the first piece reaches \(2^2 = 4\), so the line has to start there: \(2m + b = 4\).
+
+We also know \(f(4) = 10\), so \(4m + b = 10\).
+
+Subtract the first equation from the second: \(2m = 6\), so \(m = 3\). Then \(2(3) + b = 4\), so \(b = -2\).
+
+```{r wb3-join, fig.cap="The parabola and the line meet at (2, 4).", fig.alt="A parabola from negative 2 to 2 that joins a straight line at 2, 4. The line goes through 4, 10.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(-2, 5), ylim = c(-1, 14), xlab = "x", ylab = "y")
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+curve(x^2, -2, 2, n = 800, lwd = 3, col = "#1a4b8c", lty = 1, add = TRUE)
+curve(3*x-2, 2, 5, n = 800, lwd = 3, col = "#9a2820", lty = 1, add = TRUE)
+points(2, 4, pch = 19, cex = 1.3, col = "#1a5e3a"); lb(2, 4, "(2, 4)", 7)
+points(4, 10, pch = 19, cex = 1.3, col = "#1a5e3a"); lb(4, 10, "(4, 10)", 7)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -96,45 +529,65 @@ A city charges a flat $10 stormwater fee for the first 500 sq ft of impervious s
 ::: promptbox
 **1.** A species' metabolic rate as a function of body temperature is only biologically meaningful between 5°C and 40°C (outside that range, the organism cannot survive). If \(M(T) = 3T + 20\) (in arbitrary metabolic units), state the domain and range, and explain in one sentence why a domain restriction matters more here than it would in a purely abstract math problem.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The domain is in the question. Check both ends for the range.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Domain \(5 \le T \le 40\), range \(35 \le M \le 140\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Domain:** \(5\le T\le40\)
+
+**Range:** \(M(5)=3(5) + 20 = 35\) and \(M(40)=3(40) + 20 = 140\), so \(35\le M\le140\).
+
+**Why the domain matters:** the formula will happily give you a metabolic rate at 60°C, but the animal would be dead.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A wildlife refuge sets a tiered visitor fee to fund conservation: free for the first 50 visitors each day, $8/visitor for the next 150 (50–200), and $15/visitor beyond 200 (to discourage overcrowding). Write the piecewise revenue function \(R(x)\) for \(x\) total visitors, and find the revenue on a day with 250 visitors.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How much money have you made from the first 200 visitors?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+$1950
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **First 50 visitors:** free
+- **50 to 200:** $8 for each visitor past 50
+- **Past 200:** the first 200 brought in \(8(150) = 1200\). Then it's $15 for each one past 200.
+
+$$R(x)=\begin{cases}0 & 0\le x\le50\\8(x-50) & 50<x\le200\\1200+15(x-200) & x>200\end{cases}$$
+
+$$R(250)=1200+15(50)=1950$$
+
+That's $1950.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
 :::
 
----
-
-## Answer Key {-}
-
-<details>
-<summary><strong>Click to reveal Your Turn and Challenge answers</strong></summary>
-
-**Functions, Domain & Range — Your Turn**
-
-1. **Yes** — each date has exactly one ozone reading.
-2. Depth **is** a function of distance only if each distance has one depth (it does, per the setup); distance is **not** a function of depth, since one depth value corresponds to two different distances (where the lakebed dips and rises back to the same depth).
-3. Domain: \(3 \le v \le 25\). Range: \(P(3)=45\) to \(P(25)=375\), so \(45 \le P \le 375\) kW.
-4. Domain \(10\le T\le35\). \(A(10)=5\), \(A(35)=55\): range \(5\le A\le55\).
-5. \(f(0)=1\); \(f(3)=18-15+1=4\); \(f(-2)=8+10+1=19\)
-6. Domain: \(5000-200t\ge0 \Rightarrow t\le25\), so \(0\le t\le25\). At \(t=25\), storage reaches exactly 0 — the reservoir is fully drawn down.
-
-**Piecewise Functions — Your Turn**
-
-1. \(C(x)=\begin{cases}1.50x & 0\le x\le20\\30+2.75(x-20) & x>20\end{cases}\). \(C(30)=30+2.75(10)=57.50\)
-2. \(C(15)=1.50(15)=22.50\)
-3. \(P(x)=\begin{cases}0 & 0\le x\le5\\25(x-5) & 5<x\le50\\1125+40(x-50) & x>50\end{cases}\)
-4. \(P(70)=1125+40(20)=1925\)
-5. \(E(a)=\begin{cases}5 & a<12\\12 & a\ge12\end{cases}\). **Not continuous** — just below 12 the value is 5, and at 12 it jumps to 12 (a real jump, unlike the water-rate example in the content chapter).
-6. \(C(0.5)=20(0.5)=10\). \(C(4)=-4(3)+20=8\)
-
-**Challenge — Harder Versions**
-
-1. Fee for tons 100–500 (400 tons): \(400r\). Fee for tons above 500 (200 tons): \(200(2r)=400r\). Total: \(400r+400r=800r=24000 \Rightarrow r=30\).
-2. Continuity at \(x=2\): \(f(2^-) = 2^2=4\), so \(m(2)+b=4\). Also \(f(4)=4m+b=10\). Subtracting: \((4m+b)-(2m+b)=10-4 \Rightarrow 2m=6 \Rightarrow m=3\). Then \(2(3)+b=4 \Rightarrow b=-2\).
-
-**Challenge — Environmental & Biological Applications**
-
-1. Domain: \(5\le T\le40\). Range: \(M(5)=35\) to \(M(40)=140\), so \(35\le M\le140\). Unlike a purely abstract function, restricting the domain here reflects a real biological limit — the formula might produce a number outside \(5\)–\(40°C\), but that number wouldn't correspond to a living organism, so it's not just a math convenience, it's a statement about survivability.
-2. \(R(x)=\begin{cases}0 & 0\le x\le50\\8(x-50) & 50<x\le200\\1200+15(x-200) & x>200\end{cases}\). \(R(250)=1200+15(50)=1950\)
-
-</details>

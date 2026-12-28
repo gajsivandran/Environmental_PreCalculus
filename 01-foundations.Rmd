@@ -13,19 +13,19 @@ By the end of this chapter, you will be able to:
 
 ## Introduction
 
-Imagine you've just joined a team monitoring water quality in a small watershed. You're handed a spreadsheet: a list of sampling locations, each with a set of coordinates, a nitrate concentration, and a date. Before you can plot a single trend line or fit a single model, you need to answer some very high level questions:
+Imagine you've just joined a team monitoring water quality in a small watershed. You're handed a spreadsheet: a list of sampling locations, each with a set of coordinates, a nitrate concentration, and a date. Before you can plot a single trend line or fit a single model, you need to answer some basic questions:
 
 - Are these concentrations in the same units as the regulatory limit you're comparing them to?
 - How far apart are these two sampling stations, actually?
 - If I place these stations on a map, where do they sit relative to each other?
 
-None of these questions require calculus. They require the tools in this chapter: **units**, **coordinates**, and **distance**. They are the underlying structure of sampling campaign that informs a model — get them wrong, and everything built on top of them is wrong too.
+To answer them you need the tools in this chapter: **units**, **coordinates**, and **distance**. Every model you build sits on top of these. If you get them wrong, everything you build on them is wrong too.
 
 ::: promptbox
 
 **Before We Start**
 
-Think of a time a mismatched unit caused confusion — in a recipe when a teaspoon of salt was needed and you used a tablespoon, a road sign, a medication dose, a shipping label. What went wrong, and how was it caught (or not)?
+Think of a time a mismatched unit caused confusion: a tablespoon of salt when the recipe wanted a teaspoon, a road sign, a medication dose, a shipping label. What went wrong, and how was it caught (or not)?
 
 <div class="writein"></div>
 :::
@@ -36,13 +36,13 @@ Think of a time a mismatched unit caused confusion — in a recipe when a teaspo
 
 ### Dimensional Analysis: Multiplying by 1
 
-The safest way to convert between units is **dimensional analysis**: multiply by a fraction that equals 1, where the numerator and denominator are the same quantity expressed in different units. Because you're multiplying by 1, the *value* of the quantity never changes — only its units do.
+The safest way to convert between units is **dimensional analysis**: multiply by a fraction that equals 1, where the numerator and denominator are the same quantity expressed in different units. Because you're multiplying by 1, the *value* of the quantity never changes, only its units do.
 
 For example, since \(1000 \text{ m} = 1 \text{ km}\), the fraction
 
 $$\frac{1 \text{ km}}{1000 \text{ m}} = 1$$
 
-You can multiply any measurement by this fraction (or its flip) without changing what it represents — only how it's expressed.
+You can multiply any measurement by this fraction (or its flip) without changing what it represents, only how it's expressed.
 
 ```{r foundations-same-length-two-units, fig.cap="The same stream reach measured in two units. The length of the bar never changes; only the numbers on the scale do. Multiplying by 1 km / 1000 m swaps the bottom scale for the top one.", fig.height=2.6, fig.alt="A single horizontal bar representing a 2500 meter stream reach, drawn against two scales. The bottom axis is labeled in meters, from 0 to 3000 meters. The top axis, aligned with the same bar, is labeled in kilometers, from 0 to 3 kilometers. The right end of the bar is marked and labeled 2500 m equals 2.5 km, showing that one physical length corresponds to both numbers.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -72,18 +72,18 @@ ggplot() +
 
 A stream gauge reports a flow rate of \(2.4 \text{ m}^3/\text{s}\). What is this in liters per minute?
 
-**Step 1 — List your conversion facts.**
+**Step 1: List your conversion facts.**
 
 - \(1 \text{ m}^3 = 1000 \text{ L}\)
 - \(1 \text{ min} = 60 \text{ s}\)
 
-**Step 2 — Chain the conversion factors so unwanted units cancel.**
+**Step 2: Chain the conversion factors so unwanted units cancel.**
 
 $$
 2.4\ \frac{\text{m}^3}{\text{s}} \times \frac{1000\ \text{L}}{1\ \text{m}^3} \times \frac{60\ \text{s}}{1\ \text{min}} = 2.4 \times 1000 \times 60 \ \frac{\text{L}}{\text{min}} = 144{,}000 \ \frac{\text{L}}{\text{min}}
 $$
 
-**Step 3 — Check reasonableness.** Its always worth asking yourself if you think the final numeric answer will be bigger or smaller than what you started with, if i am going from 1 min to seconds, I expect there the be more seconds than 1. A flow of a few cubic meters per second is a real, moderately-sized stream, so a six-figure liters-per-minute value is plausible — it's just a much smaller time unit and much smaller volume unit multiplied together. This directionality can help you catch an accidental misuse of a converstion factor.
+**Step 3: Check reasonableness.** It's always worth asking yourself whether the final number should be bigger or smaller than what you started with. A liter is much smaller than a cubic meter, so you'll need a lot more of them. A minute is longer than a second, so more water goes past in one. Both of those push the number up, so a six-figure answer makes sense. This check will catch you if you've used a conversion factor upside down.
 
 <div class="writein"></div>
 :::
@@ -113,13 +113,13 @@ ggplot(flow, aes(x = value, y = unit)) +
 
 ### A Subtlety: Concentration Units
 
-Environmental data often reports concentration in **mg/L** (milligrams per liter) or in **ppm** (parts per million). For dilute aqueous solutions — which describes most natural water — 1 liter of water has a mass of very close to 1000 grams (1 kg), so:
+Environmental data often reports concentration in **mg/L** (milligrams per liter) or in **ppm** (parts per million). For dilute aqueous solutions (which describes most natural water) 1 liter of water has a mass of very close to 1000 grams (1 kg), so:
 
 $$
 1\ \frac{\text{mg}}{\text{L}} \approx 1\ \text{ppm} \quad \text{(dilute water only)}
 $$
 
-This is a convenient approximation, not a universal law — it relies on the density of the *solution* being close to that of pure water, which breaks down for very concentrated solutions, for other fluids like air or soil, or when working by mass fraction in a non-aqueous medium. Always double check which convention a dataset or regulation is using before assuming the shortcut applies.
+This only works because the density of the *solution* is close to that of pure water. It breaks down for very concentrated solutions, for other fluids like air or soil, or when working by mass fraction in a non-aqueous medium. Always double check which convention a dataset or regulation is using before assuming the shortcut applies.
 
 ```{r foundations-mgL-vs-ppm-density, fig.cap="What a reading of 1000 mg/L means in ppm as the solution gets denser. Because ppm is mass of solute per mass of solution, ppm = (mg/L) / density in kg/L. Near fresh water the shortcut holds; for a saturated brine it is off by roughly 17%.", fig.alt="Line graph with solution density in kilograms per liter on the horizontal axis, from 1.00 to 1.22, and the equivalent concentration in parts per million on the vertical axis. A dashed horizontal line at 1000 ppm is labeled shortcut assumes 1 mg per L equals 1 ppm. A solid curve starts at about 1000 ppm at a density of 1.00 and falls steadily as density increases. Three points are marked on the curve: fresh water at density about 1.00 and about 1000 ppm, seawater at density about 1.025 and about 976 ppm, and saturated salt brine at density about 1.20 and about 833 ppm.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -162,23 +162,23 @@ ggplot(curve, aes(rho, ppm)) +
 
 A facility reports emitting **18 metric tons of CO₂ per year**. Regulators want this expressed in **kilograms per day**.
 
-**Step 1 — List the givens and the target.**
+**Step 1: List the givens and the target.**
 
 - Given: \(18\) metric tons / year
 - Target: kg / day
 
-**Step 2 — List conversion facts.**
+**Step 2: List conversion facts.**
 
 - \(1\) metric ton \(= 1000\) kg
 - \(1\) year \(\approx 365\) days
 
-**Step 3 — Chain the factors.**
+**Step 3: Chain the factors.**
 
 $$
 18\ \frac{\text{tons}}{\text{yr}} \times \frac{1000\ \text{kg}}{1\ \text{ton}} \times \frac{1\ \text{yr}}{365\ \text{days}} \approx 49.3\ \frac{\text{kg}}{\text{day}}
 $$
 
-**Step 4 — Interpret.** This facility emits roughly 49 kg of CO₂ every day — a way of expressing the same yearly total that's easier to compare against a daily operational limit.
+**Step 4: Interpret.** This facility emits roughly 49 kg of CO₂ every day. It's the same yearly total, but now you can compare it with a daily limit.
 
 ```{r foundations-emissions-per-day, fig.cap="The facility's cumulative CO2 emissions over one year. The yearly total (18 metric tons = 18,000 kg) and the daily rate (about 49.3 kg/day) describe the same line: the daily rate is how steeply it climbs.", fig.alt="Line graph of cumulative CO2 emitted, in kilograms, against day of the year from 0 to 365. A straight line rises from 0 kilograms on day 0 to 18,000 kilograms on day 365, and the end point is labeled 18,000 kg equals 18 metric tons after one year. Near the start of the line, a small right triangle spans 30 days horizontally and about 1,479 kilograms vertically, labeled 1,479 kg over 30 days, which is about 49.3 kg per day.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -212,9 +212,9 @@ ggplot(yr, aes(day, kg)) +
 
 ### A Famous Example: The Mars Climate Orbiter 🚀
 
-Mismatched units aren't just a classroom nuisance — they've caused real, expensive failures. In 1999, NASA's Mars Climate Orbiter burned up on entry into the Mars atmosphere. The investigation found that one engineering team had provided their thrust data in **pound-seconds** (an imperial unit), while the navigation software on the other end of the pipeline expected the value in **newton-seconds** (the metric unit). The software used the number as given, without converting it, and the resulted in a ~$240 million fireball (adjusted for today's dollars).
+In 1999, NASA's Mars Climate Orbiter burned up on entry into the Mars atmosphere. The investigation found that one engineering team had provided their thrust data in **pound-seconds** (an imperial unit), while the navigation software on the other end of the pipeline expected the value in **newton-seconds** (the metric unit). The software used the number as given, without converting it, and the result was a ~$240 million fireball (adjusted for today's dollars).
 
-No individual calculation was "wrong" — every team did their own math correctly. The failure was a **unit mismatch at the handoff** between two systems: a number changed hands without its units being checked. It's the same failure mode as forgetting to convert mg/L to ppm before comparing a reading to a regulatory limit — just with a much higher price tag. The lesson is simple: always track units through every step, and always double-check them at every handoff, not just within your own calculation.
+Both teams did their own math correctly. The problem was a **unit mismatch at the handoff**: a number changed hands and nobody checked its units. You can make the same mistake comparing a reading in μg/L with a limit in mg/L. So track your units through every step, and check them again whenever somebody gives you a number or you give one to somebody else.
 
 ```{r foundations-mars-orbiter-mismatch, fig.cap="The same number, read in the wrong unit. A thruster report of 1.0 in pound-force seconds is an impulse of about 4.45 N·s. Read as 1.0 N·s, every firing looked about 4.45 times smaller than it really was.", fig.height=3, fig.alt="Horizontal bar chart comparing two readings of the same thruster report, the number 1.0, with impulse in newton-seconds on the horizontal axis. The top bar, labeled what the software assumed, 1.0 read as newton-seconds, extends to 1.0. The bottom bar, labeled what the thrusters actually delivered, 1.0 pound-force seconds, extends to about 4.45. The longer bar is labeled 4.45 newton-seconds, showing the impulse was underestimated by a factor of about 4.45.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -243,30 +243,74 @@ ggplot(imp, aes(x = value, y = case, fill = case)) +
 
 **1. A monitoring station reports a pollutant level of 3 mg/L in a dilute water sample. Approximately how many ppm is this?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-About **3 ppm** — for dilute aqueous solutions, mg/L and ppm are approximately interchangeable.
+What's a liter of water weigh?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 3 ppm
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+About **3 ppm**. For dilute aqueous solutions, mg/L and ppm are approximately interchangeable.
+
+1 L of water weighs about 1 kg, which is 1,000,000 mg. So 3 mg in 1 L is 3 mg in 1,000,000 mg, or 3 parts per million.
+
+</details>
+
+</details>
 
 </details>
 
 **2. You need to convert 5 acres to square meters, and you know 1 acre ≈ 4047 m². Which fraction would you multiply by?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-$$5\ \text{acres} \times \frac{4047\ \text{m}^2}{1\ \text{acre}}$$
+Which unit do you want to cancel? Put it on the bottom.
 
-The acre units are in the denominator of the conversion factor so they cancel with the acres you're converting from, leaving m².
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\dfrac{4047 \text{ m}^2}{1 \text{ acre}}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$5\ \text{acres} \times \frac{4047\ \text{m}^2}{1\ \text{acre}} = 20{,}235\ \text{m}^2$$
+
+You're starting with acres, so acres has to go on the bottom of the fraction to cancel. If you flip it, you get acres² per m², which should tell you something has gone wrong.
+
+</details>
+
+</details>
 
 </details>
 
 **3. Why doesn't the mg/L ≈ ppm shortcut work for a very salty brine solution?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The shortcut assumes a liter weighs 1 kg. Does a liter of brine?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A liter of brine weighs more than 1 kg.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The shortcut relies on 1 liter of solution having a mass close to 1000 g (the density of pure water). A concentrated brine is noticeably denser than pure water, so the same mass of solute represents a different ppm value than it would in dilute water.
+
+</details>
+
+</details>
 
 </details>
 
@@ -278,7 +322,7 @@ The shortcut relies on 1 liter of solution having a mass close to 1000 g (the de
 
 A **coordinate system** lets us assign a precise location to a point using numbers. In the **Cartesian plane**, every point is described by an ordered pair \((x, y)\): how far to move horizontally (\(x\)) and vertically (\(y\)) from a fixed reference point called the **origin**, \((0,0)\).
 
-For environmental work, the origin and axes are often chosen to make the numbers convenient — for instance, "meters east" and "meters north" of a reference stake at a field site, rather than raw latitude and longitude (we'll work with true geographic coordinates once we cover angular measure in Chapter 7).
+For environmental work, the origin and axes are often chosen to make the numbers convenient, for instance, "meters east" and "meters north" of a reference stake at a field site, rather than raw latitude and longitude (we'll work with true geographic coordinates once we cover angular measure in Chapter 7).
 
 ```{r foundations-cartesian-quadrants, fig.cap="The Cartesian plane on a local field grid. The reference stake is the origin; east and north are positive, west and south are negative. The signs of x and y tell you which quadrant a point is in.", fig.alt="A Cartesian coordinate plane with the origin labeled (0, 0) reference stake. The horizontal axis is labeled meters east, positive x, to the right and west, negative x, to the left. The vertical axis is labeled north, positive y, at the top and south, negative y, at the bottom. The four quadrants are labeled: Quadrant I at upper right with signs plus, plus; Quadrant II at upper left with minus, plus; Quadrant III at lower left with minus, minus; Quadrant IV at lower right with plus, minus. An example point at (3, 2) is marked, with dashed lines showing a move of 3 units east along the x-axis and then 2 units north.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -337,6 +381,44 @@ Station A is 40 m east and 30 m north of the stake. Station B is 10 m west and 6
 <div class="writein"></div>
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+East and north are positive. West and south are negative. East-west always goes first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A is \((40, 30)\) and B is \((-10, 60)\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Station A:** 40 m east is \(x = 40\), and 30 m north is \(y = 30\). That's \((40, 30)\).
+
+**Station B:** 10 m west is \(x = -10\), and 60 m north is \(y = 60\). That's \((-10, 60)\).
+
+```{r fnd-local, fig.cap="The two stations and the stake", fig.alt="A grid with the stake at zero, zero. Station A is 40 meters right and 30 meters up. Station B is 10 meters left and 60 meters up.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(-30, 60), ylim = c(-10, 70), xlab = "Meters east", ylab = "Meters north")
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+points(0, 0, pch = 19, cex = 1.3, col = "#1a4b8c"); lb(0, 0, "Stake", 1)
+points(40, 30, pch = 19, cex = 1.3, col = "#9a2820"); lb(40, 30, "A (40, 30)", 3)
+points(-10, 60, pch = 19, cex = 1.3, col = "#9a2820"); lb(-10, 60, "B (-10, 60)", 4)
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Environmental Application: A Monitoring Network
 
 The table and plot below show five sampling stations placed around a small watershed, using a local meters-east / meters-north coordinate grid centered on the stream gauge.
@@ -385,7 +467,7 @@ $$
 d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 $$
 
-This is the **distance formula** — it's simply the Pythagorean theorem written in coordinate form.
+This is the **distance formula**. It's simply the Pythagorean theorem written in coordinate form.
 
 ```{r foundations-distance-right-triangle, fig.cap="The distance formula as a right triangle. The east-west separation and north-south separation between the two wells are the legs; the straight-line distance d is the hypotenuse.", fig.alt="Map in meters east and north of the stream gauge, with equal scaling on both axes. The Upstream Well is marked at (negative 120, 80) and the Downstream Well at (180, negative 40). A right triangle connects them. The horizontal leg runs east from the Upstream Well to a right-angle corner at (180, 80) and is labeled x2 minus x1 equals 300 m. The vertical leg runs south from that corner to the Downstream Well and is labeled y2 minus y1 equals negative 120 m, a 120 m drop. The slanted hypotenuse joining the two wells directly is labeled d. A small square marks the right angle at the corner.", fig.height=4, cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -431,50 +513,94 @@ ggplot() +
 
 Using the Upstream Well \((-120, 80)\) and Downstream Well \((180, -40)\):
 
-**Step 1 — Identify the coordinates.**
+**Step 1: Identify the coordinates.**
 
 \((x_1, y_1) = (-120, 80)\), \((x_2, y_2) = (180, -40)\)
 
-**Step 2 — Substitute into the formula.**
+**Step 2: Substitute into the formula.**
 
 $$
 d = \sqrt{(180 - (-120))^2 + (-40 - 80)^2} = \sqrt{(300)^2 + (-120)^2}
 $$
 
-**Step 3 — Simplify.**
+**Step 3: Simplify.**
 
 $$
 d = \sqrt{90000 + 14400} = \sqrt{104400} \approx 323.1 \text{ m}
 $$
 
-**Step 4 — Interpret.** The two wells are roughly 323 meters apart in a straight line — useful information if, for example, you're deciding whether contamination could realistically spread from one well to the other through groundwater flow in a given time.
+**Step 4: Interpret.** The two wells are roughly 323 meters apart in a straight line. You'd want to know that if you were deciding whether contamination could spread from one well to the other through groundwater flow in a given time.
 
 ### Concept Check: Distance Formula {-}
 
 **1. Two air quality sensors sit at \((0, 0)\) and \((6, 8)\), in kilometers. How far apart are they?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Go 6 across and 8 up. What kind of triangle is that?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+10 km
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 $$d = \sqrt{(6-0)^2 + (8-0)^2} = \sqrt{36+64} = \sqrt{100} = 10 \text{ km}$$
 
 </details>
 
+</details>
+
+</details>
+
 **2. If two points have the same y-coordinate, what does the distance formula simplify to?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-The \((y_2-y_1)^2\) term becomes 0, so \(d = \sqrt{(x_2-x_1)^2} = |x_2 - x_1|\) — just the horizontal separation. This matches intuition: if two points sit on the same horizontal line, the distance between them is simply how far apart they are left-to-right.
+What's \(y_2 - y_1\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(d = \lvert x_2 - x_1\rvert\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The \((y_2-y_1)^2\) term becomes 0, so \(d = \sqrt{(x_2-x_1)^2} = |x_2 - x_1|\), just the horizontal separation. If two points sit on the same horizontal line, the distance between them is simply how far apart they are left-to-right.
+
+</details>
+
+</details>
 
 </details>
 
 **3. Why does the distance formula use squared differences rather than just \((x_2-x_1) + (y_2-y_1)\)?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Because the formula comes from the Pythagorean theorem, which relates the squared side lengths of a right triangle. Squaring also ensures a negative difference doesn't cancel out a positive one — distance should always come out non-negative.
+Try your formula on \((0,0)\) and \((3,-3)\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It comes from the Pythagorean theorem, and squaring stops the differences canceling.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Because the formula comes from the Pythagorean theorem, which relates the squared side lengths of a right triangle. Squaring also ensures a negative difference doesn't cancel out a positive one.
+
+Take \((0,0)\) and \((3,-3)\). If you just add the differences you get \(3 + (-3) = 0\), which says the two points are in the same place. The distance formula gives \(\sqrt{9 + 9} \approx 4.24\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -498,17 +624,41 @@ These problems combine unit conversion with basic interpretation, using data fro
 
 **1.** The wetland inlet station reports a nitrate concentration of 0.008 g/L. Express this in mg/L, then decide whether it exceeds a 5 ppm regulatory threshold (for this dilute sample, treat mg/L ≈ ppm).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many milligrams are in a gram?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+8 mg/L, so yes, it's over the limit.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \(0.008\ \text{g/L} \times \dfrac{1000\ \text{mg}}{1\ \text{g}} = 8\ \text{mg/L} \approx 8\ \text{ppm}\), which **exceeds** the 5 ppm threshold.
 
 </details>
 
+</details>
+
+</details>
+
 **2.** A well pump moves water at 15 gallons per minute. Given \(1\) gallon \(\approx 3.785\) L, express this rate in liters per hour.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two conversions: gallons to liters, and minutes to hours.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 3407 L/hr
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 $$
 15\ \frac{\text{gal}}{\text{min}} \times \frac{3.785\ \text{L}}{1\ \text{gal}} \times \frac{60\ \text{min}}{1\ \text{hr}} \approx 3406.5\ \frac{\text{L}}{\text{hr}}
@@ -516,10 +666,24 @@ $$
 
 </details>
 
+</details>
+
+</details>
+
 **3.** Using the monitoring station table above, find the straight-line distance between the Wetland Inlet \((60, 150)\) and Wetland Outlet \((95, 210)\), in meters.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find how far across and how far up first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 69.5 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 $$
 d = \sqrt{(95-60)^2 + (210-150)^2} = \sqrt{35^2 + 60^2} = \sqrt{1225 + 3600} = \sqrt{4825} \approx 69.5 \text{ m}
@@ -527,19 +691,49 @@ $$
 
 </details>
 
+</details>
+
+</details>
+
 **4.** A sensor logs temperature in degrees Fahrenheit, but your model needs Celsius. Using \(C = \dfrac{5}{9}(F - 32)\), convert a reading of 68°F to Celsius, then explain in one sentence why this conversion is *not* a simple multiply-by-a-fraction dimensional analysis problem like the others in this section.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-\(C = \frac{5}{9}(68-32) = \frac{5}{9}(36) = 20\)°C. Unlike the other conversions, this one requires *subtracting* 32 first — the Fahrenheit and Celsius scales don't share a common zero point, so the conversion is an affine function (multiply *and* shift), not a pure scaling.
+Put 68 in for \(F\). For the second part, what does 0°F come out as?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+20°C. You have to subtract 32 before you multiply.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(C = \frac{5}{9}(68-32) = \frac{5}{9}(36) = 20\)°C.
+
+In every other conversion here, zero of one unit is zero of the other. Zero meters is zero kilometers. But 0°F is about −18°C. The two scales start in different places, so you have to shift by 32 before you can scale. A single fraction can't do that.
+
+</details>
+
+</details>
 
 </details>
 
 **5.** A watershed's annual sediment load is reported as 2,400,000 kg/year. Express this as metric tons per day (1 metric ton = 1000 kg; use 365 days/year).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Get rid of the kilograms, then get rid of the years.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 6.58 metric tons per day
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 $$
 2{,}400{,}000\ \frac{\text{kg}}{\text{yr}} \times \frac{1\ \text{ton}}{1000\ \text{kg}} \times \frac{1\ \text{yr}}{365\ \text{days}} \approx 6.58\ \frac{\text{tons}}{\text{day}}
@@ -547,14 +741,32 @@ $$
 
 </details>
 
+</details>
+
+</details>
+
 **6.** The Upstream Well sits at \((-120, 80)\). A new proposed well site is 50 m directly east and 50 m directly south of it. What are the coordinates of the new site, and how far is it from the stream gauge at the origin?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+East adds to \(x\). South takes away from \(y\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((-70, 30)\), about 76.2 m from the gauge
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 New site: \((-120+50,\ 80-50) = (-70, 30)\).
 
 Distance from origin: \(d = \sqrt{(-70)^2 + 30^2} = \sqrt{4900+900} = \sqrt{5800} \approx 76.2\) m.
+
+</details>
+
+</details>
 
 </details>
 
@@ -575,8 +787,13 @@ Convert each quantity to the target unit.
 5. \(60\) mph to m/s (use \(1\) mile \(\approx 1609\) m)
 6. \(120\) mg/L to g/L
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Write the units out and cancel them. Two of these need two conversions.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(3200\) m
 2. \(0.75\) L
@@ -584,6 +801,20 @@ Convert each quantity to the target unit.
 4. \(2000\) kg
 5. \(\approx 26.8\) m/s
 6. \(0.12\) g/L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(3.2 \text{ km} \times \dfrac{1000 \text{ m}}{1 \text{ km}} = 3200\) m
+2. \(750 \text{ mL} \times \dfrac{1 \text{ L}}{1000 \text{ mL}} = 0.75\) L
+3. \(4.5 \text{ hr} \times \dfrac{3600 \text{ s}}{1 \text{ hr}} = 16{,}200\) s
+4. \(2 \text{ tons} \times \dfrac{1000 \text{ kg}}{1 \text{ ton}} = 2000\) kg
+5. \(60 \dfrac{\text{mi}}{\text{hr}} \times \dfrac{1609 \text{ m}}{1 \text{ mi}} \times \dfrac{1 \text{ hr}}{3600 \text{ s}} \approx 26.8\) m/s
+6. \(120 \dfrac{\text{mg}}{\text{L}} \times \dfrac{1 \text{ g}}{1000 \text{ mg}} = 0.12\) g/L
+
+</details>
+
+</details>
 
 </details>
 
@@ -598,8 +829,13 @@ Plot each point on a coordinate plane and state which quadrant (or axis) it fall
 5. \((0, -4)\)
 6. \((-5, 0)\)
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at the signs. If one of the coordinates is zero, you're on an axis.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. Quadrant I
 2. Quadrant II
@@ -607,6 +843,37 @@ Plot each point on a coordinate plane and state which quadrant (or axis) it fall
 4. Quadrant IV
 5. On the y-axis
 6. On the x-axis
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \((+, +)\): right and up, so Quadrant I
+2. \((-, +)\): left and up, so Quadrant II
+3. \((-, -)\): left and down, so Quadrant III
+4. \((+, -)\): right and down, so Quadrant IV
+5. \(x = 0\), so you haven't moved left or right. You're on the y-axis.
+6. \(y = 0\), so you haven't moved up or down. You're on the x-axis.
+
+```{r fnd-quads, fig.cap="The six points", fig.alt="Six labeled points on a grid. One in each of the four quadrants, one on the negative y-axis and one on the negative x-axis.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(-8, 8), ylim = c(-6, 6), xlab = "x", ylab = "y")
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+points(4, 5, pch = 19, cex = 1.3, col = "#9a2820"); lb(4, 5, "1", 4)
+points(-3, 2, pch = 19, cex = 1.3, col = "#9a2820"); lb(-3, 2, "2", 4)
+points(-6, -1, pch = 19, cex = 1.3, col = "#9a2820"); lb(-6, -1, "3", 4)
+points(7, -2, pch = 19, cex = 1.3, col = "#9a2820"); lb(7, -2, "4", 4)
+points(0, -4, pch = 19, cex = 1.3, col = "#9a2820"); lb(0, -4, "5", 4)
+points(-5, 0, pch = 19, cex = 1.3, col = "#9a2820"); lb(-5, 0, "6", 3)
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -620,14 +887,32 @@ Find the distance between each pair of points.
 4. \((5,0)\) and \((0,12)\)
 5. \((-1,-1)\) and \((-4,-5)\)
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Subtract, square, add, square root. Watch out for subtracting a negative.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(5\)
 2. \(5\)
-3. \(\sqrt{16+36} = \sqrt{52} \approx 7.21\)
+3. \(\sqrt{52} \approx 7.21\)
 4. \(13\)
 5. \(5\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(\sqrt{3^2 + 4^2} = \sqrt{25} = 5\)
+2. \(\sqrt{(4-1)^2 + (5-1)^2} = \sqrt{9 + 16} = 5\)
+3. \(\sqrt{(2-(-2))^2 + (-3-3)^2} = \sqrt{16 + 36} = \sqrt{52} \approx 7.21\)
+4. \(\sqrt{(0-5)^2 + (12-0)^2} = \sqrt{25 + 144} = \sqrt{169} = 13\)
+5. \(\sqrt{(-4-(-1))^2 + (-5-(-1))^2} = \sqrt{9 + 16} = 5\)
+
+</details>
+
+</details>
 
 </details>
 
@@ -635,4 +920,4 @@ Find the distance between each pair of points.
 
 ## Test 1 Preview {-}
 
-This chapter is the first of three chapters covered on Test 1. See the Test 1 Review chapter in the back matter once Chapters 2 and 3 are complete.
+This chapter is the first of three chapters covered on Test 1.

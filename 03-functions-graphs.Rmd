@@ -13,7 +13,7 @@ By the end of this chapter, you will be able to:
 
 ## Function Definition & Notation
 
-A **function** is a rule that assigns exactly one output to each input. If \(x\) is the input and \(y\) is the output, we write \(y = f(x)\), read "\(f\) of \(x\)." The name \(f\) is arbitrary — you'll often see functions named for what they represent, like \(C(t)\) for concentration as a function of time, or \(T(z)\) for temperature as a function of elevation.
+A **function** is a rule that assigns exactly one output to each input. If \(x\) is the input and \(y\) is the output, we write \(y = f(x)\), read "\(f\) of \(x\)." The name \(f\) is arbitrary. You'll often see functions named for what they represent, like \(C(t)\) for concentration as a function of time, or \(T(z)\) for temperature as a function of elevation.
 
 ```{r functions-notation-temperature-elevation, fig.cap="Function notation on a graph. T(z) is air temperature as a function of elevation z, using a typical cooling rate of 6.5 °C per 1000 m and 15 °C at sea level. Pick an input z on the horizontal axis, go up to the line, then across to read the single output T(z).", fig.alt="Line graph of air temperature in degrees Celsius against elevation in meters, from 0 to 3000 meters. A straight line falls from 15 degrees at 0 meters to about negative 4.5 degrees at 3000 meters. An example input of z equals 1500 meters is marked on the horizontal axis. A dashed arrow goes up from 1500 meters to the line, then a second dashed arrow goes left to the vertical axis at 5.25 degrees. The point is labeled T of 1500 equals 5.25 degrees Celsius, showing one input producing one output.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -47,7 +47,7 @@ ggplot(data.frame(z = z, T = T_z(z)), aes(z, T)) +
   theme_minimal(base_size = 13)
 ```
 
-The defining rule — **exactly one output per input** — is what separates a function from a general relationship. If you can trace a vertical line through a graph and it crosses the curve more than once, the graph does *not* represent a function of \(x\), because that one input \(x\) would correspond to more than one output. This is refered to as the *vertical line test*. Note: if the vertical line passes through no points - that doesn't reveal anything. There are plenty of functions that have no output for specific \(x\) values.
+**Exactly one output per input** is the rule that makes something a function. If you can trace a vertical line through a graph and it crosses the curve more than once, the graph does *not* represent a function of \(x\), because that one input \(x\) would correspond to more than one output. This is referred to as the *vertical line test*. If the vertical line doesn't hit any points, that doesn't tell you anything. There are plenty of functions that have no output for specific \(x\) values.
 
 ```{r functions-vertical-line-test, fig.cap="The vertical line test. Left: every vertical line crosses the curve at most once, so it is a function. Middle: the vertical line crosses twice, so it is not a function of x. Right: the vertical line passes through a gap in the domain and crosses nothing; that tells you only that x = 0 is not an input, not whether the graph is a function.", fig.width=9, fig.height=3.6, fig.alt="Three side-by-side panels, each with a curve and a dashed vertical test line. Left panel, titled passes, crossing once: a wavy curve rising from left to right, with the vertical line at x equals 1 crossing it at a single marked point. Middle panel, titled fails, crossing twice: a circle, with the vertical line at x equals 0.5 crossing it at two marked points, one above and one below. Right panel, titled no crossing, no information: the curve y equals 1 over x, with two branches separated at x equals 0; the vertical line at x equals 0 passes between the branches without touching either one.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -107,23 +107,79 @@ A graph shows water depth in a tidal channel over the course of a day. Depth on 
 <div class="writein"></div>
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Try the vertical line test. Then try a horizontal line. Which one matters?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes, two times can have the same depth, and it's still a function.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The tide comes in and goes out, so the water will pass through the same depth more than once in a day. A horizontal line would hit the graph a few times.
+
+That's OK. The rule is one output per *input*. At 9 am the channel has one depth. It can't be 2 m deep and 3 m deep at the same moment. So depth is a function of time.
+
+If you turned it around and asked "what time was it when the depth was 2 m?", you'd get more than one answer. Time is not a function of depth.
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Concept Check: Function vs. Non-Function {-}
 
 **1. A table lists 5 different sampling dates and the nitrate concentration measured on each. Is concentration a function of date?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-**Yes** — each date has exactly one recorded concentration. (Two different dates could, in principle, have the same concentration value — that's fine. What would break the function rule is one date having two different recorded concentrations.)
+Pick a date. How many answers do you get?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Pick any date and there's one concentration written next to it. That's all a function needs.
+
+Two different dates could have the same concentration, and that's fine. You'd only have a problem if one date had two different concentrations.
+
+</details>
+
+</details>
 
 </details>
 
 **2. A graph plots elevation (vertical axis) against distance along a river channel that loops back on itself, so a single distance-along-the-channel value corresponds to two different elevations where the loop crosses itself. Is elevation a function of distance here?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Pick a distance at the crossing point. How many elevations do you get?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+No
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **No.** One input (a given distance along the channel) maps to two different outputs (two different elevations), which violates the function rule.
+
+</details>
+
+</details>
 
 </details>
 
@@ -131,13 +187,13 @@ A graph shows water depth in a tidal channel over the course of a day. Depth on 
 
 ## Domain & Range
 
-The **domain** of a function is the set of all valid inputs. The **range** is the set of all possible outputs. In environmental modeling, domain and range are rarely "all real numbers" — they are often restricted by what's physically or practically meaningful (you can't have a negative population or a water temperature of over 200 degrees celcius).
+The **domain** of a function is the set of all valid inputs. The **range** is the set of all possible outputs. In environmental modeling, domain and range are rarely "all real numbers". They are often restricted by what's physically or practically meaningful (you can't have a negative population or a water temperature of over 200 degrees Celsius).
 
 ### Worked Example: A Seasonal Population Function
 
 Suppose a model \(P(t) = 200 + 15t\) describes the population of a migratory bird species at a wetland, where \(t\) is measured in weeks since the birds arrive in spring, and the birds are only present at the wetland for a 20-week season.
 
-- **Domain:** \(0 \le t \le 20\) — the model has no meaning for \(t\) outside the season, since the birds aren't there at all.
+- **Domain:** \(0 \le t \le 20\): the model has no meaning for \(t\) outside the season, since the birds aren't there at all.
 - **Range:** at \(t=0\), \(P=200\); at \(t=20\), \(P=200+15(20)=500\). So the range is \(200 \le P \le 500\).
 
 Notice that the *domain* is a restriction we impose based on context (the birds are only present for part of the year), while the *range* is a consequence we compute from the domain and the function rule.
@@ -191,7 +247,7 @@ Reading a graph well means being able to answer questions like:
 - Where is it at its highest or lowest? 
 - Does it cross the x-axis, and if so, what does that mean in context?
 
-You'll also start noticing that many graphs are *shifted*, *stretched*, or *flipped* versions of a simpler graph — for example, a temperature curve shifted upward because of climate warming, or a dose-response curve stretched horizontally because a drug takes longer to act. We'll formalize these transformations with algebra in Chapter 6; for now, practice describing them in words.
+You'll also start noticing that many graphs are *shifted*, *stretched*, or *flipped* versions of a simpler graph, for example, a temperature curve shifted upward because of climate warming, or a dose-response curve stretched horizontally because a drug takes longer to act. We'll formalize these transformations with algebra in Chapter 6; for now, practice describing them in words.
 
 ```{r functions-reading-a-graph, fig.cap="Reading a graph in context. h(t) is river level relative to flood stage during a storm, so h = 0 means the river is exactly at flood stage. The graph shows where h is increasing and decreasing, where it peaks, and the two times it crosses the t-axis: when the river goes over flood stage, and when it drops back below.", fig.alt="Line graph of river level relative to flood stage, in meters, against hours since the storm began, from 0 to 48 hours. A horizontal line at zero is labeled flood stage. The curve starts at about negative 1.6 meters, rises to a single peak of about 1.1 meters near hour 16, then falls back to about negative 0.35 meters by hour 48. The rising part is labeled increasing and the falling part is labeled decreasing. The peak is marked and labeled highest point. The two places where the curve crosses zero, near hour 5 and near hour 40, are marked and labeled crosses flood stage, rising and falling back below. The lowest point on this window is at the start, hour 0.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -239,11 +295,33 @@ Two years of daily temperature data are plotted on the same axes. The second yea
 <div class="writein"></div>
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Did it move sideways or up?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The curve has been shifted up by 1.5°C.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Every temperature went up by the same 1.5°C, so the whole curve moved straight up without changing shape. If the first year is \(T(t)\), then the second year is \(T(t) + 1.5\).
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Multipart (Piecewise) Functions
 
-A **piecewise function** is defined by different formulas on different parts of its domain. These show up a lot in environmental policy — tiered water rates, emissions penalties, and staged regulatory thresholds are all piecewise by design.
+A **piecewise function** is defined by different formulas on different parts of its domain. They show up a lot in environmental policy. Tiered water rates and emissions penalties are both piecewise.
 
 ### Worked Example: A Tiered Water Rate
 
@@ -258,7 +336,7 @@ $$
 C(x) = \begin{cases} 2.00x & 0 \le x \le 10 \\ 20.00 + 3.50(x-10) & x > 10 \end{cases}
 $$
 
-Notice the second piece starts from \(20.00\) — the cost of the first 10 units at the first rate — and adds the higher rate only for units *beyond* the 10th.
+Notice the second piece starts from \(20.00\) (the cost of the first 10 units at the first rate) and adds the higher rate only for units *beyond* the 10th.
 
 ```{r functions-tiered-cost-breakdown, fig.cap="Where the cost comes from in each tier. Below 10 units, every unit is charged at $2.00. Above 10 units, the bill always includes the full $20.00 for the first tier, plus $3.50 for each unit beyond the 10th.", fig.alt="Stacked bar chart of total water cost in dollars for four usage levels: 5, 10, 15 and 20 units. Each bar is split into a first-tier portion at 2 dollars per unit, shown in blue, and a second-tier portion at 3.50 dollars per unit, shown in orange and stacked on top. At 5 units the bar is 10 dollars, all first tier. At 10 units it is 20 dollars, all first tier. At 15 units it is 20 dollars of first tier plus 17.50 dollars of second tier, totaling 37.50 dollars. At 20 units it is 20 dollars of first tier plus 35 dollars of second tier, totaling 55 dollars. Each bar's total is printed above it.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -321,28 +399,70 @@ ggplot(df, aes(x = x, y = cost)) +
 
 **1. Using the tiered rate function above, what is \(C(8)\)?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Since \(8 \le 10\), use the first piece: \(C(8) = 2.00(8) = 16.00\).
+Is 8 above or below 10?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+$16.00
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Since \(8 \le 10\), use the first piece: \(C(8) = 2.00(8) = 16.00\), so $16.00.
+
+</details>
+
+</details>
 
 </details>
 
 **2. Why does the second piece of the function subtract 10 from \(x\) before multiplying by 3.50?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Because the higher rate only applies to units *beyond* the first 10 — \((x - 10)\) counts just the units in the second tier, not the full usage amount. Multiplying \(3.50\) by the full \(x\) would incorrectly charge the higher rate on the first 10 units too.
+If you use 12 units, how many of them cost \$3.50?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Only the units past 10 get the higher rate.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+If you use 12 units, the first 10 cost $2.00 each and only 2 of them cost $3.50 each. \(x - 10\) counts those extra 2. If you multiplied 3.50 by the full 12, you'd be charging the higher rate on the first 10 as well.
+
+</details>
+
+</details>
 
 </details>
 
 **3. What input value marks the boundary between the two pieces, and what happens to the cost right at that boundary?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-\(x = 10\). Both pieces agree there: \(C(10) = 2.00(10) = 20.00\) from the first piece, and \(20.00 + 3.50(10-10) = 20.00\) from the second piece — the function is continuous (no jump) at the boundary, it just changes slope.
+Put 10 into both pieces.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x = 10\). The cost doesn't jump, but it starts going up faster.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+At \(x = 10\) the first piece gives \(2.00(10) = 20.00\), and the second gives \(20.00 + 3.50(10-10) = 20.00\). They agree, so there's no jump. We say the function is **continuous** there. The only thing that changes is the slope, from 2.00 to 3.50.
+
+</details>
+
+</details>
 
 </details>
 
@@ -365,23 +485,73 @@ Building a piecewise function from a verbal description of a tiered policy or th
 
 **1.** A carbon tax charges nothing on a company's first 1,000 tons of emissions per year, then \($40\) per ton for any emissions beyond that. Write \(T(x)\), the total tax owed, as a piecewise function of emissions \(x\) (in tons), and find \(T(1500)\).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many of the 1500 tons get taxed?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+$20,000
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 $$
 T(x) = \begin{cases} 0 & 0 \le x \le 1000 \\ 40(x-1000) & x > 1000 \end{cases}
 $$
 
-\(T(1500) = 40(500) = 20{,}000\) dollars.
+At 1500 tons, only the 500 past the limit get taxed:
+
+$$T(1500) = 40(1500 - 1000) = 40(500) = 20{,}000$$
+
+That's $20,000.
+
+```{r fun-tax, fig.cap="The carbon tax. Nothing for the first 1000 tons, then $40 per ton.", fig.alt="Flat line at zero until 1000 tons, then a straight line that climbs to 20,000 dollars at 1500 tons.", echo=FALSE, fig.height=4}
+plot(c(0, 1000, 2000), c(0, 0, 40000), type = "l", lwd = 3, col = "#1a4b8c", xlab = "Emissions (tons)", ylab = "Tax ($)"); points(1500, 20000, pch = 19, cex = 1.3, col = "#9a2820"); text(1500, 20000, "T(1500) = $20,000", pos = 2)
+```
+
+</details>
+
+</details>
 
 </details>
 
 **2.** A stream is classified "impaired" if its dissolved oxygen drops below 4 mg/L. Suppose oxygen level is modeled by \(O(t) = 8 - 0.5t\) for \(t\) in days during a pollution event, valid only while \(O(t) \ge 0\). What is the domain of this model, and at what day does the stream become impaired?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+When does the oxygen run out? When does it get down to 4?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Domain \(0 \le t \le 16\). It's impaired after day 8.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The model is only physically meaningful while oxygen is non-negative: \(8 - 0.5t \ge 0 \Rightarrow t \le 16\), so domain is \(0 \le t \le 16\). Impairment (\(O(t) < 4\)): \(8-0.5t < 4 \Rightarrow t > 8\), so the stream becomes impaired after day 8.
+
+```{r fun-oxy, fig.cap="Oxygen drops below the 4 mg/L limit after day 8 and runs out on day 16.", fig.alt="Straight line falling from 8 to zero over 16 days. It crosses a dashed line at 4 on day 8.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(0, 18), ylim = c(0, 9), xlab = "Days", ylab = "Oxygen (mg/L)")
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+curve(8-0.5*x, 0, 16, n = 800, lwd = 3, col = "#1a4b8c", lty = 1, add = TRUE)
+abline(h = 4, lty = 2, lwd = 2, col = "#9a2820")
+points(8, 4, pch = 19, cex = 1.3, col = "#9a2820"); lb(8, 4, "Day 8", 5)
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -398,13 +568,30 @@ Given \(f(x) = 3x^2 - 2x + 1\), evaluate:
 3. \(f(-1)\)
 4. \(f(a)\) (leave in terms of \(a\))
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put brackets around whatever you're putting in, especially if it's negative.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(1\)
-2. \(3(4)-4+1 = 9\)
-3. \(3(1)+2+1 = 6\)
+2. \(9\)
+3. \(6\)
 4. \(3a^2-2a+1\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(3(0)^2 - 2(0) + 1 = 1\)
+2. \(3(2)^2 - 2(2) + 1 = 12 - 4 + 1 = 9\)
+3. \(3(-1)^2 - 2(-1) + 1 = 3 + 2 + 1 = 6\)
+4. \(3a^2-2a+1\). Just swap every \(x\) for an \(a\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -416,12 +603,28 @@ For each table, state whether \(y\) is a function of \(x\), and explain why or w
 2. \(x: 1,2,2,4 \quad y: 5,7,8,9\)
 3. \(x: -1,0,1 \quad y: 2,2,2\)
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-1. **Yes** — each \(x\) appears once, each with one \(y\).
-2. **No** — \(x=2\) appears twice with two different \(y\) values (7 and 8).
-3. **Yes** — a constant function is still a valid function; repeated \(y\) values are fine as long as each \(x\) has only one.
+Look for the same \(x\) showing up twice.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. Yes
+2. No
+3. Yes
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. **Yes.** Each \(x\) shows up once. It doesn't matter that \(y = 5\) shows up twice.
+2. **No.** \(x=2\) shows up twice, with a 7 and with an 8.
+3. **Yes.** Every \(x\) gives you 2. It's a pretty boring function, but it's a function.
+
+</details>
+
+</details>
 
 </details>
 

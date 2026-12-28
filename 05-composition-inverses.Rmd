@@ -13,9 +13,9 @@ By the end of this chapter, you will be able to:
 
 ## Composition of Functions
 
-**Function composition** means feeding the output of one function into another as its input. We write this as \((g \circ f)(x) = g(f(x))\) — read "\(g\) of \(f\) of \(x\)," and evaluated from the inside out: first apply \(f\), then apply \(g\) to *that* result.
+**Function composition** means feeding the output of one function into another as its input. We write this as \((g \circ f)(x) = g(f(x))\), read "\(g\) of \(f\) of \(x\)," and evaluated from the inside out: first apply \(f\), then apply \(g\) to *that* result.
 
-Composition shows up constantly in environmental science because measurements are often separated by several converted steps. For example, raw sensor voltage becomes a concentration, a concentration becomes a risk score, a risk score becomes a policy decision. Each of these steps is a function, and the whole pipeline is their composition.
+You'll see composition all the time in environmental science, because a measurement often goes through several steps before you use it. A sensor voltage becomes a concentration, the concentration becomes a risk score, and the risk score becomes a policy decision. Each step is a function. The whole pipeline is their composition.
 
 ```{r composition-pipeline-diagram, fig.cap="A measurement pipeline is a chain of functions. Each arrow is one function; the output of one step becomes the input to the next. The whole chain, from raw voltage to decision, is their composition.", fig.height=2.4, fig.alt="Flow diagram of four boxes in a row connected by arrows from left to right. The boxes read raw sensor voltage, concentration, risk score, and policy decision. The arrow between the first two boxes is labeled f, between the second and third is labeled g, and between the third and fourth is labeled h. A long bracket beneath all four boxes is labeled the composition h of g of f of v, showing the whole pipeline as one function.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -61,21 +61,21 @@ $$
 S(P) = 9.5P \qquad \text{(oxygen solubility in mg/L, as a function of pressure \(P\))}
 $$
 
-**Step 1 — Recognize this as a composition.** Solubility depends on pressure, and pressure depends on depth — so solubility as a function of *depth* is \(S(P(d))\), the composition \((S \circ P)(d)\).
+**Step 1: Recognize this as a composition.** Solubility depends on pressure, and pressure depends on depth. So solubility as a function of *depth* is \(S(P(d))\), the composition \((S \circ P)(d)\).
 
-**Step 2 — Substitute \(P(d)\) into \(S\).**
+**Step 2: Substitute \(P(d)\) into \(S\).**
 
 $$
 S(P(d)) = 9.5\big(1+0.1d\big) = 9.5 + 0.95d
 $$
 
-**Step 3 — Evaluate at a specific depth, say \(d = 20\) m.**
+**Step 3: Evaluate at a specific depth, say \(d = 20\) m.**
 
 $$
 S(P(20)) = 9.5 + 0.95(20) = 28.5 \text{ mg/L}
 $$
 
-**Step 4 — Interpret.** At 20 m depth, this model predicts an oxygen solubility of 28.5 mg/L, three times the surface value of 9.5 mg/L, because the pressure is three times as high — and we found it *without* separately computing pressure and then plugging it in by hand each time; the composed function \(9.5+0.95d\) directly converts depth to solubility in one step. Keep in mind that solubility is an upper limit: it is how much oxygen the water *could* hold at that depth, not how much is actually there. Deep lake water often holds far less.
+**Step 4: Interpret.** At 20 m depth, this model predicts an oxygen solubility of 28.5 mg/L, three times the surface value of 9.5 mg/L, because the pressure is three times as high. The composed function \(9.5+0.95d\) goes straight from depth to solubility, so you don't have to work out the pressure along the way. Keep in mind that solubility is an upper limit: it is how much oxygen the water *could* hold at that depth, not how much is actually there. Deep lake water often holds far less.
 
 ```{r composition-depth-pressure-solubility, fig.cap="Composition traced on graphs, for d = 20 m. Left: P(d) turns depth into pressure, P(20) = 3 atm. Middle: S(P) turns that pressure into solubility, S(3) = 28.5 mg/L. Right: the composed function S(P(d)) = 9.5 + 0.95d goes straight from depth to solubility and lands on the same 28.5 mg/L.", fig.width=9.5, fig.height=3.6, fig.alt="Three side-by-side line graphs. Left graph, titled step 1, P of d: pressure in atmospheres against depth in meters from 0 to 40, a rising line from 1 atmosphere at 0 meters to 5 atmospheres at 40 meters. Dashed guides go up from depth 20 to the line and across to 3 atmospheres. Middle graph, titled step 2, S of P: solubility in milligrams per liter against pressure in atmospheres from 1 to 5, a rising line from 9.5 to 47.5. Dashed guides go up from pressure 3 to the line and across to 28.5 milligrams per liter. Right graph, titled composed, S of P of d: solubility against depth from 0 to 40 meters, a rising line from 9.5 to 47.5. Dashed guides go up from depth 20 directly to the line and across to 28.5 milligrams per liter, the same answer as the two-step route.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -121,19 +121,49 @@ p1 + p2 + p3
 
 **1. Given \(f(x) = x+3\) and \(g(x) = 2x\), find \((g \circ f)(4)\).**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Start on the inside. What does \(f\) do to 4?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+14
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 First \(f(4) = 7\), then \(g(7) = 14\). So \((g\circ f)(4) = 14\).
 
 </details>
 
+</details>
+
+</details>
+
 **2. Using the same \(f\) and \(g\), find \((f \circ g)(4)\). Is it the same as \((g \circ f)(4)\)?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-First \(g(4)=8\), then \(f(8) = 11\). So \((f\circ g)(4) = 11\), which is **different** from \((g\circ f)(4) = 14\) — composition is generally not commutative; order matters.
+Now \(g\) goes first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+11. It's different.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+First \(g(4)=8\), then \(f(8) = 11\). So \((f\circ g)(4) = 11\).
+
+Last time we got 14. The order matters. If you put your shoes on and then your socks, you don't get the same result either.
+
+</details>
+
+</details>
 
 </details>
 
@@ -143,7 +173,7 @@ First \(g(4)=8\), then \(f(8) = 11\). So \((f\circ g)(4) = 11\), which is **diff
 
 An **inverse function**, written \(f^{-1}\), "undoes" what \(f\) does: if \(f(a) = b\), then \(f^{-1}(b) = a\). Composing a function with its inverse (in either order) returns the original input: \(f^{-1}(f(x)) = x\).
 
-Not every function has an inverse. A function only has an inverse if it's **one-to-one** — each output comes from exactly one input (the horizontal-line-test counterpart to the vertical-line test from Chapter 3). If a function is not one-to-one, you often can't uniquely reverse it, because a given output could have come from more than one input.
+Not every function has an inverse. A function only has an inverse if it's **one-to-one**, which means each output comes from exactly one input. You can check with a horizontal line, the same way you used a vertical line in Chapter 3. If a function is not one-to-one, you often can't uniquely reverse it, because a given output could have come from more than one input.
 
 ```{r composition-horizontal-line-test, fig.cap="The horizontal line test. Left: every horizontal line crosses the graph at most once, so each output comes from exactly one input and the function is one-to-one. Right: this horizontal line crosses three times, so the output y = 1 came from three different inputs, and there is no single way to reverse it.", fig.width=8.5, fig.height=3.8, fig.alt="Two side-by-side panels, each with a curve and a dashed horizontal test line. Left panel, titled one-to-one, passes: a straight rising line y equals 0.8x plus 0.5, crossed by the horizontal line y equals 1 at a single marked point. Right panel, titled not one-to-one, fails: an S-shaped curve y equals x cubed minus 3x that rises, dips, and rises again, crossed by the horizontal line y equals 1 at three marked points, at x of about negative 1.53, negative 0.35, and 1.88.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -199,27 +229,27 @@ $$
 C(x) = 2x + 1
 $$
 
-where \(x\) is dose (mg) and \(C\) is resulting concentration (ng/mL). A clinician measures a concentration and wants to know what dose produced it — that requires the *inverse* function.
+where \(x\) is dose (mg) and \(C\) is resulting concentration (ng/mL). A clinician measures a concentration and wants to know what dose produced it. That requires the *inverse* function.
 
-**Step 1 — Write as \(y = 2x+1\), then swap \(x\) and \(y\).**
+**Step 1: Write as \(y = 2x+1\), then swap \(x\) and \(y\).**
 
 $$
 x = 2y + 1
 $$
 
-**Step 2 — Solve for \(y\).**
+**Step 2: Solve for \(y\).**
 
 $$
 y = \frac{x-1}{2}
 $$
 
-**Step 3 — Write the inverse function.**
+**Step 3: Write the inverse function.**
 
 $$
 C^{-1}(x) = \frac{x-1}{2}
 $$
 
-**Step 4 — Use it.** If a measured concentration is \(15\) ng/mL, the dose that produced it was \(C^{-1}(15) = \dfrac{15-1}{2} = 7\) mg.
+**Step 4: Use it.** If a measured concentration is \(15\) ng/mL, the dose that produced it was \(C^{-1}(15) = \dfrac{15-1}{2} = 7\) mg.
 
 ```{r composition-inverse-reflection, fig.cap="A function and its inverse are mirror images across the line y = x. C(x) = 2x + 1 sends a dose of 7 mg to a concentration of 15 ng/mL, the point (7, 15). The inverse C⁻¹(x) = (x - 1)/2 sends 15 back to 7, the point (15, 7). Swapping x and y in the algebra is the same as reflecting the graph.", fig.alt="Graph on equal-scaled axes from 0 to 20. A solid steep line shows C of x equals 2x plus 1. A dashed shallower line shows the inverse, C inverse of x equals (x minus 1) over 2. A dotted grey diagonal line y equals x runs between them, labeled mirror line y equals x. The point (7, 15) is marked on the steep line and the point (15, 7) is marked on the shallow line. A dotted segment connects the two points, crossing the mirror line at a right angle, showing that each point is the reflection of the other.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -268,8 +298,18 @@ $$
 
 **1. Verify that \(f(x) = 3x-6\) and \(g(x) = \dfrac{x}{3}+2\) are inverses by computing \(f(g(x))\).**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put all of \(g(x)\) in wherever you see an \(x\) in \(f\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You get \(x\) back, so they're inverses.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 $$
 f(g(x)) = 3\left(\frac{x}{3}+2\right)-6 = x+6-6 = x \ \checkmark
@@ -279,12 +319,47 @@ Since composing them returns \(x\), they are inverses.
 
 </details>
 
+</details>
+
+</details>
+
 **2. Does \(f(x) = x^2\) have an inverse over all real numbers? Why or why not?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-**No** — \(f(x)=x^2\) is not one-to-one over all real numbers, since, for example, both \(f(2)=4\) and \(f(-2)=4\) give the same output from two different inputs. There's no way to uniquely "undo" it without restricting the domain (e.g., to \(x \ge 0\)).
+What squares to give you 4?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+No
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(f(2) = 4\) and \(f(-2) = 4\). So if I give you a 4 and ask where it came from, you can't tell me. Two inputs share one output, so the function isn't one-to-one and you can't undo it.
+
+If you only allow \(x \ge 0\), then the \(-2\) is gone, and the inverse is the square root.
+
+```{r comp-sq, fig.cap="A horizontal line hits x² twice.", fig.alt="Parabola y equals x squared with a dashed horizontal line at 4 that crosses it at negative 2 and at 2.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(-3, 3), ylim = c(0, 9), xlab = "x", ylab = "y")
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+curve(x^2, n = 800, lwd = 3, col = "#1a4b8c", lty = 1, add = TRUE)
+abline(h = 4, lty = 2, lwd = 2, col = "#9a2820")
+points(-2, 4, pch = 19, cex = 1.3, col = "#9a2820"); lb(-2, 4, "(-2, 4)", 5)
+points(2, 4, pch = 19, cex = 1.3, col = "#9a2820"); lb(2, 4, "(2, 4)", 6)
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -292,7 +367,7 @@ Since composing them returns \(x\), they are inverses.
 
 ## Applications of Composition & Inverses
 
-Composition and inverses are especially powerful together: composition builds a multi-step conversion pipeline, and the inverse lets you run that pipeline *backward* — going from a downstream measurement back to an upstream cause.
+Composition builds you a pipeline with several steps. The inverse lets you run that pipeline *backward*, going from a downstream measurement back to an upstream cause.
 
 ```{r composition-pipeline-backward, fig.cap="Composition runs the pipeline forward, from cause to measurement. The inverse runs it backward, from a measured value to the input that produced it.", fig.height=2.6, fig.alt="Diagram of three boxes in a row: depth, pressure, and solubility. Above the boxes, two arrows point left to right, labeled P from depth to pressure and S from pressure to solubility, with the caption forward, composition S of P of d. Below the boxes, a single long arrow points right to left from solubility back to depth, labeled backward, the inverse of the composed function.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -328,10 +403,34 @@ ggplot() +
 
 **Running a Pipeline Backward**
 
-Recall the depth-to-solubility composition from earlier in this chapter: \(S(P(d)) = 9.5 + 0.95d\). If the oxygen solubility at some depth is 19 mg/L, how would you find that depth? You don't need to solve it yet — just describe, in words, what algebraic step you'd take first.
+Recall the depth-to-solubility composition from earlier in this chapter: \(S(P(d)) = 9.5 + 0.95d\). If the oxygen solubility at some depth is 19 mg/L, how would you find that depth? You don't need to solve it yet. Just describe, in words, what algebraic step you'd take first.
 
 <div class="writein"></div>
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the last thing that happened to \(d\) on the way to 19?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Subtract 9.5 first. Then divide by 0.95.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Set it up as \(19 = 9.5 + 0.95d\). Going forward, you multiply the depth by 0.95 and then add 9.5. Going backward, you undo the last thing first. So take away 9.5, and then divide by 0.95.
+
+$$d = \frac{19 - 9.5}{0.95} = 10 \text{ m}$$
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -344,7 +443,7 @@ Composing multi-step environmental conversions, and inverting a composed functio
 ### How to Approach These Problems
 
 1. Identify each step of the pipeline as its own function.
-2. Compose them in the correct order — the *first* physical step is the innermost function.
+2. Compose them in the correct order. The *first* physical step is the innermost function.
 3. Simplify the composed function into a single expression.
 4. To invert, swap the input/output variables in the composed function and solve.
 
@@ -352,19 +451,59 @@ Composing multi-step environmental conversions, and inverting a composed functio
 
 **1.** A sensor's raw voltage reading \(v\) converts to a temperature via \(T(v) = 0.5v + 10\), and that temperature affects a chemical reaction rate via \(R(T) = 2T - 5\). Find \(R(T(v))\) as a single function of \(v\), and evaluate it at \(v = 8\).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-\(R(T(v)) = 2(0.5v+10)-5 = v+20-5 = v+15\). At \(v=8\): \(R(T(8)) = 8+15=23\).
+Put all of \(T(v)\) in for \(T\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(R(T(v)) = v + 15\), which is 23 at \(v = 8\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$R(T(v)) = 2(0.5v+10)-5 = v+20-5 = v+15$$
+
+At \(v=8\) that's \(8+15=23\).
+
+Check it the long way: \(T(8) = 14\), and \(R(14) = 28 - 5 = 23\). Good.
+
+</details>
+
+</details>
 
 </details>
 
 **2.** Using the depth-to-solubility model \(S(d) = 9.5+0.95d\) from earlier, find \(S^{-1}(d)\), then use it to find what depth produces a solubility of 19 mg/L.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Swap and solve: \(d = 9.5+0.95y \Rightarrow y = \dfrac{d-9.5}{0.95}\), so \(S^{-1}(d) = \dfrac{d-9.5}{0.95}\). At \(d=19\): \(S^{-1}(19) = \dfrac{9.5}{0.95} = 10\) m. Check: at 10 m the pressure is 2 atm, twice the surface value, so the solubility doubles from 9.5 to 19 mg/L.
+Undo things in reverse order. Which came last, the adding or the multiplying?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(S^{-1}(d) = \dfrac{d - 9.5}{0.95}\), and the depth is 10 m.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Write \(y = 9.5 + 0.95d\), swap the letters, and solve:
+
+$$d = 9.5+0.95y \quad\Rightarrow\quad y = \frac{d-9.5}{0.95}$$
+
+So \(S^{-1}(d) = \dfrac{d-9.5}{0.95}\). Remember that the thing you put into the inverse is a solubility, and what comes out is a depth.
+
+$$S^{-1}(19) = \frac{19 - 9.5}{0.95} = \frac{9.5}{0.95} = 10 \text{ m}$$
+
+**Check:** at 10 m the pressure is 2 atm. That's twice the surface value, so the solubility should double from 9.5 to 19 mg/L. It does.
+
+</details>
+
+</details>
 
 </details>
 
@@ -381,13 +520,30 @@ Find the inverse of each function.
 3. \(f(x) = \dfrac{x}{5}+2\)
 4. \(f(x) = -3x+9\)
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Swap \(x\) and \(y\), then get \(y\) by itself.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(f^{-1}(x) = x+7\)
 2. \(f^{-1}(x) = \dfrac{x}{4}\)
-3. \(f^{-1}(x) = 5(x-2) = 5x-10\)
+3. \(f^{-1}(x) = 5x-10\)
 4. \(f^{-1}(x) = \dfrac{9-x}{3}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(x = y - 7\), so \(y = x + 7\).
+2. \(x = 4y\), so \(y = \dfrac{x}{4}\).
+3. \(x = \dfrac{y}{5} + 2\). Take away 2 and multiply by 5: \(y = 5(x-2) = 5x - 10\).
+4. \(x = -3y + 9\). Then \(3y = 9 - x\), so \(y = \dfrac{9-x}{3}\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -400,13 +556,30 @@ Given \(f(x) = x+2\) and \(g(x) = x^2\), evaluate:
 3. \((f \circ g)(x)\), simplified
 4. \((g \circ f)(x)\), simplified
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-1. \(g(3)=9\), \(f(9)=11\)
-2. \(f(3)=5\), \(g(5)=25\)
-3. \((f\circ g)(x) = x^2+2\)
-4. \((g\circ f)(x) = (x+2)^2\)
+The function closest to the \(x\) goes first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(11\)
+2. \(25\)
+3. \(x^2+2\)
+4. \((x+2)^2\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(g(3)=9\), then \(f(9)=11\)
+2. \(f(3)=5\), then \(g(5)=25\)
+3. \(f(g(x)) = g(x) + 2 = x^2+2\)
+4. \(g(f(x)) = \big(f(x)\big)^2 = (x+2)^2\). Multiply it out and you get \(x^2 + 4x + 4\), so this is not the same as the last one.
+
+</details>
+
+</details>
 
 </details>
 
@@ -414,4 +587,4 @@ Given \(f(x) = x+2\) and \(g(x) = x^2\), evaluate:
 
 ## Test 2 Preview {-}
 
-This chapter concludes the material covered on Test 2 (Chapters 4–5). See the Test 2 Review chapter in the back matter for practice materials.
+This chapter concludes the material covered on Test 2 (Chapters 4–5).

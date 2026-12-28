@@ -15,13 +15,13 @@ description: "A textbook companion to prepare students for the University of Was
 ---
 # Why Precalculus?
 
-A limnologist tracks dissolved oxygen in a lake. It peaks every winter and drops every summer, year after year in a predictable cylcle. A hydrologist maps a buffer zone around a drinking-water well: nothing gets built within 100 meters to reduce the risk of contamination. A climate scientist fits a curve to fifty years of temperature data to project what the next decade might look like.
+A limnologist tracks dissolved oxygen in a lake. It peaks every winter and drops every summer, year after year in a predictable cycle. A hydrologist maps a buffer zone around a drinking-water well: nothing gets built within 100 meters to reduce the risk of contamination. A climate scientist fits a curve to fifty years of temperature data to project what the next decade might look like.
 
-Arithmetic won't get you far with any of these. You need a way to describe the shape of the change. Turning these observations to equations allows us to explore them. That's what precalculus is.
+Arithmetic won't get you far with any of these. You need a way to describe the shape of the change. Once you've turned your observations into an equation, you can explore it. That's what precalculus is for.
 
 Welcome to *Precalculus for Environmental Science*.
 
-This book gets you ready for the Environmental Calculus sequence. Some of it will look familiar from high school. The difference is that every topic is here because you'll use it to model a real system, in this course and in QSci 291 and 292. You'll definitely come across these models in your environmental major classes - and the topics in this book will help you understand the science you have chosen to study.
+This book gets you ready for the Environmental Calculus sequence. Some of it will look familiar from high school. The difference is that every topic is here because you'll use it to model a real system, in this course and in QSci 291 and 292. You'll definitely come across these models in the classes for your environmental major, and the topics in this book will help you understand the science you've chosen to study.
 
 ---
 
@@ -34,13 +34,13 @@ Most precalculus books are written to prepare you for any future math course, so
 - **Exponentials and logarithms** for decay, growth and scales like pH
 - **Sinusoids** for anything that cycles: tides, seasons, daylight
 
-The goal here is to use your intuition and interest in the natural systems to help learn the mathematics. As you progress through your major, you will rarely derive an equation from first principles. But rather, you'll be given the final equation. Building mathematical literacy, the ability to 'read' and equation, to determine how the systme is behaving is the ultimate goal.
+The goal here is to use your intuition and your interest in natural systems to help you learn the mathematics. As you progress through your major, you will rarely derive an equation from first principles. You'll usually be handed the final equation. So the goal is mathematical literacy: being able to 'read' an equation and work out how the system is behaving.
 
 ---
 
 ## What Is Precalculus, Really?
 
-At its center, precalculus is the study of **relationships between quantities**—and the building the vocabulary for describing how those relationships behave. Here are a few examples you'll come across in this book:
+Precalculus is the study of **relationships between quantities**, and of the vocabulary we use to describe how those relationships behave. Here are a few examples you'll come across in this book:
 
 | System | The Relationship | The Precalculus Tool |
 |--------|-------------------|------------------------|
@@ -50,9 +50,9 @@ At its center, precalculus is the study of **relationships between quantities**�
 | **Tides & seasons** | A quantity that rises and falls in a repeating cycle | Sinusoidal functions |
 | **Contamination** | The boundary of an affected area around a point source | Circles & coordinate geometry |
 
-Notice the pattern: each real system has a *shape*, and each shape has a matching mathematical family. Learning to recognize which family fits a given system—and then finding the specific equation—is the literacy skill of this course.
+Each real system has a *shape*, and each shape has a mathematical family that matches it. The main skill in this course is recognizing which family fits, and then finding the specific equation.
 
-In later mathematics courses, know which derivative or integral rule to use leans on this same skill, pattern recognition.
+You'll use the same skill in calculus. Knowing which derivative or integral rule to use is pattern recognition too.
 
 ::: promptbox
 
@@ -71,28 +71,76 @@ See if you can match each scenario to the type of function that best describes i
 
 **1. A tank drains so that the volume of water decreases by the same number of liters every minute. Linear, exponential, or sinusoidal?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Does it lose the same *amount* each minute, or the same *fraction*?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Linear
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Linear.** A constant rate of change (same amount lost every minute) is the hallmark of a linear relationship.
+
+If it loses 5 liters every minute, then the graph drops by 5 for every step to the right. That's a straight line going down.
+
+</details>
+
+</details>
 
 </details>
 
 **2. A radioactive tracer's activity drops by half every 8 days. Linear, exponential, or sinusoidal?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Half of 100 is 50. Half of 50 is 25. Is it losing the same amount each time?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Exponential
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Exponential.** A fixed *fraction* lost per time interval (a "half-life") is the signature of exponential decay.
+
+Start with 100. After 8 days you have 50, after 16 days you have 25, and after 24 days you have 12.5. It loses less each time, because half of a smaller number is a smaller number.
+
+</details>
+
+</details>
 
 </details>
 
 **3. The number of daylight hours in Seattle rises and falls smoothly over the course of a year, repeating annually. Linear, exponential, or sinusoidal?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does next year's graph look like?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Sinusoidal
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Sinusoidal.** A repeating, cyclical pattern is best captured by a sine or cosine function.
+
+Daylight goes up until the summer solstice, comes down until the winter solstice, and then does it all again next year.
+
+</details>
+
+</details>
 
 </details>
 
@@ -100,11 +148,11 @@ See if you can match each scenario to the type of function that best describes i
 
 ## How This Book Works
 
-Each chapter follows the same supportive structure:
+Every chapter is set up the same way.
 
-**Explanations with environmental context.** New ideas will be introduced in plain language first, then formalized with mathematical notation, and finally tied to a real environmental system.
+**Explanations with environmental context.** We start new ideas in plain language, then write them in mathematical notation, and then use them on a real environmental system.
 
-**Prompt boxes** are places to pause and think—some ask you to discuss with a partner, some ask you to sketch or write, some pose a question to sit with before reading on:
+**Prompt boxes** are places to pause and think. Some ask you to discuss with a partner, some ask you to sketch or write, and some ask you a question before you read on:
 
 ::: promptbox
 **Example Prompt**
@@ -114,25 +162,27 @@ This is where you'll find a question or activity. The write-in space below is fo
 <div class="writein"></div>
 :::
 
-**Concept checks** appear throughout each chapter—low-stakes, click-to-reveal questions so you can immediately test whether an idea has clicked. These are your self checks while you read through the material.
+**Concept checks** are quick questions you can use to check yourself while you read.
 
-**Worked examples** walk through environmental problems step by step: *what* we're doing, *why*, and *what the answer means in context*.
+**Every question opens in three steps.** The first click gives you a hint. The next one gives you the answer, so you can check yourself. The last one shows the full working. Use them in that order! If you go straight to the solution it will all look obvious, and then the test won't.
 
-**Skills drills** at the end of each chapter give you pure mechanical repetition—no context, just reps—to build fluency with the algebra itself. Building this mathematically 'muscle memory' will eventually allow you to see the relationship rather than the numbers (Matrix fans - this is what is meant but not seeing the code anymore - just what it represents).
+**Worked examples** go through an environmental problem step by step: *what* we're doing, *why*, and *what the answer means in context*.
 
-**Workbook chapters** (added in a later phase of this book) will follow each content chapter, giving you guided practice, write-in prompts, and additional problems. These sections have been created to give you more guided practice.
+**Skills drills** at the end of each chapter are pure repetition. There's no context, just reps, so you get fluent with the algebra. Once you have that mathematical 'muscle memory' you'll start to see the relationship and not just the numbers. (Matrix fans: this is what they mean by not seeing the code anymore, just what it represents.)
+
+**Workbook chapters** go with each content chapter. They give you guided practice, write-in prompts, and more problems.
 
 ---
 
 ## Success in This Class
 
-First and foremost **we believe in your ability to learn and grow.** You bring unique strengths and perspectives, and your effort matters here. Learning requires struggle, so as soon as you find yourself struggling thats a good thing - it means you are learning something new.
+First and foremost, **we believe in your ability to learn and grow.** Your effort matters here. Learning requires struggle, so when you find yourself struggling, that's a good thing. It means you're learning something new.
 
-If precalculus material feels rusty or unfamiliar, that's completely normal—it doesn't mean you don't belong in environmental science. We have students in this class from a diversity of mathematics preparation background. Mistakes are how you find out where your thinking needs refinement, and that's exactly where growth happens.
+If this material feels rusty or unfamiliar, that's completely normal. It doesn't mean you don't belong in environmental science. We have students in this class with all sorts of math backgrounds. Mistakes are how you find out where your thinking needs work.
 
-Just like fieldwork, learning math is iterative: try, test, revise, improve. Give yourself permission to be imperfect while you build these tools—you'll need them, and you're capable of mastering them. You'll learn more by trying and making mistakes than by not trying because of a fear of being wrong.
+Learning math is a bit like fieldwork. You try something, you test it, you fix it, and you go again. You'll learn more by trying and getting it wrong than by not trying because you're afraid of being wrong.
 
-I promise to be wrong from time to time - I will make mistakes in class when solving a problem. When you work on a problem you only get to be right once, you'll be wrong several times before you are right, its the process. Trust the process.
+I promise to be wrong from time to time. I will make mistakes in class when I'm solving a problem. When you work on a problem you only get to be right once, and you'll be wrong several times before that. It's the process. Trust the process.
 
 ---
 
@@ -146,15 +196,15 @@ By the end of this book, you will be able to:
 - **Use trigonometry and circular motion** to describe cyclical environmental processes
 - **Read, graph, and transform functions** to communicate environmental trends with mathematical precision
 
-These are exactly the tools you'll need on day one of *Environmental Calculus*.
+You'll need these on day one of *Environmental Calculus*.
 
 ---
 
 ## About This Book
 
-This book is a companion volume to *Environmental Calculus*, written to prepare students for that course using the same environmental-science lens. It is a **work in progress**—expect rough edges and typos. I hope to smooth them out with your help.
+This book is a companion volume to *Environmental Calculus*, written to prepare students for that course with the same focus on environmental science. It is a **work in progress**, so expect rough edges and typos. I hope to smooth them out with your help.
 
-If you spot an error, or a section that doesn't quite click, please let us know so I can improve it for you and for future students.
+If you spot an error, or a section that doesn't quite click, please let me know so I can improve it for you and for future students.
 
 ## AI Transparency
 

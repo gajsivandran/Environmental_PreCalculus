@@ -26,20 +26,192 @@ A pond's pollutant concentration is modeled by \(C(t) = \dfrac{15t+8}{t+3}\), \(
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What makes the bottom zero? What's left when \(t\) is really big?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The restriction is \(t = -3\), and the equilibrium is 15.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Domain restriction:** the bottom is zero at \(t = -3\). Time starts at 0, so it doesn't cause us any trouble.
+
+**Horizontal asymptote:** when \(t\) is really big, the \(+8\) and the \(+3\) hardly matter.
+
+$$C(t) \to \frac{15t}{t} = 15$$
+
+**What does it mean?** The pond starts at \(C(0) = \frac{8}{3} \approx 2.7\) and climbs toward 15. That's its equilibrium concentration. It gets as close as you like and never quite gets there.
+
+```{r wb7-pond, fig.cap="The pond heads for 15.", fig.alt="Curve rising from about 2.7 at time zero and flattening toward a dashed line at 15.", echo=FALSE, fig.height=4}
+curve((15*x+8)/(x+3), 0, 60, lwd = 3, col = "#1a4b8c", ylim = c(0, 16), xlab = "Hours", ylab = "Concentration"); abline(h = 15, lty = 2, lwd = 2, col = "#9a2820")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Rational Functions & Equilibrium
 
 ::: promptbox
 **1.** Find the domain restriction of \(f(x) = \dfrac{2x+1}{x-5}\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What makes the bottom zero?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x = 5\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(x - 5 = 0\) when \(x = 5\). You can put in anything except 5.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** Find the domain restriction of \(f(x) = \dfrac{7}{x+9}\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What makes the bottom zero?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x = -9\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(x + 9 = 0\) when \(x = -9\). You can put in anything except \(-9\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** Find the horizontal asymptote of \(f(x) = \dfrac{4x+3}{x+1}\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Think about a really big \(x\). Which parts still matter?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = 4\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+When \(x\) is huge, the \(+3\) and the \(+1\) hardly matter: \(\dfrac{4x}{x} = 4\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** Find the horizontal asymptote of \(f(x) = \dfrac{10x+50}{2x+5}\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same idea, but look at what's on the bottom.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = 5\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+When \(x\) is huge, the \(+50\) and the \(+5\) hardly matter: \(\dfrac{10x}{2x} = 5\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** A dilution model is \(C(t) = \dfrac{30t+2}{t+1}\), \(t\) in hours. Find the equilibrium concentration as \(t\to\infty\).
 
-**6.** A reservoir treatment model is \(C(t) = \dfrac{5t+100}{t+20}\). Evaluate \(C(0)\), \(C(20)\), and the horizontal asymptote. Describe in one sentence how the concentration changes over time.
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Equilibrium is the horizontal asymptote.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+30 mg/L if \(C\) is in mg/L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+When \(t\) is huge you're left with \(\dfrac{30t}{t} = 30\). The concentration starts at \(C(0) = 2\) and climbs toward 30.
+
+</details>
+
+</details>
+
+</details>
+
+
+**6.** A reservoir treatment model is \(C(t) = \dfrac{5t+200}{t+20}\). Evaluate \(C(0)\), \(C(20)\), and the horizontal asymptote. Describe in one sentence how the concentration changes over time.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put in 0. Put in 20. Then think about a really big \(t\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+10, then 7.5, then down toward 5
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$C(0)=\frac{200}{20}=10 \qquad C(20)=\frac{100+200}{40}=7.5$$
+
+For large \(t\) you're left with \(\dfrac{5t}{t}=5\), so the horizontal asymptote is \(y = 5\).
+
+The concentration starts at 10 and drops toward 5. It drops quickly at first and then slows down.
+
+```{r wb7-res, fig.cap="Down from 10 toward 5", fig.alt="Curve falling from 10 at time zero through 7.5 at 20 and flattening toward a dashed line at 5.", echo=FALSE, fig.height=4}
+curve((5*x+200)/(x+20), 0, 200, lwd = 3, col = "#1a4b8c", ylim = c(0, 11), xlab = "Hours", ylab = "Concentration"); abline(h = 5, lty = 2, lwd = 2, col = "#9a2820"); points(c(0, 20), c(10, 7.5), pch = 19, cex = 1.3)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -57,20 +229,180 @@ A 250 m contamination buffer needs sampling along a \(75°\) wedge of its bounda
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(s = r\theta\) only works in radians.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 327 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Convert:** \(75 \times \dfrac{\pi}{180} = \dfrac{5\pi}{12} \approx 1.309\) radians
+
+**Arc length:** \(s = r\theta = 250 \times \dfrac{5\pi}{12} \approx 327.2\) m
+
+**Does it make sense?** The whole circle is \(2\pi(250) \approx 1571\) m around. 75° is a bit less than a quarter of it, and a quarter would be 393 m. Good.
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Angular Measure & Arc Length
 
 ::: promptbox
 **1.** Convert \(150°\) to radians.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Multiply by \(\dfrac{\pi}{180}\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\dfrac{5\pi}{6}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(150 \times \dfrac{\pi}{180} = \dfrac{150\pi}{180} = \dfrac{5\pi}{6}\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** Convert \(\dfrac{5\pi}{6}\) radians to degrees.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+This time you want the \(\pi\) to cancel.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(150°\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\dfrac{5\pi}{6} \times \dfrac{180}{\pi} = \dfrac{900}{6} = 150°\). It's the last question backward.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A circle has radius 25 m. Find the arc length for an angle of \(\dfrac{\pi}{4}\) radians.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You've already got radians.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 19.6 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(s=25\times\dfrac{\pi}{4}=\dfrac{25\pi}{4}\approx19.6\) m
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A circle has radius 10 km. Find the arc length for an angle of \(40°\). *(Convert first.)*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Convert first, like it says.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 6.98 km
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(40°=\dfrac{2\pi}{9}\) rad; \(s=10\times\dfrac{2\pi}{9}=\dfrac{20\pi}{9}\approx6.98\) km
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** A directional antenna sweeps \(100°\) with an effective range (radius) of 3 km. Find the arc length swept.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Convert first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 5.24 km
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(100°=\dfrac{5\pi}{9}\) rad; \(s=3\times\dfrac{5\pi}{9}=\dfrac{5\pi}{3}\approx5.24\) km
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** An animal tracking collar's antenna has a range of 1.5 km and sweeps an arc of length 2 km. What angle (in radians, then in degrees) does this correspond to? *(Hint: solve \(s=r\theta\) for \(\theta\).)*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(s = r\theta\), and you know \(s\) and \(r\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 1.33 radians, or 76.4°
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$\theta=\frac{s}{r}=\frac{2}{1.5}\approx1.333 \text{ radians}$$
+
+Then \(1.333 \times \dfrac{180}{\pi} \approx76.4°\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -85,7 +417,67 @@ A 250 m contamination buffer needs sampling along a \(75°\) wedge of its bounda
 ::: promptbox
 **1.** A rational function is \(f(x) = \dfrac{ax+b}{x+c}\) with a known horizontal asymptote of 8 and a known vertical asymptote at \(x=-5\). If \(f(0) = 6\), find \(a\), \(b\), and \(c\). *(Hint: the vertical asymptote tells you \(c\); the horizontal asymptote tells you \(a\); then use \(f(0)\) to find \(b\).)*
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The bottom has to be zero at \(x = -5\). What does \(c\) have to be?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(a = 8\), \(b = 30\), \(c = 5\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**\(c\):** the bottom is zero at \(x = -5\), so \(-5 + c = 0\) and \(c = 5\).
+
+**\(a\):** for large \(x\) you're left with \(\dfrac{ax}{x} = a\), so \(a = 8\).
+
+**\(b\):** \(f(0)=\dfrac{b}{c}=\dfrac{b}{5}=6\), so \(b=30\).
+
+$$f(x)=\frac{8x+30}{x+5}$$
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** Two circular regions have radii 40 m and 60 m, sharing the same center. Find the area of the ring (annulus) between them that corresponds to a \(90°\) wedge. *(You'll need the sector-area formula \(A=\frac12 r^2\theta\), applied to each circle, then subtracted.)*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Big wedge minus small wedge
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(500\pi \approx 1570.8\) m²
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(90°=\dfrac{\pi}{2}\) radians.
+
+**Big wedge (60 m):** \(\frac12(60)^2\left(\frac{\pi}{2}\right)=900\pi\)
+
+**Small wedge (40 m):** \(\frac12(40)^2\left(\frac{\pi}{2}\right)=400\pi\)
+
+**The ring:** \(900\pi-400\pi=500\pi\approx1570.8\) m²
+
+```{r wb7-ring, fig.cap="The ring wedge is the big wedge with the small one cut out.", fig.alt="Quarter circle of radius 60 with a quarter circle of radius 40 removed. The remaining band is shaded.", echo=FALSE, fig.height=4.5, fig.width=5}
+t <- seq(0, pi/2, length.out = 200); plot(NA, xlim = c(0, 65), ylim = c(0, 65), asp = 1, xlab = "Meters", ylab = "Meters"); polygon(c(60*cos(t), rev(40*cos(t))), c(60*sin(t), rev(40*sin(t))), col = "#1a4b8c44", border = "#1a4b8c", lwd = 3)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -96,45 +488,55 @@ A 250 m contamination buffer needs sampling along a \(75°\) wedge of its bounda
 ::: promptbox
 **1.** A drug's blood concentration during continuous IV infusion approaches a steady-state level described by \(C(t) = \dfrac{50t+5}{t+2}\) (mg/L, \(t\) in hours). Find the steady-state concentration, and explain why a rational function (rather than, say, a linear function) is an appropriate model for a process that "levels off."
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's left when \(t\) is really big? What would a straight line do?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+50 mg/L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+When \(t\) is huge you're left with \(\dfrac{50t}{t} = 50\) mg/L.
+
+A straight line with a positive slope keeps going up forever. A drug concentration doesn't. As the level rises the body clears the drug faster, until it's clearing it as fast as the drip puts it in. You need a function that flattens out, and a rational function can do that.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A GPS-tracked migratory bird's flight path sweeps out an arc as it circles a thermal updraft with a radius of 200 m, completing three-quarters of a full circle before straightening out. Find the total arc length flown during that circling phase. *(Hint: three-quarters of a circle is what angle, in radians?)*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Three-quarters of \(2\pi\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(300\pi \approx 942.5\) m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Three-quarters of a full circle \(=\dfrac34(2\pi)=\dfrac{3\pi}{2}\) radians. Arc length: \(s=200\times\dfrac{3\pi}{2}=300\pi\approx942.5\) m.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
 :::
 
----
-
-## Answer Key {-}
-
-<details>
-<summary><strong>Click to reveal Your Turn and Challenge answers</strong></summary>
-
-**Rational Functions & Equilibrium — Your Turn**
-
-1. \(x=5\)
-2. \(x=-9\)
-3. \(4\) (ratio of leading coefficients: \(4x/x=4\))
-4. \(5\) (ratio of leading coefficients: \(10x/2x=5\))
-5. \(30\) (ratio of leading coefficients \(30t/t=30\))
-6. \(C(0)=\dfrac{100}{20}=5\); \(C(20)=\dfrac{100+100}{40}=5\); horizontal asymptote \(=5\) (ratio \(5t/t=5\)). The concentration is **constant at 5** for all \(t\) in this particular model — every value, including the asymptote, equals 5, so there's no actual change over time here.
-
-**Angular Measure & Arc Length — Your Turn**
-
-1. \(\dfrac{5\pi}{6}\)
-2. \(150°\)
-3. \(s=25\times\dfrac{\pi}{4}=\dfrac{25\pi}{4}\approx19.6\) m
-4. \(40°=\dfrac{2\pi}{9}\) rad; \(s=10\times\dfrac{2\pi}{9}=\dfrac{20\pi}{9}\approx6.98\) km
-5. \(100°=\dfrac{5\pi}{9}\) rad; \(s=3\times\dfrac{5\pi}{9}=\dfrac{5\pi}{3}\approx5.24\) km
-6. \(\theta=\dfrac{s}{r}=\dfrac{2}{1.5}=1.\overline{3}\) rad \(\approx76.4°\)
-
-**Challenge — Harder Versions**
-
-1. Vertical asymptote at \(x=-5\) means \(c=5\) (since denominator is \(x+c=0 \Rightarrow x=-c\)). Horizontal asymptote of 8 means \(a=8\) (ratio of leading coefficients). Then \(f(0)=\dfrac{b}{c}=\dfrac{b}{5}=6 \Rightarrow b=30\). So \(f(x)=\dfrac{8x+30}{x+5}\).
-2. \(90°=\dfrac{\pi}{2}\) rad. Sector area (radius 60): \(\frac12(60)^2\left(\frac{\pi}{2}\right)=900\pi\). Sector area (radius 40): \(\frac12(40)^2\left(\frac{\pi}{2}\right)=400\pi\). Ring area: \(900\pi-400\pi=500\pi\approx1570.8\) m².
-
-**Challenge — Environmental & Biological Applications**
-
-1. Steady-state (horizontal asymptote): ratio of leading coefficients \(=50\) mg/L. A rational function is a good fit because, unlike a linear function (which would grow forever) or an exponential function decaying to zero, this process approaches a **nonzero constant** — exactly the shape a horizontal asymptote captures.
-2. Three-quarters of a full circle \(=\dfrac34(2\pi)=\dfrac{3\pi}{2}\) radians. Arc length: \(s=200\times\dfrac{3\pi}{2}=300\pi\approx942.5\) m.
-
-</details>

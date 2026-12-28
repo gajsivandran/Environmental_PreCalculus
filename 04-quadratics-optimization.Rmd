@@ -19,13 +19,13 @@ $$
 f(x) = ax^2 + bx + c
 $$
 
-Its graph is a **parabola** — it opens upward if \(a>0\) and downward if \(a<0\). The single highest (maxima) or lowest (minima) point on the parabola is called the **vertex**, and in **vertex form**:
+Its graph is a **parabola**. It opens upward if \(a>0\) and downward if \(a<0\). The single highest (maximum) or lowest (minimum) point on the parabola is called the **vertex**, and in **vertex form**:
 
 $$
 f(x) = a(x-h)^2 + k
 $$
 
-the vertex is simply \((h, k)\) — you can read it directly off the equation. This is the quadratic equivalent of what point-slope form was for lines: the same function, written in a form that makes one particular feature (here, the vertex) immediately visible.
+the vertex is \((h, k)\), and you can read it straight off the equation. It's the same function as before, just written so that you can see the vertex.
 
 ```{r quadratics-vertex-up-down, fig.cap="The sign of a decides which way the parabola opens, and that decides what the vertex (h, k) means. Left: a > 0, the parabola opens upward and the vertex is the minimum. Right: a < 0, it opens downward and the vertex is the maximum.", fig.width=8.5, fig.height=3.8, fig.alt="Two side-by-side panels, each showing a parabola with its vertex marked. Left panel, titled a greater than 0, opens upward: the parabola f of x equals 0.5 times (x minus 2) squared plus 1 forms a bowl with its lowest point at the vertex (2, 1), labeled minimum. Right panel, titled a less than 0, opens downward: the parabola f of x equals negative 0.5 times (x minus 2) squared plus 4 forms an arch with its highest point at the vertex (2, 4), labeled maximum. In both panels a dashed vertical line through x equals 2 shows the axis of symmetry passing through the vertex.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -82,6 +82,30 @@ A parabola modeling crop yield as a function of fertilizer amount opens *downwar
 
 <div class="writein"></div>
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Opens downward means there's a top.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You get less yield either way. There's a best amount somewhere in the middle.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+A parabola that opens downward goes up, reaches a peak, and comes back down. The peak is the best yield you can get.
+
+On the left of the peak, the crop doesn't have enough fertilizer. On the right it has too much, and that hurts it. So more is only better up to a point.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -144,43 +168,84 @@ $$
 Y(x) = -2x^2 + 40x + 50
 $$
 
-**Step 1 — Factor \(a\) out of the first two terms.**
+**Step 1: Factor \(a\) out of the first two terms.**
 
 $$
 Y(x) = -2(x^2 - 20x) + 50
 $$
 
-**Step 2 — Complete the square inside the parentheses.** Take half of \(-20\), square it: \((-10)^2 = 100\). Add and subtract it inside:
+**Step 2: Complete the square inside the parentheses.** Take half of \(-20\), square it: \((-10)^2 = 100\). Add and subtract it inside:
 
 $$
 Y(x) = -2(x^2 - 20x + 100 - 100) + 50 = -2\big[(x-10)^2 - 100\big] + 50
 $$
 
-**Step 3 — Distribute the \(-2\) and simplify.**
+**Step 3: Distribute the \(-2\) and simplify.**
 
 $$
 Y(x) = -2(x-10)^2 + 200 + 50 = -2(x-10)^2 + 250
 $$
 
-**Step 4 — Read off the vertex and interpret.** Vertex: \((10, 250)\). Since \(a = -2 < 0\), this is a maximum: since \(x\) counts tens of kg, \(x = 10\) means applying **100 kg/acre** of nitrogen is predicted to maximize yield at **250 bushels/acre**. Applying more or less than 100 kg/acre — in either direction — is predicted to reduce yield.
+**Step 4: Read off the vertex and interpret.** Vertex: \((10, 250)\). Since \(a = -2 < 0\), this is a maximum: since \(x\) counts tens of kg, \(x = 10\) means applying **100 kg/acre** of nitrogen is predicted to maximize yield at **250 bushels/acre**. If you apply more or less than that, the model predicts a lower yield.
 
 ### Concept Check: The Vertex Formula {-}
 
 **1. Find the vertex of \(f(x) = 3x^2 - 12x + 7\) using the vertex formula, without completing the square.**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(a = 3\) and \(b = -12\). Then put your \(x\) back into the function.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((2, -5)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \(x = -\dfrac{-12}{2(3)} = 2\). Then \(f(2) = 3(4)-12(2)+7 = 12-24+7=-5\). Vertex: \((2,-5)\).
+
+```{r quad-v1, fig.cap="The vertex is at (2, -5).", fig.alt="Upward parabola with its lowest point at 2, negative 5.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(-1, 5), ylim = c(-7, 15), xlab = "x", ylab = "y")
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+curve(3*x^2-12*x+7, n = 800, lwd = 3, col = "#1a4b8c", lty = 1, add = TRUE)
+points(2, -5, pch = 19, cex = 1.3, col = "#9a2820"); lb(2, -5, "(2, -5)", 1)
+```
+
+</details>
+
+</details>
 
 </details>
 
 **2. A quadratic has \(a > 0\). Is its vertex a maximum or a minimum, and how do you know from the shape of the graph?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-**Minimum.** When \(a>0\), the parabola opens upward, like a bowl — the vertex sits at the bottom, the lowest point on the graph.
+Sketch \(y = x^2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A minimum
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Minimum.** When \(a>0\), the parabola opens upward, like a bowl, and the vertex sits at the bottom.
+
+</details>
+
+</details>
 
 </details>
 
@@ -250,27 +315,27 @@ ggplot(df, aes(x = x, y = y)) +
 
 ## Optimization Problems
 
-Many environmental questions boil down to finding a **maximum** or **minimum** of some quantity — the highest sustainable harvest, the lowest-cost containment design, the peak of a pollutant plume. When the relationship is quadratic, the vertex *is* the answer to the optimization question.
+Many environmental questions boil down to finding a **maximum** or **minimum** of some quantity, like the highest sustainable harvest or the cheapest containment design. When the relationship is quadratic, the vertex *is* the answer to the optimization question.
 
 ### Worked Example: Minimizing the Cost of a Containment Berm
 
 An engineer needs to build a rectangular containment berm with a **fixed perimeter of 200 m** around a storage site, and wants to choose the dimensions that **maximize the enclosed area** (to contain as much runoff as possible for the same amount of berm material).
 
-**Step 1 — Set up variables.** Let \(x\) = one side length. Since the perimeter is fixed at 200 m, the two pairs of sides satisfy \(2x + 2y = 200\), so \(y = 100 - x\).
+**Step 1: Set up variables.** Let \(x\) = one side length. Since the perimeter is fixed at 200 m, the two pairs of sides satisfy \(2x + 2y = 200\), so \(y = 100 - x\).
 
-**Step 2 — Write area as a function of one variable.**
+**Step 2: Write area as a function of one variable.**
 
 $$
 A(x) = x \cdot y = x(100-x) = -x^2 + 100x
 $$
 
-**Step 3 — Find the vertex.**
+**Step 3: Find the vertex.**
 
 $$
 x = -\frac{100}{2(-1)} = 50
 $$
 
-**Step 4 — Solve for the other dimension and interpret.** \(y = 100 - 50 = 50\). The area-maximizing berm is a \(50\text{ m} \times 50\text{ m}\) square, enclosing \(A(50) = 50(50) = 2500\) m² — the largest possible area for that fixed amount of perimeter material.
+**Step 4: Solve for the other dimension and interpret.** \(y = 100 - 50 = 50\). The area-maximizing berm is a \(50\text{ m} \times 50\text{ m}\) square, enclosing \(A(50) = 50(50) = 2500\) m², the largest possible area for that fixed amount of perimeter material.
 
 ```{r quadratics-berm-area-optimum, fig.cap="Every rectangle here uses the same 200 m of berm. Left: three of the possible shapes, drawn to scale. Right: the area function A(x) = -x² + 100x. Long, thin rectangles enclose little; the area peaks at the vertex, x = 50, where the rectangle is a 50 m by 50 m square.", fig.width=9, fig.height=4, fig.alt="Two panels. The left panel shows three rectangles drawn to the same scale, each with a 200 meter perimeter: 20 by 80 meters enclosing 1600 square meters, 50 by 50 meters enclosing 2500 square meters and highlighted as the optimum, and 80 by 20 meters enclosing 1600 square meters. The right panel is a graph of enclosed area in square meters against side length x in meters, from 0 to 100. A downward-opening parabola rises from 0 at x equals 0 to a peak of 2500 at x equals 50, then falls back to 0 at x equals 100. Points at x equals 20, 50 and 80 match the three rectangles, and the peak is labeled vertex (50, 2500).", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -325,19 +390,49 @@ p1 + p2 + plot_layout(widths = c(1.1, 1))
 
 **1. In the berm example, why does setting \(y = 100 - x\) let us write area as a function of \(x\) alone?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Because the perimeter constraint ties \(x\) and \(y\) together — once \(x\) is chosen, \(y\) is *forced* to be \(100-x\) to keep the perimeter fixed at 200. Substituting removes the second variable, leaving a single-variable quadratic we can optimize with the vertex formula.
+You've got 200 m of berm. If you use some of it on \(x\), what's left for \(y\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Because the perimeter is fixed, \(x\) decides what \(y\) has to be.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The perimeter constraint ties \(x\) and \(y\) together. Once \(x\) is chosen, \(y\) is *forced* to be \(100-x\) to keep the perimeter fixed at 200. Substituting removes the second variable, leaving a single-variable quadratic we can optimize with the vertex formula.
+
+</details>
+
+</details>
 
 </details>
 
 **2. If the optimization problem asked to *minimize* cost instead of *maximize* area, would you still look for the vertex?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-**Yes** — the vertex is always the extreme point of a parabola, whether that extreme is a maximum or a minimum depends on the sign of \(a\), not on which type of problem you're solving. A cost function that opens upward (\(a>0\)) has its vertex as a minimum, which is exactly what a cost-minimization problem is looking for.
+What's special about the turning point of a parabola?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The vertex is always the turning point of a parabola. Whether it's a maximum or a minimum depends on the sign of \(a\). A cost function that opens upward (\(a>0\)) has its vertex as a minimum, which is exactly what a cost-minimization problem is looking for.
+
+Check that it's the kind you want, though. If your cost parabola opened downward, the vertex would be the *most* you could spend.
+
+</details>
+
+</details>
 
 </details>
 
@@ -360,19 +455,59 @@ Turning a verbal optimization scenario into a quadratic function of a single var
 
 **1.** A conservation group has \($6000\) to spend fencing a rectangular wildlife exclosure, where fencing costs \($30\) per meter of perimeter. They want to maximize enclosed area. Set up the area function and find the optimal dimensions.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Total perimeter affordable: \(6000/30 = 200\) m, same setup as the berm example: \(2x+2y=200 \Rightarrow y=100-x\), \(A(x) = -x^2+100x\), vertex at \(x=50\), so \(y=50\) — a 50 m × 50 m square, enclosing 2500 m².
+How many meters of fence can they afford?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+50 m by 50 m, which is 2500 m²
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**How much fence?** \(6000/30 = 200\) m.
+
+**The constraint:** \(2x+2y=200\), so \(y=100-x\).
+
+**The area:** \(A(x) = x(100-x) = -x^2+100x\)
+
+**The vertex:** \(x = -\dfrac{100}{2(-1)} = 50\), and then \(y = 100 - 50 = 50\).
+
+That's a 50 m × 50 m square, enclosing 2500 m². It's the berm example again, except that you had to work out the 200 m for yourself.
+
+</details>
+
+</details>
 
 </details>
 
 **2.** The height of a projected water fountain arc at a restored wetland is modeled by \(h(t) = -5t^2 + 20t\), where \(h\) is height in meters and \(t\) is time in seconds. Find the maximum height and the time at which it occurs.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It opens downward. Where's the top?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+20 m, after 2 seconds
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Vertex: \(t = -\dfrac{20}{2(-5)} = 2\). \(h(2) = -5(4)+20(2) = -20+40=20\). Maximum height of 20 m at \(t=2\) seconds.
+
+```{r quad-fount, fig.cap="The fountain is at its highest after 2 seconds.", fig.alt="Downward parabola from zero at 0 seconds, up to 20 meters at 2 seconds, back to zero at 4 seconds.", echo=FALSE, fig.height=4}
+curve(-5*x^2 + 20*x, 0, 4, lwd = 3, col = "#1a4b8c", ylim = c(0, 23), xlab = "Time (s)", ylab = "Height (m)"); points(2, 20, pch = 19, cex = 1.3, col = "#9a2820"); text(2, 20, "(2, 20)", pos = 3)
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -388,12 +523,36 @@ Convert each quadratic to vertex form.
 2. \(f(x) = 2x^2 + 8x + 3\)
 3. \(f(x) = -x^2 + 4x\)
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Take half of the number in front of \(x\), and square it. If there's a number in front of \(x^2\), factor it out first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(f(x) = (x-3)^2 - 4\)
 2. \(f(x) = 2(x+2)^2 - 5\)
 3. \(f(x) = -(x-2)^2 + 4\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** Half of \(-6\) is \(-3\), and \((-3)^2 = 9\).
+
+$$x^2 - 6x + 9 - 9 + 5 = (x-3)^2 - 4$$
+
+**2.** Factor out the 2 first. Half of 4 is 2, and \(2^2 = 4\).
+
+$$2(x^2 + 4x) + 3 = 2(x^2 + 4x + 4 - 4) + 3 = 2(x+2)^2 - 8 + 3 = 2(x+2)^2 - 5$$
+
+**3.** Factor out the \(-1\) first. Half of \(-4\) is \(-2\), and \((-2)^2 = 4\).
+
+$$-(x^2 - 4x) = -(x^2 - 4x + 4 - 4) = -(x-2)^2 + 4$$
+
+</details>
+
+</details>
 
 </details>
 
@@ -405,12 +564,30 @@ Use the vertex formula to find the vertex of each function.
 2. \(f(x) = -3x^2 + 12x - 2\)
 3. \(f(x) = 0.5x^2 - 2x + 6\)
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-1. \(x=2\), \(f(2) = 4-8+1=-3\): vertex \((2,-3)\)
-2. \(x=2\), \(f(2)=-12+24-2=10\): vertex \((2,10)\)
-3. \(x=2\), \(f(2)=2-4+6=4\): vertex \((2,4)\)
+\(x = -\dfrac{b}{2a}\), and then put it back in
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \((2,-3)\)
+2. \((2,10)\)
+3. \((2,4)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(x = -\dfrac{-4}{2(1)} = 2\), and \(f(2) = 4-8+1=-3\). The vertex is \((2,-3)\).
+2. \(x = -\dfrac{12}{2(-3)} = 2\), and \(f(2)=-12+24-2=10\). The vertex is \((2,10)\).
+3. \(x = -\dfrac{-2}{2(0.5)} = 2\), and \(f(2)=2-4+6=4\). The vertex is \((2,4)\).
+
+Yes, they're all at \(x = 2\). Don't read anything into it.
+
+</details>
+
+</details>
 
 </details>
 

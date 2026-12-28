@@ -26,20 +26,184 @@ A farm applies pesticide at a rate of 3.5 lb per acre. Regulators want this expr
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Pounds are on the top and acres are on the bottom. You want kilograms on the top and hectares on the bottom.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 3.92 kg per hectare
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Step 1: What have we got, and what do we want?** We've got lb/acre. We want kg/hectare.
+
+**Step 2: Conversion facts.** 1 lb ≈ 0.4536 kg, and 1 acre ≈ 0.4047 ha.
+
+**Step 3: Chain them.** Pounds go on the bottom so they cancel. Acres go on the top so they cancel.
+
+$$
+3.5\ \frac{\text{lb}}{\text{acre}} \times \frac{0.4536\ \text{kg}}{1\ \text{lb}} \times \frac{1\ \text{acre}}{0.4047\ \text{ha}} \approx 3.92\ \frac{\text{kg}}{\text{ha}}
+$$
+
+**Step 4: Does it make sense?** A kilogram is about 2.2 pounds, so the number should drop by a bit more than half. A hectare is about 2.5 acres, so it should go back up by about 2.5. Those nearly cancel out, so ending up close to 3.5 is what we'd expect.
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Unit Conversion Practice
 
 ::: promptbox
 **1.** A stormwater outfall discharges at 450 gallons per minute. Convert this to liters per second. (1 gallon ≈ 3.785 L)
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two things to change: gallons and minutes.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 28.4 L/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(450\ \tfrac{\text{gal}}{\text{min}} \times \dfrac{3.785\ \text{L}}{1\ \text{gal}} \times \dfrac{1\ \text{min}}{60\ \text{s}} \approx 28.4\ \text{L/s}\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A soil sample contains 12 mg of lead per kg of soil. Express this as parts per million (ppm), given that for solid samples, mg/kg is exactly equivalent to ppm by mass.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many milligrams are in a kilogram?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+12 ppm
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+There are 1,000,000 mg in a kilogram. So 12 mg in 1 kg is 12 parts in a million, or 12 ppm.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A vehicle fleet's emissions are reported as 0.8 lb of NOx per mile. Convert this to grams per kilometer (1 lb ≈ 453.6 g, 1 mile ≈ 1.609 km).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Miles are on the bottom. Your conversion factor needs miles on the top so they cancel.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 225.5 g/km
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(0.8\ \tfrac{\text{lb}}{\text{mi}} \times \dfrac{453.6\ \text{g}}{1\ \text{lb}} \times \dfrac{1\ \text{mi}}{1.609\ \text{km}} \approx 225.5\ \text{g/km}\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A reservoir loses water to evaporation at 2.2 acre-feet per day. Given that 1 acre-foot ≈ 1,233,000 L, express this loss rate in liters per hour.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Deal with the acre-feet first, then the days.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 113,025 L/hr
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(2.2\ \tfrac{\text{acre-ft}}{\text{day}} \times \dfrac{1{,}233{,}000\ \text{L}}{1\ \text{acre-ft}} \times \dfrac{1\ \text{day}}{24\ \text{hr}} \approx 113{,}025\ \text{L/hr}\)
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** A composting facility processes 3 metric tons of food waste per day. Express this rate in kg per hour.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many kg in a metric ton? How many hours in a day?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+125 kg/hr
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(3\ \text{tons/day} \times \dfrac{1000\ \text{kg}}{1\ \text{ton}} \times \dfrac{1\ \text{day}}{24\ \text{hr}} = 125\ \text{kg/hr}\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** A well's water table drops 8 inches over 6 months. Convert this to centimeters per year (1 inch = 2.54 cm).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many lots of 6 months are there in a year?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+40.64 cm/yr
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(8\ \text{in} \times \dfrac{2.54\ \text{cm}}{1\ \text{in}} = 20.32\ \text{cm over 6 months}\); annualized: \(20.32 \times 2 = 40.64\ \text{cm/yr}\)
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -57,20 +221,219 @@ A field crew sets up a local grid centered on a reference stake. Station P sits 
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw it first. Be careful when you subtract a negative.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+P is in Quadrant IV, Q is in Quadrant II, and they're about 109.7 m apart.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**P** is at \((45, -20)\): 45 m east and 20 m south. Right and down is Quadrant IV.
+
+**Q** is at \((-30, 60)\): 30 m west and 60 m north. Left and up is Quadrant II.
+
+**The distance:**
+
+$$
+d = \sqrt{(-30-45)^2 + (60-(-20))^2} = \sqrt{(-75)^2 + 80^2} = \sqrt{5625 + 6400} = \sqrt{12025} \approx 109.7 \text{ m}
+$$
+
+```{r wb1-pq, fig.cap="Stations P and Q. The distance is the long side of the triangle.", fig.alt="Grid with P at 45, negative 20 and Q at negative 30, 60, joined by a solid line. Dashed lines show 75 meters across and 80 meters up.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(-60, 70), ylim = c(-35, 75), xlab = "Meters east", ylab = "Meters north", asp = 1)
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+segments(45, -20, -30, 60, lwd = 3, col = "#1a4b8c", lty = 1)
+segments(45, -20, -30, -20, lwd = 3, col = "#9a2820", lty = 2)
+segments(-30, -20, -30, 60, lwd = 3, col = "#9a2820", lty = 2)
+points(45, -20, pch = 19, cex = 1.3, col = "#9a2820"); lb(45, -20, "P", 4)
+points(-30, 60, pch = 19, cex = 1.3, col = "#9a2820"); lb(-30, 60, "Q", 3)
+text(7, -28, "75 m"); text(-42, 20, "80 m")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Coordinates & Distance
 
 ::: promptbox
 **1.** Plot the points \((20, 15)\), \((-10, 5)\), and \((0, -25)\) on a coordinate grid. Which quadrant (or axis) does each fall on?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at the signs. A zero means you're on an axis.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Quadrant I, Quadrant II, and on the y-axis
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- \((20,15)\): right and up, so Quadrant I
+- \((-10,5)\): left and up, so Quadrant II
+- \((0,-25)\): no left or right, and 25 down. It's on the y-axis.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** Two soil probes are located at \((15, 40)\) and \((85, -20)\), in meters. Find the straight-line distance between them.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How far across? How far down?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 92.2 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(d = \sqrt{(85-15)^2+(-20-40)^2} = \sqrt{70^2+(-60)^2} = \sqrt{4900+3600}=\sqrt{8500}\approx 92.2\) m
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A third probe is placed exactly halfway between the two probes in Question 2 (using the midpoint of each coordinate). What are its coordinates? *(Hint: average the x-values, then average the y-values.)*
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Average the x's. Average the y's.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\((50, 10)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Midpoint: \(\left(\dfrac{15+85}{2}, \dfrac{40+(-20)}{2}\right) = (50, 10)\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A weather station sits at \((-45, 30)\) and a rain gauge sits at \((15, -10)\), in meters. Find the distance between them.
 
-**5.** Plot four points: \((10,10)\), \((10,-10)\), \((-10,-10)\), \((-10,10)\). What shape do they form, and what is its perimeter? *(Use the distance formula for each side, even though you could find the side length by inspection — practice the formula.)*
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(15 - (-45)\) is not 30.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 72.1 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(d = \sqrt{(15-(-45))^2+(-10-30)^2} = \sqrt{60^2+(-40)^2} = \sqrt{3600+1600}=\sqrt{5200}\approx72.1\) m
+
+</details>
+
+</details>
+
+</details>
+
+
+**5.** Plot four points: \((10,10)\), \((10,-10)\), \((-10,-10)\), \((-10,10)\). What shape do they form, and what is its perimeter? *(Use the distance formula for each side, even though you could find the side length by inspection, practice the formula.)*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Each side is either straight across or straight up and down.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A square, with perimeter 80
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Here's the formula on the first two sides:
+
+$$\sqrt{(10-10)^2 + (-10-10)^2} = \sqrt{0 + 400} = 20$$
+$$\sqrt{(-10-10)^2 + (-10-(-10))^2} = \sqrt{400 + 0} = 20$$
+
+The other two come out the same. All four sides are 20 and the corners are square, so it's a square. The perimeter is \(4 \times 20 = 80\).
+
+```{r wb1-square, fig.cap="Four points, one square", fig.alt="Square with corners at 10 and negative 10 in both directions.", echo=FALSE, fig.height=4.5}
+plot(NA, xlim = c(-15, 15), ylim = c(-15, 15), xlab = "x", ylab = "y", asp = 1)
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+segments(10, 10, 10, -10, lwd = 3, col = "#1a4b8c", lty = 1)
+segments(10, -10, -10, -10, lwd = 3, col = "#1a4b8c", lty = 1)
+segments(-10, -10, -10, 10, lwd = 3, col = "#1a4b8c", lty = 1)
+segments(-10, 10, 10, 10, lwd = 3, col = "#1a4b8c", lty = 1)
+points(10, 10, pch = 19, cex = 1.3, col = "#9a2820")
+points(10, -10, pch = 19, cex = 1.3, col = "#9a2820")
+points(-10, -10, pch = 19, cex = 1.3, col = "#9a2820")
+points(-10, 10, pch = 19, cex = 1.3, col = "#9a2820")
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **6.** A drone launch point is at \((0,0)\). It needs to reach a wildlife camera at \((150, 200)\) meters away. How far must it fly in a straight line?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+This is a 3-4-5 triangle in disguise.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+250 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(d = \sqrt{150^2+200^2} = \sqrt{22500+40000}=\sqrt{62500}=250\) m
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -83,9 +446,65 @@ A field crew sets up a local grid centered on a reference stake. Station P sits 
 ### Harder Versions
 
 ::: promptbox
-**1.** A shipment of soil amendment is labeled 2.5% nitrogen by mass. If a farmer applies 800 lb of this amendment per acre, how many kg of actual nitrogen is applied per hectare? (This problem chains a percentage, a mass conversion, and an area conversion in one problem — organize your steps carefully.)
+**1.** A shipment of soil amendment is labeled 2.5% nitrogen by mass. If a farmer applies 800 lb of this amendment per acre, how many kg of actual nitrogen is applied per hectare? (This problem chains a percentage, a mass conversion, and an area conversion in one problem, organize your steps carefully.)
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find the nitrogen first. Then pounds to kilograms. Then acres to hectares.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 22.4 kg of nitrogen per hectare
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Step 1: How much of it is nitrogen?** \(800 \text{ lb} \times 0.025 = 20\) lb of nitrogen per acre.
+
+**Step 2: Pounds to kilograms.** \(20 \times 0.4536 = 9.072\) kg per acre.
+
+**Step 3: Acres to hectares.** Acres are on the bottom, so they need to be on the top of the conversion factor.
+
+$$9.072\ \frac{\text{kg}}{\text{acre}} \times \frac{1 \text{ acre}}{0.4047 \text{ ha}} \approx 22.4\ \frac{\text{kg}}{\text{ha}}$$
+
+A hectare is bigger than an acre, so you'd expect a bigger number. Good.
+
+</details>
+
+</details>
+
+</details>
+
 
 **2.** Three monitoring stations sit at \((0,0)\), \((60, 0)\), and \((30, 52)\). Find the perimeter of the triangle they form by computing all three pairwise distances and summing them.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Three sides, three distances. One of them you can just read off.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 180
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- \((0,0)\) to \((60,0)\): \(60\)
+- \((60,0)\) to \((30,52)\): \(\sqrt{(-30)^2+52^2}=\sqrt{900+2704}=\sqrt{3604}\approx 60.03\)
+- \((30,52)\) to \((0,0)\): \(\sqrt{30^2+52^2}=\sqrt{3604}\approx 60.03\)
+
+Add them up and you get about \(180.07\), or 180. The three stations make a triangle that's almost exactly equilateral.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -96,45 +515,68 @@ A field crew sets up a local grid centered on a reference stake. Station P sits 
 ::: promptbox
 **1.** A predator's home range is roughly circular with a 3 km radius, centered on a den site at \((0,0)\) on a local grid. A second den, belonging to a competing individual, sits at \((4.5, 2)\) km. Is the second den inside the first predator's home range? Justify your answer using the distance formula (recall the circle/buffer-zone reasoning from the content chapter).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How far is the second den from the first one? Is that more or less than 3 km?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+No. It's about 4.92 km away.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Distance from origin: \(\sqrt{4.5^2+2^2} = \sqrt{20.25+4}=\sqrt{24.25}\approx4.92\) km. Since \(4.92 > 3\), the second den is **outside** the first predator's 3 km home range.
+
+```{r wb1-den, fig.cap="The first predator's home range and the second den", fig.alt="Circle of radius 3 kilometers centered on the first den. The second den is outside the circle at 4.5, 2.", echo=FALSE, fig.height=4.5}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+plot(NA, xlim = c(-4, 6), ylim = c(-3.5, 3.5), xlab = "Kilometers east", ylab = "Kilometers north", asp = 1)
+grid(col = "gray85", lty = 1); abline(h = 0, v = 0, col = "gray40")
+tt <- seq(0, 2 * pi, length.out = 300); lines(0 + 3 * cos(tt), 0 + 3 * sin(tt), lwd = 3, col = "#1a4b8c")
+points(0, 0, pch = 19, cex = 1.3, col = "#1a4b8c"); lb(0, 0, "Den 1", 1)
+points(4.5, 2, pch = 19, cex = 1.3, col = "#9a2820"); lb(4.5, 2, "Den 2", 3)
+segments(0, 0, 4.5, 2, lwd = 3, col = "#9a2820", lty = 2)
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A biologist studying bioaccumulation notes that a contaminant present at 0.002 mg/L in lake water is found at a concentration in fish tissue that is 100,000 times higher on a per-kg basis. Express the fish tissue concentration in mg/kg, and then in ppm (recall that mg/kg is equivalent to ppm by mass for solid tissue samples).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+"100,000 times higher" is just a multiplication.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+200 mg/kg, which is 200 ppm
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(0.002\ \text{mg/L} \times 100{,}000 = 200\ \text{mg/kg} = 200\ \text{ppm}\) in fish tissue.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
 :::
 
----
-
-## Answer Key {-}
-
-<details>
-<summary><strong>Click to reveal Your Turn and Challenge answers</strong></summary>
-
-**Unit Conversion — Your Turn**
-
-1. \(450\ \tfrac{\text{gal}}{\text{min}} \times \dfrac{3.785\ \text{L}}{1\ \text{gal}} \times \dfrac{1\ \text{min}}{60\ \text{s}} \approx 28.4\ \text{L/s}\)
-2. \(12\) ppm (mg/kg converts directly to ppm by mass for a solid sample)
-3. \(0.8\ \tfrac{\text{lb}}{\text{mi}} \times \dfrac{453.6\ \text{g}}{1\ \text{lb}} \times \dfrac{1\ \text{mi}}{1.609\ \text{km}} \approx 225.5\ \text{g/km}\)
-4. \(2.2\ \tfrac{\text{acre-ft}}{\text{day}} \times \dfrac{1{,}233{,}000\ \text{L}}{1\ \text{acre-ft}} \times \dfrac{1\ \text{day}}{24\ \text{hr}} \approx 113{,}025\ \text{L/hr}\)
-5. \(3\ \text{tons/day} \times \dfrac{1000\ \text{kg}}{1\ \text{ton}} \times \dfrac{1\ \text{day}}{24\ \text{hr}} = 125\ \text{kg/hr}\)
-6. \(8\ \text{in} \times \dfrac{2.54\ \text{cm}}{1\ \text{in}} = 20.32\ \text{cm over 6 months}\); annualized: \(20.32 \times 2 = 40.64\ \text{cm/yr}\)
-
-**Coordinates & Distance — Your Turn**
-
-1. \((20,15)\): Quadrant I. \((-10,5)\): Quadrant II. \((0,-25)\): on the y-axis.
-2. \(d = \sqrt{(85-15)^2+(-20-40)^2} = \sqrt{70^2+(-60)^2} = \sqrt{4900+3600}=\sqrt{8500}\approx 92.2\) m
-3. Midpoint: \(\left(\dfrac{15+85}{2}, \dfrac{40+(-20)}{2}\right) = (50, 10)\)
-4. \(d = \sqrt{(15-(-45))^2+(-10-30)^2} = \sqrt{60^2+(-40)^2} = \sqrt{3600+1600}=\sqrt{5200}\approx72.1\) m
-5. A square with side length 20; perimeter \(=4\times20=80\) (each side confirmed via the distance formula, e.g. \(\sqrt{(10-10)^2+(10-(-10))^2}=20\))
-6. \(d = \sqrt{150^2+200^2} = \sqrt{22500+40000}=\sqrt{62500}=250\) m
-
-**Challenge — Harder Versions**
-
-1. \(800\ \text{lb} \times 0.025 = 20\ \text{lb N}\). Convert to kg: \(20 \times 0.4536 \approx 9.07\) kg N per acre. Convert per-acre to per-hectare: \(9.07\ \tfrac{\text{kg}}{\text{acre}} \times \dfrac{1\ \text{acre}}{0.4047\ \text{ha}} \approx 22.4\ \text{kg N/ha}\).
-2. Distances: \((0,0)\)–\((60,0)\): \(60\). \((60,0)\)–\((30,52)\): \(\sqrt{30^2+52^2}=\sqrt{900+2704}=\sqrt{3604}\approx60.0\). \((30,52)\)–\((0,0)\): \(\sqrt{30^2+52^2}\approx60.0\). Perimeter \(\approx 60+60.0+60.0 = 180.0\).
-
-**Challenge — Environmental & Biological Applications**
-
-1. Distance from origin: \(\sqrt{4.5^2+2^2} = \sqrt{20.25+4}=\sqrt{24.25}\approx4.92\) km. Since \(4.92 > 3\), the second den is **outside** the first predator's 3 km home range.
-2. \(0.002\ \text{mg/L} \times 100{,}000 = 200\ \text{mg/kg} = 200\ \text{ppm}\) in fish tissue.
-
-</details>

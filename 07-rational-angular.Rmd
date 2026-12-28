@@ -13,7 +13,7 @@ By the end of this chapter, you will be able to:
 
 ## Rational Functions
 
-A **rational function** is a ratio of two polynomials, \(f(x) = \dfrac{p(x)}{q(x)}\). Two features of this form of function matter the most for interpretation:
+A **rational function** is a ratio of two polynomials, \(f(x) = \dfrac{p(x)}{q(x)}\). Two things to look for:
 
 - **Domain restrictions:** \(f(x)\) is undefined wherever the denominator \(q(x) = 0\), since division by zero is undefined.
 - **Asymptotes:** a **vertical asymptote** occurs at an \(x\)-value where the denominator hits zero (as long as the numerator doesn't); a **horizontal asymptote** describes the value \(f(x)\) approaches as \(x\) grows very large in either direction.
@@ -58,7 +58,7 @@ $$
 
 where \(t\) is time in hours and \(C(t)\) is concentration in mg/L.
 
-**Step 1 — Find the domain restriction.** The denominator is zero when \(t = -2\). Since \(t\) represents time starting at 0, this restriction doesn't come up in the physically meaningful part of the domain (\(t \ge 0\)) — but it's worth noting as a place the formula itself breaks down.
+**Step 1: Find the domain restriction.** The denominator is zero when \(t = -2\). Since \(t\) represents time starting at 0, this restriction doesn't come up in the physically meaningful part of the domain (\(t \ge 0\)). It's still a place where the formula breaks down.
 
 ```{r rational-dilution-full-formula, fig.cap="The formula C(t) = (20t + 5)/(t + 2) drawn beyond its physical domain. It breaks down at t = -2, where the denominator is zero, but that lies outside the shaded region t ≥ 0, which is the only part that describes the reservoir. Inside it, the curve starts at C(0) = 2.5 mg/L and rises toward 20 mg/L.", fig.alt="Graph of concentration in milligrams per liter against time in hours, from negative 10 to 30. A shaded band covers t from 0 to 30 and is labeled physical domain, t greater than or equal to 0. A dashed vertical line at t equals negative 2 is labeled the formula breaks down, t equals negative 2. A dashed horizontal line at 20 milligrams per liter marks the horizontal asymptote. Left of t equals negative 2, a faint dotted branch comes in above 20 and shoots upward near the asymptote. Right of t equals negative 2, the curve rises from far below; it is faint and dotted until t equals 0 and then solid, starting at 2.5 milligrams per liter at t equals 0, where a point is marked, and climbing toward 20.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -96,13 +96,13 @@ ggplot() +
   theme_minimal(base_size = 13)
 ```
 
-**Step 2 — Find the horizontal asymptote.** As \(t\) grows very large, both the numerator and denominator are dominated by their \(t\)-terms, so:
+**Step 2: Find the horizontal asymptote.** As \(t\) grows very large, both the numerator and denominator are dominated by their \(t\)-terms, so:
 
 $$
 C(t) \to \frac{20t}{t} = 20 \quad \text{as } t \to \infty
 $$
 
-**Step 3 — Interpret.** No matter how long this process runs, the concentration approaches — but never quite reaches — an **equilibrium** value of 20 mg/L. This is a common shape for dilution problems: a rational function's horizontal asymptote represents the long-run steady state.
+**Step 3: Interpret.** No matter how long this process runs, the concentration gets closer and closer to an **equilibrium** value of 20 mg/L and never quite gets there. You'll see this shape a lot in dilution problems. The horizontal asymptote is the long-run steady state.
 
 ```{r dilution-asymptote-plot, echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Pollutant concentration over time approaching a horizontal asymptote at 20 mg/L.", fig.alt="Curve showing concentration rising quickly at first and then leveling off, approaching but never reaching a horizontal dashed line at 20 milligrams per liter, over 50 hours."}
 library(ggplot2)
@@ -125,19 +125,51 @@ ggplot(df, aes(x = t, y = C)) +
 
 **1. For \(f(x) = \dfrac{3x+1}{x-4}\), what is the domain restriction (vertical asymptote location)?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-The denominator is zero at \(x=4\), so \(f\) is undefined there — a vertical asymptote at \(x=4\).
+What makes the bottom zero?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x = 4\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The bottom is zero when \(x - 4 = 0\), so \(x = 4\). The top is \(3(4) + 1 = 13\) there, which isn't zero. So there's a vertical asymptote at \(x = 4\).
+
+</details>
+
+</details>
 
 </details>
 
 **2. For \(f(x) = \dfrac{5x+2}{x+1}\), what is the horizontal asymptote, and what does it represent if \(f\) models a long-run concentration?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-As \(x\to\infty\), \(f(x) \to \dfrac{5x}{x} = 5\). If this models concentration over time, \(5\) is the equilibrium value the concentration approaches in the long run.
+When \(x\) is a million, do the \(+2\) and the \(+1\) matter?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = 5\). It's the concentration you end up with in the long run.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+When \(x\) is huge, the \(+2\) and the \(+1\) hardly matter:
+
+$$f(x) \to \frac{5x}{x} = 5$$
+
+The horizontal asymptote is \(y = 5\). If this is a concentration over time, it settles down toward 5.
+
+</details>
+
+</details>
 
 </details>
 
@@ -145,7 +177,7 @@ As \(x\to\infty\), \(f(x) \to \dfrac{5x}{x} = 5\). If this models concentration 
 
 ## Angular Measure
 
-Angles can be measured in **degrees** (a full circle is \(360°\)) or in **radians** (a full circle is \(2\pi\) radians). Radians are defined so that an angle's measure equals the arc length it sweeps out on a **unit circle** (radius 1) — which is why radians, not degrees, are the natural unit for the trigonometric work in Chapters 8–10.
+Angles can be measured in **degrees** (a full circle is \(360°\)) or in **radians** (a full circle is \(2\pi\) radians). Radians are defined so that an angle's measure equals the arc length it sweeps out on a **unit circle** (radius 1). We'll use radians for most of the trigonometry in Chapters 8 to 10.
 
 ```{r rational-one-radian, fig.cap="What one radian means. On a unit circle (radius 1), an angle of 1 radian sweeps out an arc of length exactly 1, the same as the radius. A full turn sweeps out the whole circumference, 2π ≈ 6.28, so a full circle is 2π radians.", fig.alt="A unit circle centered at the origin, drawn on equal-scaled axes. Two radii start at the center: one along the positive x-axis and one rotated counterclockwise by 1 radian, about 57 degrees. Both radii are labeled r equals 1. The arc of the circle between them is drawn thick and labeled arc length equals 1. A small arc near the center between the two radii is labeled theta equals 1 radian. A note reads full circle: arc length 2 pi, angle 2 pi radians.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -181,7 +213,7 @@ ggplot() +
   theme_void()
 ```
 
-Warning: Be sure you calculators are set to 'RAD' when evaluating trigonometric probelms.
+**Warning:** make sure your calculator is set to 'RAD' when an angle is in radians. If it's in degrees, set it to 'DEG'. This catches somebody on every test.
 
 ### Converting Between Degrees and Radians
 
@@ -193,13 +225,13 @@ $$
 
 A weather station reports wind direction as \(225°\) (a compass bearing). Convert this to radians.
 
-**Step 1 — Apply the conversion.**
+**Step 1: Apply the conversion.**
 
 $$
 225 \times \frac{\pi}{180} = \frac{225\pi}{180} = \frac{5\pi}{4} \text{ radians}
 $$
 
-**Step 2 — Sanity check.** \(\frac{5\pi}{4} \approx 3.93\) radians, and since a full circle is \(2\pi \approx 6.28\) radians, this is a bit past the halfway point around the circle — consistent with \(225°\) being past \(180°\) (halfway) on a \(360°\) compass.
+**Step 2: Sanity check.** \(\frac{5\pi}{4} \approx 3.93\) radians, and since a full circle is \(2\pi \approx 6.28\) radians, this is a bit past the halfway point around the circle. That fits, because \(225°\) is past \(180°\) (halfway) on a \(360°\) compass.
 
 ```{r rational-wind-bearing, fig.cap="A 225° wind on a compass. Compass bearings start at north and turn clockwise, so 225° points southwest. Weather stations report the direction the wind comes from, so this wind blows from the southwest toward the northeast. Math angles start at east and turn counterclockwise: the same southwest direction is also 225° in that system, but only because southwest sits symmetrically between the two starting lines. Most bearings do not match.", fig.alt="A compass circle with north at the top, east at the right, south at the bottom and west at the left. A thick arc starts at north and turns clockwise through east and south to the southwest, labeled bearing 225 degrees, measured clockwise from north. A marked point at the southwest edge of the circle is labeled wind comes from here. A large arrow runs from that southwest point through the center toward the northeast, labeled wind blows toward northeast.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -248,19 +280,19 @@ $$
 
 Recall the 150 m contamination buffer zone from Chapter 2, centered on the Downstream Well. Regulators want to know the length of shoreline within a \(60°\) wedge of that buffer that needs sampling.
 
-**Step 1 — Convert \(60°\) to radians.**
+**Step 1: Convert \(60°\) to radians.**
 
 $$
 60 \times \frac{\pi}{180} = \frac{\pi}{3} \approx 1.047 \text{ radians}
 $$
 
-**Step 2 — Apply the arc length formula with \(r = 150\) m.**
+**Step 2: Apply the arc length formula with \(r = 150\) m.**
 
 $$
 s = 150 \times \frac{\pi}{3} = 50\pi \approx 157.1 \text{ m}
 $$
 
-**Step 3 — Interpret.** About 157 meters of the buffer's boundary falls within that 60° wedge and needs to be included in the sampling plan.
+**Step 3: Interpret.** About 157 meters of the buffer's boundary falls within that 60° wedge and needs to be included in the sampling plan.
 
 ```{r rational-buffer-arc-length, fig.cap="A 60° wedge of the 150 m buffer around the Downstream Well. The highlighted arc is the part of the boundary inside the wedge: s = rθ = 150 × π/3 ≈ 157.1 m. For comparison, each straight edge of the wedge is 150 m, so the curved edge is only slightly longer than a radius.", fig.alt="Map in meters east and north of the stream gauge, with equal scaling on both axes. A circle of radius 150 meters is centered on the Downstream Well at (180, negative 40). A shaded wedge extends from the center, bounded by two radii 60 degrees apart, one pointing east and one rotated 60 degrees counterclockwise. The arc of the circle between the two radii is drawn thick and labeled s approximately 157.1 meters. The radii are labeled r equals 150 meters, and the angle between them at the center is labeled 60 degrees, pi over 3 radians.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -304,19 +336,47 @@ ggplot() +
 
 **1. Convert \(90°\) to radians.**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-\(90 \times \dfrac{\pi}{180} = \dfrac{\pi}{2}\) radians.
+A quarter of the way around
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\dfrac{\pi}{2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(90 \times \dfrac{\pi}{180} = \dfrac{\pi}{2}\) radians. Check: a full circle is \(2\pi\), and a quarter of that is \(\dfrac{\pi}{2}\).
+
+</details>
+
+</details>
 
 </details>
 
 **2. A circle has radius 40 m. What arc length corresponds to an angle of \(\frac{\pi}{6}\) radians?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's already in radians, so you can go straight to \(s = r\theta\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 20.9 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \(s = r\theta = 40 \times \dfrac{\pi}{6} = \dfrac{40\pi}{6} = \dfrac{20\pi}{3} \approx 20.9\) m.
+
+</details>
+
+</details>
 
 </details>
 
@@ -337,19 +397,53 @@ Finding domain restrictions and horizontal asymptotes of rational functions mode
 
 **1.** A treatment process models contaminant concentration as \(C(t) = \dfrac{100}{t+5}\), \(t\) in hours. Find the domain restriction and describe what happens to concentration as \(t\) grows very large.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Domain restriction: \(t=-5\) (outside the physical domain \(t\ge0\)). As \(t\to\infty\), \(C(t)\to 0\) — concentration approaches zero (full dilution) in the long run, since the numerator is a constant while the denominator grows without bound.
+Find where the bottom is zero. Then ask what 100 divided by something enormous looks like.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(t = -5\), and the concentration goes to zero.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Domain restriction:** the bottom is zero at \(t = -5\). That's before the treatment started, so it never comes up.
+
+**Long run:** the top stays at 100 and the bottom keeps growing. \(C(0) = 20\), \(C(95) = 1\), \(C(995) = 0.1\). The concentration heads for zero, so the horizontal asymptote is \(y = 0\).
+
+```{r rat-treat, fig.cap="The concentration keeps dropping and gets closer and closer to zero.", fig.alt="Curve falling from 20 at time zero toward zero, reaching about 2 at 45 hours.", echo=FALSE, fig.height=4}
+curve(100/(x+5), 0, 60, lwd = 3, col = "#1a4b8c", ylim = c(0, 21), xlab = "Hours", ylab = "Concentration"); abline(h = 0, lty = 2, lwd = 2, col = "#9a2820")
+```
+
+</details>
+
+</details>
 
 </details>
 
 **2.** A wildlife tracking collar sweeps a directional antenna through \(150°\) to scan for a signal. If the antenna's effective range forms an arc of radius 2 km, how long is the arc swept?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Radians first!
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 5.24 km
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Convert: \(150 \times \dfrac{\pi}{180} = \dfrac{5\pi}{6}\) radians. Arc length: \(s = 2 \times \dfrac{5\pi}{6} = \dfrac{5\pi}{3} \approx 5.24\) km.
+
+</details>
+
+</details>
 
 </details>
 
@@ -366,13 +460,36 @@ Find the domain restriction(s) of each function.
 3. \(f(x) = \dfrac{5}{x+7}\)
 4. \(f(x) = \dfrac{x-2}{x^2-4}\)
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set the bottom equal to zero and solve. A squared bottom can give you two answers.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(x=3\)
-2. \(x^2-9=0 \Rightarrow x=3, x=-3\)
+2. \(x=3\) and \(x=-3\)
 3. \(x=-7\)
-4. \(x^2-4=0 \Rightarrow x=2, x=-2\)
+4. \(x=2\) and \(x=-2\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(x - 3 = 0\), so \(x=3\)
+2. \(x^2-9=(x-3)(x+3) = 0\), so \(x=3\) or \(x=-3\)
+3. \(x + 7 = 0\), so \(x=-7\)
+4. \(x^2-4=(x-2)(x+2) = 0\), so \(x=2\) or \(x=-2\)
+
+Look at number 4 again. At \(x = 2\) the top is zero as well, and the \((x-2)\) cancels:
+
+$$\frac{x-2}{(x-2)(x+2)} = \frac{1}{x+2}$$
+
+You still can't put in \(x = 2\), but the graph only has a hole there. The vertical asymptote is at \(x = -2\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -386,8 +503,13 @@ Convert each angle.
 4. \(\dfrac{3\pi}{2}\) radians to degrees
 5. \(30°\) to radians
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+To get to radians, multiply by \(\dfrac{\pi}{180}\). To get back to degrees, flip it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(\dfrac{\pi}{4}\)
 2. \(\pi\)
@@ -395,10 +517,23 @@ Convert each angle.
 4. \(270°\)
 5. \(\dfrac{\pi}{6}\)
 
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(45 \times \dfrac{\pi}{180} = \dfrac{\pi}{4}\)
+2. \(180 \times \dfrac{\pi}{180} = \pi\)
+3. \(\dfrac{\pi}{3} \times \dfrac{180}{\pi} = 60°\)
+4. \(\dfrac{3\pi}{2} \times \dfrac{180}{\pi} = 270°\)
+5. \(30 \times \dfrac{\pi}{180} = \dfrac{\pi}{6}\)
+
+</details>
+
+</details>
+
 </details>
 
 ---
 
 ## Test 3 Preview {-}
 
-This chapter concludes the material covered on Test 3 (Chapters 6–7). See the Test 3 Review chapter in the back matter for practice materials.
+This chapter concludes the material covered on Test 3 (Chapters 6–7).

@@ -13,7 +13,7 @@ By the end of this chapter, you will be able to:
 
 ## Circular Motion Basics
 
-Many environmental processes have a **cyclical** pattern — they repeat in a predictable way over time. We could link this to the second hand of an angular clock that moves across the clock face at a constant speed, eventually repeating its path each minute. Seasonal daylight hours, tidal height, and the rotation of a wind turbine blade all share this underlying structure: a quantity that sweeps through an angle at a steady rate and returns to where it started.
+Many environmental processes have a **cyclical** pattern. They repeat in a predictable way over time. Think of the second hand on a clock. It moves around the clock face at a constant speed and repeats its path every minute. Seasonal daylight hours, tidal height, and the rotation of a wind turbine blade all work the same way.
 
 ```{r circle-to-sine, echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Drag the slider or press Play. As the point sweeps around the circle at a steady rate, its height traces out the sine curve."}
 library(plotly)
@@ -100,28 +100,52 @@ and, from Chapter 7, the arc length traveled is \(s = r\theta = r\omega t\).
 
 **Two Kinds of Speed**
 
-A large wind turbine blade and a small one rotate at the same angular speed (say, one full rotation every 4 seconds). Which blade's *tip* is moving faster through the air — the long one or the short one? Why, even though their angular speed is identical?
+A large wind turbine blade and a small one rotate at the same angular speed (say, one full rotation every 4 seconds). Which blade's *tip* is moving faster through the air, the long one or the short one? Why, even though their angular speed is identical?
 
 <div class="writein"></div>
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+They both get around in 4 seconds. Which tip has further to go?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The long one
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Both tips go around once in 4 seconds. The long blade's tip has a bigger circle to get around in the same time, so it has to move faster.
+
+If the blade is twice as long, the circle is twice as big, and the tip moves twice as fast.
+
+</details>
+
+</details>
+
+</details>
+
 
 ### Worked Example: A Turbine Blade Tip Speed
 
 A wind turbine blade is 40 m long and completes one full rotation every 4 seconds.
 
-**Step 1 — Find the angular speed.** One full rotation is \(2\pi\) radians, completed in 4 seconds:
+**Step 1: Find the angular speed.** One full rotation is \(2\pi\) radians, completed in 4 seconds:
 
 $$
 \omega = \frac{2\pi \text{ radians}}{4 \text{ s}} = \frac{\pi}{2} \text{ radians/s}
 $$
 
-**Step 2 — Find the linear (tip) speed using \(s = r\theta\), applied as a rate.** Since \(s = r\omega t\), the tip's speed is \(r\omega\):
+**Step 2: Find the linear (tip) speed using \(s = r\theta\), applied as a rate.** Since \(s = r\omega t\), the tip's speed is \(r\omega\):
 
 $$
 v = r\omega = 40 \times \frac{\pi}{2} = 20\pi \approx 62.8 \text{ m/s}
 $$
 
-**Step 3 — Interpret.** The blade tip moves at roughly 63 m/s — over 225 km/h (140 mph) — even though the whole blade completes the same *angular* rotation as any point closer to the hub. Points farther from the center cover more linear distance in the same rotation, which is exactly the intuition from the prompt box above.
+**Step 3: Interpret.** The blade tip moves at roughly 63 m/s. That's over 225 km/h, or 140 mph. Points farther from the center cover more distance in the same rotation.
 
 ```{r trig-same-angle-different-arcs, fig.cap="Same angular speed, different linear speeds. In one second, every point on the blade turns through the same angle, \u03c0/2 radians. A point 20 m from the hub travels an arc of 20 \u00d7 \u03c0/2 \u2248 31.4 m; the tip, 40 m out, travels 40 \u00d7 \u03c0/2 \u2248 62.8 m. Twice the radius, twice the distance, in the same time.", fig.alt="Diagram of a turbine hub at the center with a blade drawn at two moments one second apart: first pointing to the right, then rotated a quarter turn counterclockwise to point straight up. Two arcs show the paths traveled during that second. A short inner arc at radius 20 meters is labeled about 31.4 meters. A long outer arc at radius 40 meters, traced by the blade tip, is labeled about 62.8 meters. A small arc at the hub between the two blade positions is labeled pi over 2 radians in 1 second.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -206,21 +230,21 @@ ggplot() +
 
 An ecologist stands 30 m from the base of a tree and measures the angle of elevation to its top as \(35°\).
 
-**Step 1 — Identify the triangle.** The horizontal distance (30 m) is the side *adjacent* to the angle; the tree height is the side *opposite* the angle.
+**Step 1: Identify the triangle.** The horizontal distance (30 m) is the side *adjacent* to the angle; the tree height is the side *opposite* the angle.
 
-**Step 2 — Choose the ratio that relates opposite and adjacent.**
+**Step 2: Choose the ratio that relates opposite and adjacent.**
 
 $$
 \tan(35°) = \frac{\text{height}}{30}
 $$
 
-**Step 3 — Solve for height.**
+**Step 3: Solve for height.**
 
 $$
 \text{height} = 30\tan(35°) \approx 30(0.7002) \approx 21.0 \text{ m}
 $$
 
-**Step 4 — Interpret.** The tree is approximately 21 meters tall — measured without ever needing to climb it or use a direct measuring tool, just an angle and a horizontal distance.
+**Step 4: Interpret.** The tree is approximately 21 meters tall, and nobody had to climb it. (We measured the angle from ground level. If you measure it from your eye, add your eye height.)
 
 ```{r trig-canopy-height, fig.cap="The canopy-height measurement as a right triangle. The 30 m of level ground is adjacent to the 35° angle of elevation and the tree's height is opposite it, so height = 30 tan(35°) ≈ 21.0 m. As drawn, the angle is measured from ground level at the observer's position.", fig.alt="Side-view diagram of a right triangle on level ground. On the left, a small marker shows the observer's position. On the right stands a vertical tree trunk with a rounded canopy on top. The ground between them is labeled 30 meters, adjacent. The tree's height, from the ground to the top of the canopy, is labeled height approximately 21.0 meters, opposite. A dashed line of sight runs from the observer up to the treetop, labeled hypotenuse, line of sight. At the observer, an arc between the ground and the line of sight is labeled 35 degrees. A small square marks the right angle at the base of the tree.", fig.height=4, cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -266,19 +290,53 @@ ggplot() +
 
 **1. In the canopy example, why was tangent the right ratio to use, rather than sine or cosine?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which two sides of the triangle did we care about?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Because we knew the adjacent side and wanted the opposite one
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Tangent relates the **opposite** and **adjacent** sides, and those are exactly the two sides we knew or wanted (adjacent = 30 m horizontal distance, opposite = the unknown height). Sine and cosine both involve the hypotenuse, which we didn't know here.
 
 </details>
 
+</details>
+
+</details>
+
 **2. A ramp rises 2 m over a horizontal run of 15 m. What angle does the ramp make with the ground?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw the triangle. You know the opposite and the adjacent.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 7.6°
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \(\tan(\theta) = \dfrac{2}{15} \Rightarrow \theta = \tan^{-1}\left(\dfrac{2}{15}\right) \approx 7.6°\).
+
+```{r trig-ramp, fig.cap="The ramp. It's not very steep.", fig.alt="Long thin right triangle with a base of 15 meters and a height of 2 meters.", echo=FALSE, fig.height=3.8}
+plot(NA, xlim = c(-1.8, 20.2), ylim = c(-0.36, 2.24), asp = 1, axes = FALSE, xlab = "", ylab = "")
+polygon(c(0, 15, 15), c(0, 0, 2), lwd = 3, border = "#1a4b8c", col = "#1a4b8c18")
+text(7.5, 0, "15 m", pos = 1); text(15, 1.00, "2 m", pos = 4); text(3.00, 0.15, "", col = "#9a2820")
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -354,7 +412,7 @@ ggplot() +
 
 ## Core Trig Identities (Introduction)
 
-The single most important trig identity comes directly from the unit circle being, well, a circle of radius 1 — so every point \((\cos\theta, \sin\theta)\) on it satisfies the circle equation from Chapter 2 with \(r=1\):
+The most useful trig identity comes from the unit circle being, well, a circle of radius 1. Every point \((\cos\theta, \sin\theta)\) on it satisfies the circle equation from Chapter 2 with \(r=1\):
 
 $$
 \sin^2(\theta) + \cos^2(\theta) = 1
@@ -394,19 +452,47 @@ ggplot(df, aes(th, v, fill = part)) +
 
 **1. Using the unit circle, what is \(\cos(\pi/3)\)?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-\(\cos(\pi/3) = \dfrac12\).
+It's in the table.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\dfrac12\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\pi/3\) is 60°. Look across the cosine row of the table and you get \(\dfrac12\). Cosine is the \(x\)-coordinate, so at 60° you're half a unit to the right of the center.
+
+</details>
+
+</details>
 
 </details>
 
 **2. If \(\sin(\theta) = 0.6\), use the Pythagorean identity to find \(\cos(\theta)\), assuming \(\theta\) is in the first quadrant (so cosine is positive).**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put 0.6 into \(\sin^2\theta + \cos^2\theta = 1\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0.8
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \(\cos^2(\theta) = 1 - 0.6^2 = 1-0.36=0.64 \Rightarrow \cos(\theta) = \sqrt{0.64} = 0.8\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -428,19 +514,51 @@ Connecting angular speed to linear (tip) speed, solving right-triangle problems 
 
 **1.** A buoy bobs in a circular tidal eddy of radius 5 m, completing one loop every 20 seconds. Find its angular speed and its linear speed.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One loop is \(2\pi\) radians. How long does it take?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\omega = \dfrac{\pi}{10}\) rad/s and \(v \approx 1.57\) m/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \(\omega = \dfrac{2\pi}{20} = \dfrac{\pi}{10}\) rad/s. Linear speed: \(v = r\omega = 5\times\dfrac{\pi}{10} = \dfrac{\pi}{2} \approx 1.57\) m/s.
 
 </details>
 
+</details>
+
+</details>
+
 **2.** A drone hovers and measures the angle of depression to a wildlife carcass on the ground as \(50°\), from a horizontal distance of 12 m. How high is the drone?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw it. The angle of depression from the drone is the same as the angle looking up from the ground.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 14.3 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \(\tan(50°) = \dfrac{\text{height}}{12} \Rightarrow \text{height} = 12\tan(50°) \approx 12(1.19) \approx 14.3\) m.
+
+```{r trig-drone, fig.cap="The drone and the carcass", fig.alt="Right triangle with a horizontal side of 12 meters and a vertical side labeled height. The drone is at the top.", echo=FALSE, fig.height=4.5}
+plot(NA, xlim = c(-3, 17), ylim = c(-2, 17), asp = 1, axes = FALSE, xlab = "", ylab = ""); abline(h = 0, col = "gray50"); lines(c(0, 0, 12, 0), c(0, 14.3, 0, 0), lwd = 3, col = "#1a4b8c"); segments(0, 14.3, 12, 14.3, lty = 2); text(0, 14.3, "Drone", pos = 3); text(12.5, 1.2, "Carcass", pos = 4); text(6, 0, "12 m", pos = 1); text(0, 7, "height", pos = 2); text(3, 13, "50°", col = "#9a2820"); text(9.7, 0.9, "50°", col = "#9a2820")
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -458,14 +576,32 @@ Evaluate each without a calculator, using the unit circle table above.
 4. \(\sin(\pi/2)\)
 5. \(\cos(0)\)
 
-<details>
-<summary><strong>Click to reveal answers</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Use the table. For tangent, divide sine by cosine.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
 1. \(\dfrac12\)
 2. \(\dfrac{\sqrt2}{2}\)
-3. \(\dfrac{\sin(\pi/3)}{\cos(\pi/3)} = \dfrac{\sqrt3/2}{1/2} = \sqrt3\)
+3. \(\sqrt3\)
 4. \(1\)
 5. \(1\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. 30° in the sine row: \(\dfrac12\)
+2. 45° in the cosine row: \(\dfrac{\sqrt2}{2}\)
+3. \(\dfrac{\sin(\pi/3)}{\cos(\pi/3)} = \dfrac{\sqrt3/2}{1/2} = \sqrt3\)
+4. 90° is the top of the circle, and the height there is \(1\).
+5. 0° is the far right of the circle, and the \(x\)-coordinate there is \(1\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -473,4 +609,4 @@ Evaluate each without a calculator, using the unit circle table above.
 
 ## Test 4 Preview {-}
 
-This chapter is the first of three chapters covered on Test 4. See the Test 4 Review chapter in the back matter once Chapters 9 and 10 are complete.
+This chapter is the first of three chapters covered on Test 4.

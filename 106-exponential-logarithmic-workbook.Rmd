@@ -26,20 +26,204 @@ A pesticide residue has a half-life of 12 days. Starting amount: 60 units.
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put \(t/12\) in the exponent. It counts the half-lives.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(A(t) = 60\left(\frac12\right)^{t/12}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Every 12 days you multiply by a half. The exponent has to go up by 1 every 12 days, so it's \(t/12\).
+
+$$A(t) = 60\left(\frac12\right)^{t/12}$$
+
+**At 36 days:** that's three half-lives. \(A(36) = 60\left(\frac12\right)^3 = 7.5\) units.
+
+**At 30 days:** that's two and a half half-lives, and the formula doesn't mind. \(A(30) = 60\left(\frac12\right)^{2.5} \approx 10.6\) units.
+
+```{r wb6-pest, fig.cap="The pesticide halves every 12 days.", fig.alt="Decay curve from 60 units, halving every 12 days, with points at 12, 24 and 36 days.", echo=FALSE, fig.height=4}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+curve(60*0.5^(x/12), 0, 48, lwd = 3, col = "#1a4b8c", ylim = c(0, 65), xlab = "Days", ylab = "Residue (units)"); points(c(0, 12, 24, 36), c(60, 30, 15, 7.5), pch = 19, cex = 1.3, col = "#9a2820"); lb(c(0, 12, 24, 36), c(60, 30, 15, 7.5), c("60", "30", "15", "7.5"), 5)
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Growth & Decay Models
 
 ::: promptbox
 **1.** A bacterial colony starts at 500 cells and grows by 15% per hour. Write the model \(N(t)\) and find \(N(6)\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Growing by 15% means you've got 115% of what you had.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 1157 cells
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Start at 500 and multiply by 1.15 every hour:
+
+$$N(t)=500(1.15)^t$$
+
+$$N(6)=500(1.15)^6\approx500(2.313)\approx1157$$
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A contaminant has a half-life of 10 years. Starting from 200 units, how much remains after 30 years?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many half-lives fit into 30 years?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+25 units
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$A(t)=200\left(\tfrac12\right)^{t/10}$$
+
+30 years is three half-lives: \(A(30) = 200\left(\tfrac12\right)^3 = 200\left(\tfrac18\right) = 25\).
+
+You can do it in your head too: 200, 100, 50, 25.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A population declines by 4% per year from an initial 3000 individuals. Write the model and find the predicted population after 20 years.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If you lose 4%, how much is left?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 1326
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Losing 4% leaves you with 96%, so multiply by 0.96 every year:
+
+$$N(t)=3000(0.96)^t$$
+
+$$N(20)=3000(0.96)^{20}\approx3000(0.4420)\approx1326$$
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A radioactive tracer starts at 80 units with a half-life of 6 hours. How much remains after 18 hours?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many half-lives fit into 18 hours?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+10 units
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$A(t)=80\left(\tfrac12\right)^{t/6}$$
+
+18 hours is three half-lives: 80, 40, 20, 10.
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** Is \(f(t) = 25(1.02)^t\) growth or decay? What percentage change does it represent per period?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is 1.02 bigger than 1?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Growth, 2% per period
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(1.02 = 1 + 0.02\). Every period you have 102% of what you had, so it grows by 2%.
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** Is \(f(t) = 90(0.93)^t\) growth or decay? What percentage change does it represent per period?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you add to 0.93 to get to 1?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Decay, 7% per period
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(0.93 = 1 - 0.07\). Every period you have 93% of what you had, so you lose 7%.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -57,20 +241,180 @@ Sample A has \([\text{H}^+] = 1\times10^{-4}\) mol/L. Sample B has \([\text{H}^+
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+pH is minus the power of 10. Then count the steps between them.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A has pH 4 and B has pH 7, so A is 1000 times more acidic.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Sample A:** \(\text{pH} = -\log_{10}(10^{-4}) = 4\)
+
+**Sample B:** \(\text{pH} = -\log_{10}(10^{-7}) = 7\)
+
+They're 3 units apart, and each unit is a factor of 10. That's \(10^3 = 1000\) times.
+
+**Check it with the concentrations:** \(\dfrac{10^{-4}}{10^{-7}} = 10^3 = 1000\). Remember that the *lower* pH is the more acidic one.
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Logarithm Properties & pH
 
 ::: promptbox
 **1.** Find the pH of a sample with \([\text{H}^+] = 1\times10^{-5}\) mol/L.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What power of 10 is it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+pH 5
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\text{pH}=-\log_{10}(10^{-5})=5\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A sample has pH 3. Find \([\text{H}^+]\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Work backward. pH is minus the power.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(10^{-3}\) mol/L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+pH 3 means \(-\log_{10}[\text{H}^+] = 3\), so \(\log_{10}[\text{H}^+] = -3\). That makes \([\text{H}^+] = 10^{-3}\) mol/L.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** Simplify \(\log_5(25) + \log_5(5)\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+5 to the what gives you 25?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+3
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(5^2 = 25\) and \(5^1 = 5\), so \(2 + 1 = 3\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** Simplify \(\log_{10}(10000) - \log_{10}(100)\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Count the zeros.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+2
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(10^4 = 10{,}000\) and \(10^2 = 100\), so \(4 - 2 = 2\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** A lake has pH 7.2 and a nearby acidic mine drainage stream has pH 4.2. How many times more acidic is the stream than the lake?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many pH units apart are they?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1000 times
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+They're \(7.2 - 4.2 = 3\) pH units apart. Each unit is a factor of 10, so that's \(10 \times 10 \times 10 = 1000\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** Simplify \(\log_2(64)\), and check your answer by rewriting it as an exponential equation.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Keep doubling: 2, 4, 8, 16...
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+6
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\log_2(64)=6\), since \(2^6=64\)
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -85,7 +429,84 @@ Sample A has \([\text{H}^+] = 1\times10^{-4}\) mol/L. Sample B has \([\text{H}^+
 ::: promptbox
 **1.** A population growing as \(N(t) = 150(1.06)^t\) is predicted to triple. Set up and solve the equation for \(t\) (you'll need a logarithm to isolate \(t\)).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Triple of 150 is 450. Divide both sides by 150 first.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 18.9 years
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$450 = 150(1.06)^t \quad\Rightarrow\quad 3 = (1.06)^t$$
+
+Take logs to get \(t\) down out of the exponent:
+
+$$t = \log_{1.06}(3) = \frac{\log(3)}{\log(1.06)} \approx 18.9 \text{ years}$$
+
+We never used the 150. It takes the same time to triple wherever you start.
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** Two contaminants decay at different rates: Contaminant A starts at 100 units with a half-life of 4 years; Contaminant B starts at 40 units with a half-life of 12 years. Estimate (by testing a few values or setting up the equation) approximately when the two contaminants reach equal levels.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A starts higher but falls faster. Set them equal and get all the halves on one side.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+After about 7.9 years, when they're both at about 25 units
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Trying some values:**
+
+| Years | A | B |
+|---|---|---|
+| 0 | 100 | 40 |
+| 4 | 50 | 31.7 |
+| 8 | 25 | 25.2 |
+| 12 | 12.5 | 20 |
+
+At 8 years they're nearly the same, and B has just gone ahead. So it's a little before 8 years.
+
+**With logs:**
+
+$$100\left(\tfrac12\right)^{t/4} = 40\left(\tfrac12\right)^{t/12}$$
+
+Divide both sides by 40, and by \(\left(\tfrac12\right)^{t/4}\). The exponents subtract: \(\frac{t}{4} - \frac{t}{12} = \frac{t}{6}\).
+
+$$2.5 = 2^{t/6} \quad\Rightarrow\quad \frac{t}{6} = \log_2(2.5) \approx 1.322 \quad\Rightarrow\quad t \approx 7.9 \text{ years}$$
+
+```{r wb6-two, fig.cap="A starts higher and falls faster. They cross just before year 8.", fig.alt="Two decay curves. A falls from 100 and B from 40. They cross at about 7.9 years and 25 units.", echo=FALSE, fig.height=4}
+lb <- function(x, y, s, p) { # label with a white backing. p: 1 below, 2 left, 3 above, 4 right, 5 up-right, 6 up-left, 7 down-right
+  w <- strwidth(s); h <- strheight(s); dx <- strwidth("m") * 0.8; dy <- strheight("M") * 1.1
+  x <- x + ifelse(p %in% c(4, 5, 7), 1, ifelse(p %in% c(2, 6), -1, 0)) * (w / 2 + ifelse(p > 4, 0.5, 1) * dx)
+  y <- y + ifelse(p %in% c(3, 5, 6), 1, ifelse(p %in% c(1, 7), -1, 0)) * (h / 2 + ifelse(p > 4, 0.7, 1) * dy)
+  rect(x - w / 2, y - 0.6 * h, x + w / 2, y + 0.6 * h, col = "white", border = NA, xpd = NA); text(x, y, s, xpd = NA)
+}
+curve(100*0.5^(x/4), 0, 16, lwd = 3, col = "#1a4b8c", ylim = c(0, 100), xlab = "Years", ylab = "Contaminant (units)"); curve(40*0.5^(x/12), 0, 16, lwd = 3, col = "#9a2820", add = TRUE); points(7.93, 25.3, pch = 19, cex = 1.4, col = "#1a5e3a"); lb(7.93, 25.3, "about 7.9 years", 5); legend("topright", c("A", "B"), col = c("#1a4b8c", "#9a2820"), lwd = 3)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -94,47 +515,65 @@ Sample A has \([\text{H}^+] = 1\times10^{-4}\) mol/L. Sample B has \([\text{H}^+
 ### Environmental & Biological Applications
 
 ::: promptbox
-**1.** Atmospheric CO₂ has risen from about 280 ppm (pre-industrial) to about 420 ppm today. If a simplified exponential model assumes CO₂ has been growing at a constant annual percentage rate over 170 years, set up the equation \(420 = 280(b)^{170}\) and describe (in words) the steps you'd take to solve for the annual growth factor \(b\) — you don't need to compute the final decimal, just outline the process using tools from this chapter.
+**1.** Atmospheric CO₂ has risen from about 280 ppm (pre-industrial) to about 420 ppm today. If a simplified exponential model assumes CO₂ has been growing at a constant annual percentage rate over 170 years, set up the equation \(420 = 280(b)^{170}\) and describe (in words) the steps you'd take to solve for the annual growth factor \(b\). You don't need to compute the final decimal, just outline the process using tools from this chapter.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Get \(b^{170}\) by itself. What undoes a power of 170?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Divide by 280, then take the 170th root.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Divide by 280:** \(1.5 = b^{170}\)
+
+**Undo the power:** \(b = 1.5^{1/170}\)
+
+You can also use logs: \(\log(1.5) = 170\log(b)\). Divide by 170 and undo the log. You end up in the same place.
+
+If you want the number, it's about 1.0024. That's growth of about 0.24% per year on average. It really wasn't constant, though. Most of the rise has happened recently.
+
+</details>
+
+</details>
+
+</details>
+
 
 **2.** A biologist studying antibiotic resistance models bacterial population as \(N(t) = 200(1.4)^t\) without treatment (t in hours), but with an antibiotic present, population instead follows \(N(t) = 200(0.7)^t\). After how many hours does the treated population drop to 10% of its starting value? Set up and solve using logarithms.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's 10% of 200?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 6.5 hours
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+10% of 200 is 20.
+
+$$20 = 200(0.7)^t \quad\Rightarrow\quad 0.1 = (0.7)^t$$
+
+$$t = \frac{\log(0.1)}{\log(0.7)} \approx 6.46 \text{ hours}$$
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
 :::
 
----
-
-## Answer Key {-}
-
-<details>
-<summary><strong>Click to reveal Your Turn and Challenge answers</strong></summary>
-
-**Exponential Growth & Decay — Your Turn**
-
-1. \(N(t)=500(1.15)^t\); \(N(6)=500(1.15)^6\approx500(2.313)\approx1156.7\) cells
-2. \(A(t)=200(0.5)^{t/10}\); \(A(30)=200(0.5)^3=200(0.125)=25\) units
-3. \(N(t)=3000(0.96)^t\); \(N(20)=3000(0.96)^{20}\approx3000(0.4420)\approx1326\)
-4. \(A(t)=80(0.5)^{t/6}\); \(A(18)=80(0.5)^3=80(0.125)=10\) units
-5. **Growth**, 2% per period
-6. **Decay**, 7% per period
-
-**Logarithms — Your Turn**
-
-1. \(\text{pH}=-\log_{10}(10^{-5})=5\)
-2. \([\text{H}^+]=10^{-3}\) mol/L
-3. \(2+1=3\)
-4. \(4-2=2\)
-5. Difference of 3 pH units \(\Rightarrow 10^3=1000\) times more acidic
-6. \(\log_2(64)=6\), since \(2^6=64\)
-
-**Challenge — Harder Versions**
-
-1. \(3(150)=150(1.06)^t \Rightarrow 3=(1.06)^t \Rightarrow t=\log_{1.06}(3)\approx18.85\) years.
-2. Setting \(100(0.5)^{t/4}=40(0.5)^{t/12}\) and testing values (or solving with logs) gives an equal-level time of roughly \(t\approx6.6\) years — testing near there in the models confirms both give a value close to 42–44 units, well after \(t=0\) where they started at very different levels.
-
-**Challenge — Environmental & Biological Applications**
-
-1. Divide both sides by 280 to isolate the exponential term: \(1.5 = b^{170}\). Then take a logarithm (or the 170th root) of both sides to bring the exponent down and solve for \(b\): \(b = 1.5^{1/170}\), which a calculator can evaluate to find the implied constant annual growth factor.
-2. \(20 = 200(0.7)^t \Rightarrow 0.1 = (0.7)^t \Rightarrow t = \log_{0.7}(0.1) \approx 6.45\) hours.
-
-</details>

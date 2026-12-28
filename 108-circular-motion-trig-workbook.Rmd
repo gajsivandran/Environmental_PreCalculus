@@ -26,20 +26,186 @@ A 25 m turbine blade completes one rotation every 3 seconds.
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many radians in one rotation? How many seconds does it take?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 2.09 rad/s, and about 52.4 m/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Angular speed:** \(\omega = \dfrac{2\pi}{3} \approx 2.094\) radians per second
+
+**Tip speed:** \(v = r\omega = 25 \times \dfrac{2\pi}{3} \approx 52.4\) m/s
+
+This blade spins faster than the one in the chapter, but it's shorter, and its tip moves more slowly (52.4 m/s against 62.8 m/s).
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Circular Motion
 
 ::: promptbox
 **1.** A Ferris wheel of radius 15 m completes one rotation every 60 seconds. Find its angular speed and the linear speed of a rider at the rim.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One rotation is \(2\pi\) radians.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\dfrac{\pi}{30}\) rad/s, and about 1.57 m/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\omega=\dfrac{2\pi}{60}=\dfrac{\pi}{30}\) rad/s; \(v=15\times\dfrac{\pi}{30}=\dfrac{\pi}{2}\approx1.57\) m/s
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** A satellite orbits at a radius of 7000 km, completing one orbit every 5760 seconds (about 96 minutes). Find its angular speed and linear (orbital) speed.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Keep the radius in kilometers and you'll get km/s.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 0.00109 rad/s, and about 7.64 km/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\omega=\dfrac{2\pi}{5760}\approx0.001091\) rad/s
+
+\(v=r\omega = 7000\times0.001091\approx7.64\) km/s. That's fast! Don't round \(\omega\) too early, because you're about to multiply it by 7000.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A centrifuge sample sits 12 cm from the center and completes 1000 rotations per minute. Find the angular speed in radians per minute, and the linear speed of the sample in cm/minute.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Each rotation is \(2\pi\) radians, and you get 1000 of them every minute.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(2000\pi \approx 6283\) rad/min, and about 75,398 cm/min
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\omega=1000\times2\pi=2000\pi\approx6283.2\) rad/min; \(v=12\times6283.2\approx75{,}398\) cm/min
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** A buoy in a tidal eddy of radius 8 m completes one loop every 30 seconds. Find its linear speed.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Angular speed first, then multiply by the radius.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 1.68 m/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\omega=\dfrac{2\pi}{30}=\dfrac{\pi}{15}\); \(v=8\times\dfrac{\pi}{15}\approx1.68\) m/s
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** Two points sit on the same rotating wind turbine hub: one at radius 10 m, one at radius 35 m, both completing 1 rotation every 4 seconds. Find the linear speed of each, and state which is faster and by what factor.
 
-**6.** A rotating sprinkler arm is 6 m long and completes one rotation every 20 seconds. Find the linear speed of water leaving the very tip of the arm.
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+They have the same angular speed. What's different?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 15.7 m/s and 55.0 m/s. The outer one is 3.5 times faster.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Angular speed** is the same for both: \(\omega=\dfrac{2\pi}{4}=\dfrac{\pi}{2}\) rad/s.
+
+**At 10 m:** \(v=10\times\dfrac{\pi}{2}\approx15.7\) m/s
+
+**At 35 m:** \(v=35\times\dfrac{\pi}{2}\approx55.0\) m/s
+
+It's 3.5 times farther out, so it goes 3.5 times faster.
+
+</details>
+
+</details>
+
+</details>
+
+
+**6.** A rotating sprinkler arm is 6 m long and completes one rotation every 20 seconds. Find the linear speed of the very tip of the arm.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same as the turbine
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 1.88 m/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\omega=\dfrac{2\pi}{20}=\dfrac{\pi}{10}\); \(v=6\times\dfrac{\pi}{10}\approx1.88\) m/s
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -57,20 +223,186 @@ An ecologist stands 18 m from a tree and measures the elevation angle to the tre
 
 <div class="writein tall"></div>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You know the side next to the angle. You want the side across from it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 16.2 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The 18 m is the **adjacent** side. The height is the **opposite** side. Opposite and adjacent means tangent.
+
+$$\tan(42°) = \frac{h}{18} \quad\Rightarrow\quad h = 18\tan(42°) \approx 18(0.9004) \approx 16.2 \text{ m}$$
+
+Make sure your calculator is in degrees for this one.
+
+```{r wb8-tree, fig.cap="The tree is the opposite side.", fig.alt="Right triangle with an 18 meter base, a 42 degree angle and a height of 16.2 meters.", echo=FALSE, fig.height=3.8}
+plot(NA, xlim = c(-2.2, 24.3), ylim = c(-2.92, 18.14), asp = 1, axes = FALSE, xlab = "", ylab = "")
+polygon(c(0, 18, 18), c(0, 0, 16.2), lwd = 3, border = "#1a4b8c", col = "#1a4b8c18")
+text(9.0, 0, "18 m", pos = 1); text(18, 8.10, "h = 16.2 m", pos = 4); text(3.60, 1.21, "42°", col = "#9a2820")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Your Turn: Right-Triangle Trig & the Unit Circle
 
 ::: promptbox
 **1.** A ramp rises 3 m over a horizontal run of 20 m. Find the angle the ramp makes with the ground.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You know the opposite and the adjacent.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 8.5°
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\tan(\theta)=\dfrac{3}{20} \Rightarrow \theta=\tan^{-1}(0.15)\approx8.5°\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **2.** From a point 50 m from the base of a cliff, the angle of elevation to the top is \(28°\). Find the cliff's height.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You know the adjacent side and you want the opposite one.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 26.6 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\tan(28°)=\dfrac{h}{50} \Rightarrow h=50\tan(28°)\approx26.6\) m
+
+</details>
+
+</details>
+
+</details>
+
 
 **3.** A drone hovers at 40 m height and sees a target at a horizontal distance of 60 m. Find the angle of depression from the drone to the target.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The angle down from the drone is the same as the angle up from the target.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 33.7°
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\tan(\theta)=\dfrac{40}{60} \Rightarrow \theta=\tan^{-1}(0.667)\approx33.7°\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **4.** Evaluate \(\sin(\pi/4)\), \(\cos(\pi/6)\), and \(\tan(\pi/4)\) using the unit circle.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look them up in the table. Tangent is sine over cosine.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\dfrac{\sqrt2}{2}\), \(\dfrac{\sqrt3}{2}\) and \(1\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\sin(\pi/4)=\dfrac{\sqrt2}{2}\) and \(\cos(\pi/6)=\dfrac{\sqrt3}{2}\), straight from the table.
+
+At \(\pi/4\), sine and cosine are the same, so \(\tan(\pi/4)=1\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **5.** If \(\cos(\theta) = 0.28\) and \(\theta\) is in the first quadrant, use the Pythagorean identity to find \(\sin(\theta)\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Square it, take it away from 1, take the square root.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0.96
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\sin^2\theta=1-0.28^2=1-0.0784=0.9216 \Rightarrow \sin\theta\approx0.960\)
+
+</details>
+
+</details>
+
+</details>
+
+
 **6.** If \(\sin(\theta) = 0.96\) and \(\theta\) is in the first quadrant, find \(\cos(\theta)\) using the Pythagorean identity.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same again
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0.28
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\cos^2\theta=1-0.96^2=1-0.9216=0.0784 \Rightarrow \cos\theta\approx0.280\)
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -83,9 +415,71 @@ An ecologist stands 18 m from a tree and measures the elevation angle to the tre
 ### Harder Versions
 
 ::: promptbox
-**1.** A wind turbine blade tip must not exceed a linear speed of 80 m/s for safety reasons. If the blade is 45 m long, what is the maximum safe rotation period (time for one full rotation), in seconds?
+**1.** A wind turbine blade tip must not exceed a linear speed of 80 m/s for safety reasons. If the blade is 45 m long, what is the shortest safe rotation period (time for one full rotation), in seconds?
 
-**2.** Two observers stand on opposite sides of a tree, 40 m apart, both in a direct line with the tree's base. One measures an elevation angle of \(50°\) to the top, and the other (on the far side) measures \(30°\). Set up and solve for the tree's height. *(Hint: let \(h\) be the height and \(x\) be the distance from the first observer to the tree; the second observer's distance is \(40+x\) or \(40-x\) depending on which side of the tree they're on — draw a picture.)*
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Work backward: tip speed, then angular speed, then period.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 3.53 seconds
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Fastest angular speed:** \(v = r\omega\), so \(\omega = \dfrac{80}{45}\approx1.778\) rad/s.
+
+**Time for one rotation:** \(T=\dfrac{2\pi}{\omega}=\dfrac{2\pi}{1.778}\approx3.53\) s.
+
+If it takes less time than that, the tip is going faster than 80 m/s. So every rotation has to take at least 3.53 seconds.
+
+</details>
+
+</details>
+
+</details>
+
+
+**2.** Two observers stand on opposite sides of a tree, 40 m apart, both in a direct line with the tree's base. One measures an elevation angle of \(50°\) to the top, and the other (on the far side) measures \(30°\). Set up and solve for the tree's height. *(Hint: let \(h\) be the height and \(x\) be the distance from the first observer to the tree; draw a picture to work out the second observer's distance.)*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If the first observer is \(x\) from the tree, how far is the second one? They're on opposite sides.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 15.6 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The tree is between them. If the first observer is \(x\) meters away, the second one is \(40 - x\) meters away.
+
+$$\tan(50°) = \frac{h}{x} \quad\Rightarrow\quad x = \frac{h}{\tan(50°)} \qquad\qquad \tan(30°) = \frac{h}{40-x} \quad\Rightarrow\quad 40 - x = \frac{h}{\tan(30°)}$$
+
+Add those two together and the \(x\) disappears:
+
+$$40 = \frac{h}{\tan(50°)} + \frac{h}{\tan(30°)} \approx 0.839h + 1.732h = 2.571h$$
+
+$$h \approx \frac{40}{2.571} \approx 15.6 \text{ m}$$
+
+**Check:** \(x \approx 13.1\) m, so the other observer is about 26.9 m away. \(26.9 \times \tan(30°) \approx 15.6\). Good.
+
+```{r wb8-two, fig.cap="The tree is between the two observers.", fig.alt="Triangle with a base of 40 meters. The tree stands 13.1 meters from the left observer and is 15.6 meters tall. Angles are 50 degrees on the left and 30 degrees on the right.", echo=FALSE, fig.height=4}
+plot(NA, xlim = c(-3, 43), ylim = c(-3, 18), asp = 1, axes = FALSE, xlab = "", ylab = ""); polygon(c(0, 13.05, 40), c(0, 15.56, 0), lwd = 3, border = "#1a4b8c"); segments(13.05, 0, 13.05, 15.56, lwd = 5, col = "#1a5e3a"); text(3, 1.2, "50°", col = "#9a2820"); text(35, 1.2, "30°", col = "#9a2820"); text(6.5, 0, "x", pos = 1); text(26.5, 0, "40 - x", pos = 1); text(13.05, 7, "h", pos = 4)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
@@ -94,47 +488,62 @@ An ecologist stands 18 m from a tree and measures the elevation angle to the tre
 ### Environmental & Biological Applications
 
 ::: promptbox
-**1.** A raptor circles a thermal updraft at a radius of 50 m, completing one loop every 8 seconds, gradually gaining altitude. Find its linear (horizontal) speed while circling, and discuss why this speed calculation only captures the horizontal component of the bird's actual motion (not its vertical climb).
+**1.** A raptor circles a thermal updraft at a radius of 25 m, completing one loop every 15 seconds, gradually gaining altitude. Find its linear (horizontal) speed while circling, and discuss why this speed calculation only captures the horizontal component of the bird's actual motion (not its vertical climb).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Angular speed, then multiply by the radius
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 10.5 m/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\omega=\dfrac{2\pi}{15}\approx 0.419\) rad/s, and \(v=25\times 0.419\approx10.5\) m/s.
+
+That's how fast it goes around the circle. The bird is also going up, and we haven't counted that. If you add in the climb, its real speed is a little more than 10.5 m/s.
+
+</details>
+
+</details>
+
+</details>
+
 
 **2.** A researcher estimates the height of a nesting platform by standing 25 m from its base and measuring an elevation angle of \(38°\) to the platform, then climbing a nearby observation tower and re-measuring from a point level with the platform's estimated midpoint. Using just the ground-level measurement, find the platform's estimated height, and explain one source of measurement error that could affect this single-angle method (e.g., uncertainty in the 25 m distance, or in the angle reading).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Ignore the tower. You've got an angle and the side next to it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 19.5 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+$$h=25\tan(38°)\approx25(0.781)\approx19.5 \text{ m}$$
+
+**Where could it go wrong?** Here are two ways:
+
+- **The distance.** If it's really 26 m, your height is off by the same 4%.
+- **The angle.** One degree more gives you \(25\tan(39°) \approx 20.2\) m. That's 0.7 m of extra height from one degree.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Notes:**
 <div class="writein tall"></div>
 :::
 
----
-
-## Answer Key {-}
-
-<details>
-<summary><strong>Click to reveal Your Turn and Challenge answers</strong></summary>
-
-**Circular Motion — Your Turn**
-
-1. \(\omega=\dfrac{2\pi}{60}=\dfrac{\pi}{30}\) rad/s; \(v=15\times\dfrac{\pi}{30}=\dfrac{\pi}{2}\approx1.57\) m/s
-2. \(\omega=\dfrac{2\pi}{5760}\approx0.00109\) rad/s; \(v=7000\times0.00109\approx7.63\) km/s
-3. \(\omega=1000\times2\pi=2000\pi\approx6283.2\) rad/min; \(v=12\times6283.2\approx75{,}398\) cm/min
-4. \(\omega=\dfrac{2\pi}{30}=\dfrac{\pi}{15}\); \(v=8\times\dfrac{\pi}{15}\approx1.68\) m/s
-5. \(\omega=\dfrac{2\pi}{4}=\dfrac{\pi}{2}\) rad/s for both. \(v_{10}=10\times\dfrac{\pi}{2}\approx15.7\) m/s; \(v_{35}=35\times\dfrac{\pi}{2}\approx55.0\) m/s. The radius-35 point is faster, by a factor of exactly \(35/10=3.5\) (same as the ratio of radii, since \(\omega\) is the same for both).
-6. \(\omega=\dfrac{2\pi}{20}=\dfrac{\pi}{10}\); \(v=6\times\dfrac{\pi}{10}\approx1.88\) m/s
-
-**Right-Triangle Trig & the Unit Circle — Your Turn**
-
-1. \(\tan(\theta)=\dfrac{3}{20} \Rightarrow \theta=\tan^{-1}(0.15)\approx8.5°\)
-2. \(\tan(28°)=\dfrac{h}{50} \Rightarrow h=50\tan(28°)\approx26.6\) m
-3. \(\tan(\theta)=\dfrac{40}{60} \Rightarrow \theta=\tan^{-1}(0.667)\approx33.7°\)
-4. \(\sin(\pi/4)=\dfrac{\sqrt2}{2}\); \(\cos(\pi/6)=\dfrac{\sqrt3}{2}\); \(\tan(\pi/4)=1\)
-5. \(\sin^2\theta=1-0.28^2=1-0.0784=0.9216 \Rightarrow \sin\theta\approx0.960\)
-6. \(\cos^2\theta=1-0.96^2=1-0.9216=0.0784 \Rightarrow \cos\theta\approx0.280\)
-
-**Challenge — Harder Versions**
-
-1. \(v=r\omega \le 80 \Rightarrow \omega \le \dfrac{80}{45}\approx1.778\) rad/s. Period \(T=\dfrac{2\pi}{\omega}\), so minimum period: \(T\ge\dfrac{2\pi}{1.778}\approx3.53\) s. The blade must take **at least about 3.53 seconds** per rotation.
-2. Near observer: \(\tan(50°)=\dfrac{h}{x} \Rightarrow x=\dfrac{h}{\tan(50°)}\). Far observer: \(\tan(30°)=\dfrac{h}{x+40} \Rightarrow x+40=\dfrac{h}{\tan(30°)}\). Subtracting: \(\dfrac{h}{\tan(30°)}-\dfrac{h}{\tan(50°)}=40\). Solving: \(h\left(\dfrac{1}{0.5774}-\dfrac{1}{1.1918}\right)=40 \Rightarrow h(1.732-0.839)=40 \Rightarrow h(0.893)=40 \Rightarrow h\approx44.8\) m.
-
-**Challenge — Environmental & Biological Applications**
-
-1. \(\omega=\dfrac{2\pi}{8}=\dfrac{\pi}{4}\) rad/s; \(v=50\times\dfrac{\pi}{4}\approx39.3\) m/s (horizontal speed). This calculation only accounts for motion around the circle (horizontal); it ignores the bird's simultaneous vertical climb, so its true total speed through the air is somewhat higher than this horizontal-only figure.
-2. \(h=25\tan(38°)\approx25(0.781)\approx19.5\) m. A source of error: a small error in the measured 25 m ground distance (e.g. due to uneven terrain or imprecise pacing) propagates directly into the height estimate, since height is proportional to that distance for a fixed angle.
-
-</details>
