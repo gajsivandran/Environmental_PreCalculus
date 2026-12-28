@@ -145,10 +145,13 @@ A circle is the set of all points at a fixed distance (the **radius**, \(r\)) fr
 $$
 (x-h)^2 + (y-k)^2 = r^2
 $$
-The signs of the general form matter. Positive values for \(h\) and \(k\) result from the form above. If \(h\) were a negative number, the first term may look like:  
+The minus signs in this form matter. The form itself never changes, but if \(h\) or \(k\) is negative, subtracting a negative number shows up as a plus sign. For example, a circle centered at \((-3, 2)\) has \(h = -3\), so \(x - h = x - (-3) = x + 3\):
+
 $$
-(x+h)^2 + (y-k)^2 = r^2
+(x+3)^2 + (y-2)^2 = r^2
 $$
+
+When you read a center off an equation, flip the signs: \((x+3)^2\) means \(h = -3\), not \(3\).
 
 ```{r lines-circle-from-distance, fig.cap="A circle is every point at distance r from the center. The right triangle shows where the equation comes from: the horizontal leg is x - h, the vertical leg is y - k, and the hypotenuse is r.", fig.alt="A circle of radius 3 centered at the point (2, 1), drawn on equal-scaled axes. The center is marked and labeled (h, k). A point on the circle up and to the right of the center is marked and labeled (x, y). A right triangle connects the center to that point: a horizontal leg labeled x minus h, a vertical leg labeled y minus k, and a slanted hypotenuse labeled r. The equation (x minus h) squared plus (y minus k) squared equals r squared is printed below the circle.", cache=FALSE, echo=FALSE, message=FALSE, warning=FALSE}
 library(ggplot2)
@@ -288,7 +291,10 @@ library(ggplot2)
 
 set.seed(42)
 years <- seq(1980, 2020, by = 2)
-co2 <- 340 + 1.8 * (years - 1980) + rnorm(length(years), 0, 1.5)
+# Remove any trend from the random scatter, so the best-fit line through these
+# points is exactly the C(t) = 1.8t + 336.4 used in the worked example below
+scatter <- resid(lm(rnorm(length(years), 0, 1.5) ~ years))
+co2 <- 336.4 + 1.8 * (years - 1980) + scatter
 co2_df <- data.frame(Year = years, CO2_ppm = co2)
 
 ggplot(co2_df, aes(x = Year, y = CO2_ppm)) +
@@ -301,7 +307,7 @@ ggplot(co2_df, aes(x = Year, y = CO2_ppm)) +
 
 ### Worked Example: Interpreting a Fitted Line
 
-Suppose fitting a line to the data above gives:
+Fitting a line to the simulated data above gives:
 
 $$
 C(t) = 1.8t + 336.4

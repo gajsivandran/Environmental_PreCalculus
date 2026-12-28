@@ -9,7 +9,7 @@ documentclass: book
 bibliography: [book.bib]  
 biblio-style: apalike
 link-citations: yes
-github-repo: gajsivandran/Precalculus_Environmental_Science
+github-repo: gajsivandran/Environmental_PreCalculus
 description: "A textbook companion to prepare students for the University of Washington QSci 190 Environmental Calculus sequence"
 
 ---

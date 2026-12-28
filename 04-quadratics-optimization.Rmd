@@ -138,7 +138,7 @@ ggplot() +
 
 ### Worked Example: Converting a Yield Model
 
-Suppose crop yield (in bushels/acre) as a function of fertilizer applied (\(x\), in kg/acre) is modeled by:
+Suppose corn yield \(Y\) (in bushels/acre) depends on how much nitrogen fertilizer is applied. Let \(x\) be the amount of nitrogen in **tens of kg per acre**, so \(x = 3\) means 30 kg/acre. The yield is modeled by:
 
 $$
 Y(x) = -2x^2 + 40x + 50
@@ -162,7 +162,7 @@ $$
 Y(x) = -2(x-10)^2 + 200 + 50 = -2(x-10)^2 + 250
 $$
 
-**Step 4 — Read off the vertex and interpret.** Vertex: \((10, 250)\). Since \(a = -2 < 0\), this is a maximum: applying **10 kg/acre** of fertilizer is predicted to maximize yield at **250 bushels/acre**. Applying more or less than 10 kg/acre — in either direction — is predicted to reduce yield.
+**Step 4 — Read off the vertex and interpret.** Vertex: \((10, 250)\). Since \(a = -2 < 0\), this is a maximum: since \(x\) counts tens of kg, \(x = 10\) means applying **100 kg/acre** of nitrogen is predicted to maximize yield at **250 bushels/acre**. Applying more or less than 100 kg/acre — in either direction — is predicted to reduce yield.
 
 ### Concept Check: The Vertex Formula {-}
 
@@ -228,7 +228,7 @@ ggplot(data.frame(x = x, y = f(x)), aes(x, y)) +
   theme(panel.grid.minor = element_blank())
 ```
 
-```{r yield-parabola-plot, echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Crop yield as a function of fertilizer applied, with the vertex marking the yield-maximizing fertilizer rate.", fig.alt="Downward-opening parabola showing crop yield in bushels per acre against fertilizer applied in kilograms per acre. The curve rises from the origin, peaks at 10 kilograms per acre and 250 bushels per acre, then falls symmetrically as more fertilizer is applied."}
+```{r yield-parabola-plot, echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Corn yield as a function of nitrogen applied, with the vertex marking the yield-maximizing rate. The horizontal axis is in tens of kg per acre, so x = 10 means 100 kg/acre.", fig.alt="Downward-opening parabola showing corn yield in bushels per acre against nitrogen fertilizer applied in tens of kilograms per acre. The curve starts at 50 bushels per acre with no fertilizer, peaks at x equals 10 (100 kilograms per acre) and 250 bushels per acre, then falls symmetrically as more fertilizer is applied."}
 library(ggplot2)
 
 x_vals <- seq(0, 20, by = 0.2)
@@ -241,8 +241,8 @@ ggplot(df, aes(x = x, y = y)) +
   geom_line(color = "#1a5e3a", linewidth = 1) +
   geom_point(data = vertex, aes(x = x, y = y), color = "#9a2820", size = 3) +
   annotate("text", x = 10, y = 260, label = "Vertex (10, 250)", color = "#9a2820") +
-  labs(title = "Crop Yield vs. Fertilizer Applied",
-       x = "Fertilizer (kg/acre)", y = "Yield (bushels/acre)") +
+  labs(title = "Corn Yield vs. Nitrogen Applied",
+       x = "Nitrogen applied, x (tens of kg/acre)", y = "Yield (bushels/acre)") +
   theme_minimal()
 ```
 

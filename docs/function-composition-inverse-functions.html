@@ -12,7 +12,7 @@
   <meta property="og:type" content="book" />
   
   <meta property="og:description" content="A textbook companion to prepare students for the University of Washington QSci 190 Environmental Calculus sequence" />
-  <meta name="github-repo" content="gajsivandran/Precalculus_Environmental_Science" />
+  <meta name="github-repo" content="gajsivandran/Environmental_PreCalculus" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 6 Function Composition &amp; Inverse Functions | Precalculus for Environmental Science: Foundations for Modeling" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Gaj Sivandran" />
 
 
-<meta name="date" content="2026-12-27" />
+<meta name="date" content="2026-12-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -597,7 +597,7 @@
 <li class="chapter" data-level="" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#answer-key-9"><i class="fa fa-check"></i>Answer Key</a></li>
 </ul></li>
 <li class="divider"></li>
-<li><a href="https://github.com/gajsivandran/Precalculus_Environmental_Science" target="_blank">Published with bookdown</a></li>
+<li><a href="https://github.com/gajsivandran/Environmental_PreCalculus" target="_blank">Published with bookdown</a></li>
 
 </ul>
 
@@ -641,27 +641,27 @@ Figure 6.1: A measurement pipeline is a chain of functions. Each arrow is one fu
 </div>
 <div id="worked-example-depth-pressure-and-oxygen-solubility" class="section level3 hasAnchor" number="6.2.1">
 <h3><span class="header-section-number">6.2.1</span> Worked Example: Depth, Pressure, and Oxygen Solubility<a href="function-composition-inverse-functions.html#worked-example-depth-pressure-and-oxygen-solubility" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>In a lake, pressure increases with depth, and the amount of oxygen water can hold (its solubility) depends on pressure. Suppose:</p>
+<p>In a lake, pressure increases with depth, and the maximum amount of oxygen water can hold (its <strong>solubility</strong>) depends on pressure. At a fixed temperature the two are proportional, a relationship known as <strong>Henry’s law</strong>: double the pressure and you double the solubility. Suppose:</p>
 <p><span class="math display">\[
 P(d) = 1 + 0.1d \qquad \text{(pressure in atm, as a function of depth \(d\) in meters)}
 \]</span>
 <span class="math display">\[
-S(P) = 9 + 0.5P \qquad \text{(oxygen solubility in mg/L, as a function of pressure \(P\))}
+S(P) = 9.5P \qquad \text{(oxygen solubility in mg/L, as a function of pressure \(P\))}
 \]</span></p>
 <p><strong>Step 1 — Recognize this as a composition.</strong> Solubility depends on pressure, and pressure depends on depth — so solubility as a function of <em>depth</em> is <span class="math inline">\(S(P(d))\)</span>, the composition <span class="math inline">\((S \circ P)(d)\)</span>.</p>
 <p><strong>Step 2 — Substitute <span class="math inline">\(P(d)\)</span> into <span class="math inline">\(S\)</span>.</strong></p>
 <p><span class="math display">\[
-S(P(d)) = 9 + 0.5\big(1+0.1d\big) = 9 + 0.5 + 0.05d = 9.5 + 0.05d
+S(P(d)) = 9.5\big(1+0.1d\big) = 9.5 + 0.95d
 \]</span></p>
 <p><strong>Step 3 — Evaluate at a specific depth, say <span class="math inline">\(d = 20\)</span> m.</strong></p>
 <p><span class="math display">\[
-S(P(20)) = 9.5 + 0.05(20) = 10.5 \text{ mg/L}
+S(P(20)) = 9.5 + 0.95(20) = 28.5 \text{ mg/L}
 \]</span></p>
-<p><strong>Step 4 — Interpret.</strong> At 20 m depth, this model predicts an oxygen solubility of 10.5 mg/L — and we found it <em>without</em> separately computing pressure and then plugging it in by hand each time; the composed function <span class="math inline">\(9.5+0.05d\)</span> directly converts depth to solubility in one step.</p>
+<p><strong>Step 4 — Interpret.</strong> At 20 m depth, this model predicts an oxygen solubility of 28.5 mg/L, three times the surface value of 9.5 mg/L, because the pressure is three times as high — and we found it <em>without</em> separately computing pressure and then plugging it in by hand each time; the composed function <span class="math inline">\(9.5+0.95d\)</span> directly converts depth to solubility in one step. Keep in mind that solubility is an upper limit: it is how much oxygen the water <em>could</em> hold at that depth, not how much is actually there. Deep lake water often holds far less.</p>
 <div class="figure"><span style="display:block;" id="fig:composition-depth-pressure-solubility"></span>
-<img src="precalculus-environmental-science_files/figure-html/composition-depth-pressure-solubility-1.png" alt="Three side-by-side line graphs. Left graph, titled step 1, P of d: pressure in atmospheres against depth in meters from 0 to 40, a rising line from 1 atmosphere at 0 meters to 5 atmospheres at 40 meters. Dashed guides go up from depth 20 to the line and across to 3 atmospheres. Middle graph, titled step 2, S of P: solubility in milligrams per liter against pressure in atmospheres from 1 to 5, a rising line from 9.5 to 11.5. Dashed guides go up from pressure 3 to the line and across to 10.5 milligrams per liter. Right graph, titled composed, S of P of d: solubility against depth from 0 to 40 meters, a rising line from 9.5 to 11.5. Dashed guides go up from depth 20 directly to the line and across to 10.5 milligrams per liter, the same answer as the two-step route." width="912" />
+<img src="precalculus-environmental-science_files/figure-html/composition-depth-pressure-solubility-1.png" alt="Three side-by-side line graphs. Left graph, titled step 1, P of d: pressure in atmospheres against depth in meters from 0 to 40, a rising line from 1 atmosphere at 0 meters to 5 atmospheres at 40 meters. Dashed guides go up from depth 20 to the line and across to 3 atmospheres. Middle graph, titled step 2, S of P: solubility in milligrams per liter against pressure in atmospheres from 1 to 5, a rising line from 9.5 to 47.5. Dashed guides go up from pressure 3 to the line and across to 28.5 milligrams per liter. Right graph, titled composed, S of P of d: solubility against depth from 0 to 40 meters, a rising line from 9.5 to 47.5. Dashed guides go up from depth 20 directly to the line and across to 28.5 milligrams per liter, the same answer as the two-step route." width="912" />
 <p class="caption">
-Figure 6.2: Composition traced on graphs, for d = 20 m. Left: P(d) turns depth into pressure, P(20) = 3 atm. Middle: S(P) turns that pressure into solubility, S(3) = 10.5 mg/L. Right: the composed function S(P(d)) = 9.5 + 0.05d goes straight from depth to solubility and lands on the same 10.5 mg/L.
+Figure 6.2: Composition traced on graphs, for d = 20 m. Left: P(d) turns depth into pressure, P(20) = 3 atm. Middle: S(P) turns that pressure into solubility, S(3) = 28.5 mg/L. Right: the composed function S(P(d)) = 9.5 + 0.95d goes straight from depth to solubility and lands on the same 28.5 mg/L.
 </p>
 </div>
 </div>
@@ -770,7 +770,7 @@ Figure 6.5: Composition runs the pipeline forward, from cause to measurement. Th
 </div>
 <div class="promptbox">
 <p><strong>Running a Pipeline Backward</strong></p>
-<p>Recall the depth-to-solubility composition from earlier in this chapter: <span class="math inline">\(S(P(d)) = 9.5 + 0.05d\)</span>. If a diver measures an oxygen solubility of 11.0 mg/L, how would you find the depth that produced it? You don’t need to solve it yet — just describe, in words, what algebraic step you’d take first.</p>
+<p>Recall the depth-to-solubility composition from earlier in this chapter: <span class="math inline">\(S(P(d)) = 9.5 + 0.95d\)</span>. If the oxygen solubility at some depth is 19 mg/L, how would you find that depth? You don’t need to solve it yet — just describe, in words, what algebraic step you’d take first.</p>
 <div class="writein">
 
 </div>
@@ -801,12 +801,12 @@ Figure 6.5: Composition runs the pipeline forward, from cause to measurement. Th
 </summary>
 <p><span class="math inline">\(R(T(v)) = 2(0.5v+10)-5 = v+20-5 = v+15\)</span>. At <span class="math inline">\(v=8\)</span>: <span class="math inline">\(R(T(8)) = 8+15=23\)</span>.</p>
 </details>
-<p><strong>2.</strong> Using the depth-to-solubility model <span class="math inline">\(S(d) = 9.5+0.05d\)</span> from earlier, find <span class="math inline">\(S^{-1}(d)\)</span>, then use it to find what depth produces a solubility of 11.0 mg/L.</p>
+<p><strong>2.</strong> Using the depth-to-solubility model <span class="math inline">\(S(d) = 9.5+0.95d\)</span> from earlier, find <span class="math inline">\(S^{-1}(d)\)</span>, then use it to find what depth produces a solubility of 19 mg/L.</p>
 <details>
 <summary>
 <strong>Click to reveal solution</strong>
 </summary>
-<p>Swap and solve: <span class="math inline">\(d = 9.5+0.05y \Rightarrow y = \dfrac{d-9.5}{0.05}\)</span>, so <span class="math inline">\(S^{-1}(d) = \dfrac{d-9.5}{0.05}\)</span>. At <span class="math inline">\(d=11.0\)</span>: <span class="math inline">\(S^{-1}(11.0) = \dfrac{1.5}{0.05} = 30\)</span> m.</p>
+<p>Swap and solve: <span class="math inline">\(d = 9.5+0.95y \Rightarrow y = \dfrac{d-9.5}{0.95}\)</span>, so <span class="math inline">\(S^{-1}(d) = \dfrac{d-9.5}{0.95}\)</span>. At <span class="math inline">\(d=19\)</span>: <span class="math inline">\(S^{-1}(19) = \dfrac{9.5}{0.95} = 10\)</span> m. Check: at 10 m the pressure is 2 atm, twice the surface value, so the solubility doubles from 9.5 to 19 mg/L.</p>
 </details>
 <hr />
 </div>

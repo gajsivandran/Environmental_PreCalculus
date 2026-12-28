@@ -12,7 +12,7 @@
   <meta property="og:type" content="book" />
   
   <meta property="og:description" content="A textbook companion to prepare students for the University of Washington QSci 190 Environmental Calculus sequence" />
-  <meta name="github-repo" content="gajsivandran/Precalculus_Environmental_Science" />
+  <meta name="github-repo" content="gajsivandran/Environmental_PreCalculus" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 5 Quadratic Functions &amp; Optimization | Precalculus for Environmental Science: Foundations for Modeling" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Gaj Sivandran" />
 
 
-<meta name="date" content="2026-12-27" />
+<meta name="date" content="2026-12-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -597,7 +597,7 @@
 <li class="chapter" data-level="" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#answer-key-9"><i class="fa fa-check"></i>Answer Key</a></li>
 </ul></li>
 <li class="divider"></li>
-<li><a href="https://github.com/gajsivandran/Precalculus_Environmental_Science" target="_blank">Published with bookdown</a></li>
+<li><a href="https://github.com/gajsivandran/Environmental_PreCalculus" target="_blank">Published with bookdown</a></li>
 
 </ul>
 
@@ -670,7 +670,7 @@ Figure 5.2: Completing the square as area, for x² + 10x. Split the 10x into two
 </div>
 <div id="worked-example-converting-a-yield-model" class="section level3 hasAnchor" number="5.3.1">
 <h3><span class="header-section-number">5.3.1</span> Worked Example: Converting a Yield Model<a href="quadratic-functions-optimization.html#worked-example-converting-a-yield-model" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Suppose crop yield (in bushels/acre) as a function of fertilizer applied (<span class="math inline">\(x\)</span>, in kg/acre) is modeled by:</p>
+<p>Suppose corn yield <span class="math inline">\(Y\)</span> (in bushels/acre) depends on how much nitrogen fertilizer is applied. Let <span class="math inline">\(x\)</span> be the amount of nitrogen in <strong>tens of kg per acre</strong>, so <span class="math inline">\(x = 3\)</span> means 30 kg/acre. The yield is modeled by:</p>
 <p><span class="math display">\[
 Y(x) = -2x^2 + 40x + 50
 \]</span></p>
@@ -686,7 +686,7 @@ Y(x) = -2(x^2 - 20x + 100 - 100) + 50 = -2\big[(x-10)^2 - 100\big] + 50
 <p><span class="math display">\[
 Y(x) = -2(x-10)^2 + 200 + 50 = -2(x-10)^2 + 250
 \]</span></p>
-<p><strong>Step 4 — Read off the vertex and interpret.</strong> Vertex: <span class="math inline">\((10, 250)\)</span>. Since <span class="math inline">\(a = -2 &lt; 0\)</span>, this is a maximum: applying <strong>10 kg/acre</strong> of fertilizer is predicted to maximize yield at <strong>250 bushels/acre</strong>. Applying more or less than 10 kg/acre — in either direction — is predicted to reduce yield.</p>
+<p><strong>Step 4 — Read off the vertex and interpret.</strong> Vertex: <span class="math inline">\((10, 250)\)</span>. Since <span class="math inline">\(a = -2 &lt; 0\)</span>, this is a maximum: since <span class="math inline">\(x\)</span> counts tens of kg, <span class="math inline">\(x = 10\)</span> means applying <strong>100 kg/acre</strong> of nitrogen is predicted to maximize yield at <strong>250 bushels/acre</strong>. Applying more or less than 100 kg/acre — in either direction — is predicted to reduce yield.</p>
 </div>
 <div id="concept-check-the-vertex-formula" class="section level3 unnumbered hasAnchor">
 <h3>Concept Check: The Vertex Formula<a href="quadratic-functions-optimization.html#concept-check-the-vertex-formula" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -717,9 +717,9 @@ Figure 5.3: Sketching f(x) = 0.5x² - 3x + 6.5 from three facts: the vertex (3, 
 </p>
 </div>
 <div class="figure"><span style="display:block;" id="fig:yield-parabola-plot"></span>
-<img src="precalculus-environmental-science_files/figure-html/yield-parabola-plot-1.png" alt="Downward-opening parabola showing crop yield in bushels per acre against fertilizer applied in kilograms per acre. The curve rises from the origin, peaks at 10 kilograms per acre and 250 bushels per acre, then falls symmetrically as more fertilizer is applied." width="672" />
+<img src="precalculus-environmental-science_files/figure-html/yield-parabola-plot-1.png" alt="Downward-opening parabola showing corn yield in bushels per acre against nitrogen fertilizer applied in tens of kilograms per acre. The curve starts at 50 bushels per acre with no fertilizer, peaks at x equals 10 (100 kilograms per acre) and 250 bushels per acre, then falls symmetrically as more fertilizer is applied." width="672" />
 <p class="caption">
-Figure 5.4: Crop yield as a function of fertilizer applied, with the vertex marking the yield-maximizing fertilizer rate.
+Figure 5.4: Corn yield as a function of nitrogen applied, with the vertex marking the yield-maximizing rate. The horizontal axis is in tens of kg per acre, so x = 10 means 100 kg/acre.
 </p>
 </div>
 <hr />

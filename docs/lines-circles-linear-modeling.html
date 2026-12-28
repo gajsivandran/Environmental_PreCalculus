@@ -12,7 +12,7 @@
   <meta property="og:type" content="book" />
   
   <meta property="og:description" content="A textbook companion to prepare students for the University of Washington QSci 190 Environmental Calculus sequence" />
-  <meta name="github-repo" content="gajsivandran/Precalculus_Environmental_Science" />
+  <meta name="github-repo" content="gajsivandran/Environmental_PreCalculus" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 3 Lines, Circles &amp; Linear Modeling | Precalculus for Environmental Science: Foundations for Modeling" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Gaj Sivandran" />
 
 
-<meta name="date" content="2026-12-27" />
+<meta name="date" content="2026-12-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -597,7 +597,7 @@
 <li class="chapter" data-level="" data-path="sinusoidal-equations-modeling-workbook.html"><a href="sinusoidal-equations-modeling-workbook.html#answer-key-9"><i class="fa fa-check"></i>Answer Key</a></li>
 </ul></li>
 <li class="divider"></li>
-<li><a href="https://github.com/gajsivandran/Precalculus_Environmental_Science" target="_blank">Published with bookdown</a></li>
+<li><a href="https://github.com/gajsivandran/Environmental_PreCalculus" target="_blank">Published with bookdown</a></li>
 
 </ul>
 
@@ -688,10 +688,11 @@ Figure 3.2: Two measurements, many possible histories. A straight line is one as
 <p><span class="math display">\[
 (x-h)^2 + (y-k)^2 = r^2
 \]</span>
-The signs of the general form matter. Positive values for <span class="math inline">\(h\)</span> and <span class="math inline">\(k\)</span> result from the form above. If <span class="math inline">\(h\)</span> were a negative number, the first term may look like:<br />
-<span class="math display">\[
-(x+h)^2 + (y-k)^2 = r^2
+The minus signs in this form matter. The form itself never changes, but if <span class="math inline">\(h\)</span> or <span class="math inline">\(k\)</span> is negative, subtracting a negative number shows up as a plus sign. For example, a circle centered at <span class="math inline">\((-3, 2)\)</span> has <span class="math inline">\(h = -3\)</span>, so <span class="math inline">\(x - h = x - (-3) = x + 3\)</span>:</p>
+<p><span class="math display">\[
+(x+3)^2 + (y-2)^2 = r^2
 \]</span></p>
+<p>When you read a center off an equation, flip the signs: <span class="math inline">\((x+3)^2\)</span> means <span class="math inline">\(h = -3\)</span>, not <span class="math inline">\(3\)</span>.</p>
 <div class="figure"><span style="display:block;" id="fig:lines-circle-from-distance"></span>
 <img src="precalculus-environmental-science_files/figure-html/lines-circle-from-distance-1.png" alt="A circle of radius 3 centered at the point (2, 1), drawn on equal-scaled axes. The center is marked and labeled (h, k). A point on the circle up and to the right of the center is marked and labeled (x, y). A right triangle connects the center to that point: a horizontal leg labeled x minus h, a vertical leg labeled y minus k, and a slanted hypotenuse labeled r. The equation (x minus h) squared plus (y minus k) squared equals r squared is printed below the circle." width="672" />
 <p class="caption">
@@ -756,7 +757,7 @@ Figure 3.5: A simulated multi-decade CO2 trend with a fitted linear model.
 </div>
 <div id="worked-example-interpreting-a-fitted-line" class="section level3 hasAnchor" number="3.4.1">
 <h3><span class="header-section-number">3.4.1</span> Worked Example: Interpreting a Fitted Line<a href="lines-circles-linear-modeling.html#worked-example-interpreting-a-fitted-line" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Suppose fitting a line to the data above gives:</p>
+<p>Fitting a line to the simulated data above gives:</p>
 <p><span class="math display">\[
 C(t) = 1.8t + 336.4
 \]</span></p>

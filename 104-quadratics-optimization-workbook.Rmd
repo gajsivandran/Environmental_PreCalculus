@@ -20,7 +20,7 @@ For each objective, write one sentence in your own words or a question you still
 
 ### Instructor Demo: A Different Yield Model
 
-A crop's yield model is \(Y(x) = -3x^2 + 36x + 10\), where \(x\) is fertilizer (kg/acre).
+A crop's yield model is \(Y(x) = -3x^2 + 36x + 10\), where \(Y\) is yield in bushels/acre and \(x\) is nitrogen fertilizer in tens of kg/acre (so \(x = 3\) means 30 kg/acre).
 
 *(Instructor walks through this live: complete the square to convert to vertex form, then interpret the vertex.)*
 
